@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" font-family="Inter, Arial, Helvetica, sans-serif">
-<defs><marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1b1b1a"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2a78d6"/></marker><marker id="aw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#a2512a"/></marker><marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b4521f"/></marker><marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2a78d6"/></marker></defs>
+<defs><marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1b1b1a"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2a78d6"/></marker><marker id="aw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#a2512a"/></marker><marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b4521f"/></marker><marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2a78d6"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1e7a3c"/></marker></defs>
 <rect width="1920" height="1080" fill="#ffffff"/>
 <text x="40.0" y="48.0" font-size="30" text-anchor="start" fill="#1b1b1a" font-weight="700" font-style="normal">Rare-earth processing: from ore to high-purity oxides</text>
 <text x="40.0" y="76.0" font-size="14.5" text-anchor="start" fill="#52514e" font-weight="normal" font-style="normal">Generalised process flow diagram for a bastnäsite / monazite deposit, with a typical unit operation sketched under each step. Actual flowsheets vary by ore and plant.</text>
@@ -157,214 +157,269 @@
 <line x1="1833.0" y1="228.0" x2="1847.0" y2="228.0" stroke="#1b1b1a" stroke-width="2.5" marker-end="url(#am)"/>
 <circle cx="1861" cy="228.0" r="13" fill="#ffffff" stroke="#1b1b1a" stroke-width="2"/>
 <text x="1861.0" y="233.0" font-size="14" text-anchor="middle" fill="#1b1b1a" font-weight="700" font-style="normal">A</text>
-<rect x="30" y="482" width="840" height="418" rx="10" fill="#ecf6f1"/>
+<rect x="30" y="482" width="1002.0" height="418" rx="10" fill="#ecf6f1"/>
 <text x="46.0" y="506.0" font-size="14.5" text-anchor="start" fill="#1b1b1a" font-weight="700" font-style="normal">3  SEPARATION BY SOLVENT EXTRACTION (SX)</text>
-<rect x="884" y="482" width="1006" height="418" rx="10" fill="#f3effa"/>
-<text x="900.0" y="506.0" font-size="14.5" text-anchor="start" fill="#1b1b1a" font-weight="700" font-style="normal">4  PRODUCT FINISHING</text>
+<rect x="1044.0" y="482" width="846.0" height="418" rx="10" fill="#f3effa"/>
+<text x="1060.0" y="506.0" font-size="14.5" text-anchor="start" fill="#1b1b1a" font-weight="700" font-style="normal">4  PRODUCT FINISHING</text>
 <circle cx="62" cy="614.0" r="13" fill="#ffffff" stroke="#1b1b1a" stroke-width="2"/>
 <text x="62.0" y="619.0" font-size="14" text-anchor="middle" fill="#1b1b1a" font-weight="700" font-style="normal">A</text>
-<rect x="92.0" y="564.0" width="170.0" height="100.0" rx="6" fill="#ffffff" stroke="#1b1b1a" stroke-width="1.6" stroke-dasharray="7,5"/>
-<text x="177.0" y="603.5" font-size="14.5" text-anchor="middle" fill="#1b1b1a" font-weight="700" font-style="normal">Ce removal</text>
-<text x="177.0" y="622.5" font-size="12" text-anchor="middle" fill="#52514e" font-weight="normal" font-style="normal">(optional) Ce³⁺ → Ce⁴⁺,</text>
-<text x="177.0" y="637.5" font-size="12" text-anchor="middle" fill="#52514e" font-weight="normal" font-style="normal">extract or precipitate</text>
-<text x="177.0" y="534.0" font-size="11.5" text-anchor="middle" fill="#2a78d6" font-weight="600" font-style="normal">Oxidant</text>
-<line x1="177.0" y1="540.0" x2="177.0" y2="561.0" stroke="#2a78d6" stroke-width="1.8" marker-end="url(#ar)"/>
-<path d="M137.0,690 L137.0,732 Q137.0,740 145.0,740 L189.0,740 Q197.0,740 197.0,732 L197.0,690" fill="#d9e7f5" stroke="#4a4945" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" />
-<rect x="160.0" y="676.0" width="14.0" height="10.0" rx="0" fill="#ffffff" stroke="#4a4945" stroke-width="1.1"/>
-<path d="M167.0,686 L167.0,726 M155.0,726 L179.0,726" fill="none" stroke="#4a4945" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" />
-<path d="M137.0,690 L197.0,690" fill="none" stroke="#4a4945" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" />
-<path d="M121.0,734 L181.0,734" fill="none" stroke="#4a4945" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" />
-<circle cx="151.0" cy="724.0" r="2.2" fill="#ffffff" stroke="#4a4945" stroke-width="0.8"/>
-<circle cx="159.0" cy="716.0" r="2.2" fill="#ffffff" stroke="#4a4945" stroke-width="0.8"/>
-<circle cx="173.0" cy="722.0" r="2.2" fill="#ffffff" stroke="#4a4945" stroke-width="0.8"/>
-<circle cx="181.0" cy="710.0" r="2.2" fill="#ffffff" stroke="#4a4945" stroke-width="0.8"/>
-<circle cx="147.0" cy="708.0" r="2.2" fill="#ffffff" stroke="#4a4945" stroke-width="0.8"/>
-<text x="167.0" y="760.0" font-size="10.5" text-anchor="middle" fill="#8a8984" font-weight="normal" font-style="italic">oxidation reactor</text>
-<line x1="250.0" y1="666.0" x2="250.0" y2="776.0" stroke="#a2512a" stroke-width="1.6" marker-end="url(#aw)"/>
-<text x="256.0" y="792.0" font-size="11.5" text-anchor="end" fill="#a2512a" font-weight="600" font-style="normal">CeO₂ product</text>
-<rect x="296.0" y="564.0" width="175.0" height="100.0" rx="6" fill="#ffffff" stroke="#1b1b1a" stroke-width="1.6"/>
-<text x="383.5" y="595.0" font-size="14.5" text-anchor="middle" fill="#1b1b1a" font-weight="700" font-style="normal">Group</text>
-<text x="383.5" y="612.0" font-size="14.5" text-anchor="middle" fill="#1b1b1a" font-weight="700" font-style="normal">separation</text>
-<text x="383.5" y="631.0" font-size="12" text-anchor="middle" fill="#52514e" font-weight="normal" font-style="normal">SX split: light | medium</text>
-<text x="383.5" y="646.0" font-size="12" text-anchor="middle" fill="#52514e" font-weight="normal" font-style="normal">+ heavy (e.g. Nd | Sm)</text>
-<text x="383.5" y="534.0" font-size="11.5" text-anchor="middle" fill="#2a78d6" font-weight="600" font-style="normal">Extractant (PC88A)</text>
-<line x1="383.5" y1="540.0" x2="383.5" y2="561.0" stroke="#2a78d6" stroke-width="1.8" marker-end="url(#ar)"/>
-<rect x="323.0" y="694.0" width="8.8" height="30.0" rx="0" fill="#e4e0d6" stroke="#4a4945" stroke-width="1.1"/>
-<path d="M327.375,686 L327.375,716" fill="none" stroke="#4a4945" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" />
-<rect x="332.4" y="694.0" width="19.4" height="15.0" rx="0" fill="#f2e6c9" stroke="#4a4945" stroke-width="1.1"/>
-<rect x="332.4" y="709.0" width="19.4" height="15.0" rx="0" fill="#d9e7f5" stroke="#4a4945" stroke-width="1.1"/>
-<rect x="354.2" y="694.0" width="8.8" height="30.0" rx="0" fill="#e4e0d6" stroke="#4a4945" stroke-width="1.1"/>
-<path d="M358.625,686 L358.625,716" fill="none" stroke="#4a4945" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" />
-<rect x="363.6" y="694.0" width="19.4" height="15.0" rx="0" fill="#f2e6c9" stroke="#4a4945" stroke-width="1.1"/>
-<rect x="363.6" y="709.0" width="19.4" height="15.0" rx="0" fill="#d9e7f5" stroke="#4a4945" stroke-width="1.1"/>
-<rect x="385.5" y="694.0" width="8.8" height="30.0" rx="0" fill="#e4e0d6" stroke="#4a4945" stroke-width="1.1"/>
-<path d="M389.875,686 L389.875,716" fill="none" stroke="#4a4945" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" />
-<rect x="394.9" y="694.0" width="19.4" height="15.0" rx="0" fill="#f2e6c9" stroke="#4a4945" stroke-width="1.1"/>
-<rect x="394.9" y="709.0" width="19.4" height="15.0" rx="0" fill="#d9e7f5" stroke="#4a4945" stroke-width="1.1"/>
-<rect x="416.8" y="694.0" width="8.8" height="30.0" rx="0" fill="#e4e0d6" stroke="#4a4945" stroke-width="1.1"/>
-<path d="M421.125,686 L421.125,716" fill="none" stroke="#4a4945" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" />
-<rect x="426.1" y="694.0" width="19.4" height="15.0" rx="0" fill="#f2e6c9" stroke="#4a4945" stroke-width="1.1"/>
-<rect x="426.1" y="709.0" width="19.4" height="15.0" rx="0" fill="#d9e7f5" stroke="#4a4945" stroke-width="1.1"/>
-<line x1="325.0" y1="734.0" x2="442.0" y2="734.0" stroke="#b4521f" stroke-width="1.4" marker-end="url(#ao)"/>
-<line x1="442.0" y1="742.0" x2="325.0" y2="742.0" stroke="#2a78d6" stroke-width="1.4" marker-end="url(#aa)"/>
-<text x="383.5" y="760.0" font-size="10.5" text-anchor="middle" fill="#8a8984" font-weight="normal" font-style="italic">mixer-settler train</text>
-<rect x="505.0" y="564.0" width="345.0" height="100.0" rx="6" fill="#fff7e3" stroke="#c98500" stroke-width="3"/>
-<text x="677.5" y="603.5" font-size="14.5" text-anchor="middle" fill="#1b1b1a" font-weight="700" font-style="normal">Individual separations (SX cascades)</text>
-<text x="677.5" y="622.5" font-size="12" text-anchor="middle" fill="#52514e" font-weight="normal" font-style="normal">Extraction – scrub – strip, tens to &gt;100 stages</text>
-<text x="677.5" y="637.5" font-size="12" text-anchor="middle" fill="#52514e" font-weight="normal" font-style="normal">Pairs: La|Ce · Ce|Pr · Pr|Nd · … · Sm|Y</text>
-<text x="677.5" y="534.0" font-size="11.5" text-anchor="middle" fill="#2a78d6" font-weight="600" font-style="normal">HCl (scrub, strip) · NaOH / NH₃ (saponification)</text>
-<line x1="677.5" y1="540.0" x2="677.5" y2="561.0" stroke="#2a78d6" stroke-width="1.8" marker-end="url(#ar)"/>
-<rect x="522.0" y="694.0" width="10.3" height="30.0" rx="0" fill="#e4e0d6" stroke="#4a4945" stroke-width="1.1"/>
-<path d="M527.1625,686 L527.1625,716" fill="none" stroke="#4a4945" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" />
-<rect x="533.1" y="694.0" width="22.9" height="15.0" rx="0" fill="#f2e6c9" stroke="#4a4945" stroke-width="1.1"/>
-<rect x="533.1" y="709.0" width="22.9" height="15.0" rx="0" fill="#d9e7f5" stroke="#4a4945" stroke-width="1.1"/>
-<rect x="558.9" y="694.0" width="10.3" height="30.0" rx="0" fill="#e4e0d6" stroke="#4a4945" stroke-width="1.1"/>
-<path d="M564.0375,686 L564.0375,716" fill="none" stroke="#4a4945" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" />
-<rect x="569.9" y="694.0" width="22.9" height="15.0" rx="0" fill="#f2e6c9" stroke="#4a4945" stroke-width="1.1"/>
-<rect x="569.9" y="709.0" width="22.9" height="15.0" rx="0" fill="#d9e7f5" stroke="#4a4945" stroke-width="1.1"/>
-<rect x="595.8" y="694.0" width="10.3" height="30.0" rx="0" fill="#e4e0d6" stroke="#4a4945" stroke-width="1.1"/>
-<path d="M600.9125,686 L600.9125,716" fill="none" stroke="#4a4945" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" />
-<rect x="606.8" y="694.0" width="22.9" height="15.0" rx="0" fill="#f2e6c9" stroke="#4a4945" stroke-width="1.1"/>
-<rect x="606.8" y="709.0" width="22.9" height="15.0" rx="0" fill="#d9e7f5" stroke="#4a4945" stroke-width="1.1"/>
-<rect x="632.6" y="694.0" width="10.3" height="30.0" rx="0" fill="#e4e0d6" stroke="#4a4945" stroke-width="1.1"/>
-<path d="M637.7875,686 L637.7875,716" fill="none" stroke="#4a4945" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" />
-<rect x="643.7" y="694.0" width="22.9" height="15.0" rx="0" fill="#f2e6c9" stroke="#4a4945" stroke-width="1.1"/>
-<rect x="643.7" y="709.0" width="22.9" height="15.0" rx="0" fill="#d9e7f5" stroke="#4a4945" stroke-width="1.1"/>
-<rect x="669.5" y="694.0" width="10.3" height="30.0" rx="0" fill="#e4e0d6" stroke="#4a4945" stroke-width="1.1"/>
-<path d="M674.6625,686 L674.6625,716" fill="none" stroke="#4a4945" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" />
-<rect x="680.6" y="694.0" width="22.9" height="15.0" rx="0" fill="#f2e6c9" stroke="#4a4945" stroke-width="1.1"/>
-<rect x="680.6" y="709.0" width="22.9" height="15.0" rx="0" fill="#d9e7f5" stroke="#4a4945" stroke-width="1.1"/>
-<rect x="706.4" y="694.0" width="10.3" height="30.0" rx="0" fill="#e4e0d6" stroke="#4a4945" stroke-width="1.1"/>
-<path d="M711.5375,686 L711.5375,716" fill="none" stroke="#4a4945" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" />
-<rect x="717.4" y="694.0" width="22.9" height="15.0" rx="0" fill="#f2e6c9" stroke="#4a4945" stroke-width="1.1"/>
-<rect x="717.4" y="709.0" width="22.9" height="15.0" rx="0" fill="#d9e7f5" stroke="#4a4945" stroke-width="1.1"/>
-<rect x="743.2" y="694.0" width="10.3" height="30.0" rx="0" fill="#e4e0d6" stroke="#4a4945" stroke-width="1.1"/>
-<path d="M748.4125,686 L748.4125,716" fill="none" stroke="#4a4945" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" />
-<rect x="754.3" y="694.0" width="22.9" height="15.0" rx="0" fill="#f2e6c9" stroke="#4a4945" stroke-width="1.1"/>
-<rect x="754.3" y="709.0" width="22.9" height="15.0" rx="0" fill="#d9e7f5" stroke="#4a4945" stroke-width="1.1"/>
-<rect x="780.1" y="694.0" width="10.3" height="30.0" rx="0" fill="#e4e0d6" stroke="#4a4945" stroke-width="1.1"/>
-<path d="M785.2875,686 L785.2875,716" fill="none" stroke="#4a4945" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" />
-<rect x="791.2" y="694.0" width="22.9" height="15.0" rx="0" fill="#f2e6c9" stroke="#4a4945" stroke-width="1.1"/>
-<rect x="791.2" y="709.0" width="22.9" height="15.0" rx="0" fill="#d9e7f5" stroke="#4a4945" stroke-width="1.1"/>
-<line x1="524.0" y1="734.0" x2="811.0" y2="734.0" stroke="#b4521f" stroke-width="1.4" marker-end="url(#ao)"/>
-<line x1="811.0" y1="742.0" x2="524.0" y2="742.0" stroke="#2a78d6" stroke-width="1.4" marker-end="url(#aa)"/>
-<text x="667.5" y="760.0" font-size="10.5" text-anchor="middle" fill="#8a8984" font-weight="normal" font-style="italic">counter-current mixer-settlers (organic →, aqueous ←)</text>
-<line x1="838.0" y1="666.0" x2="838.0" y2="776.0" stroke="#a2512a" stroke-width="1.6" marker-end="url(#aw)"/>
-<text x="844.0" y="792.0" font-size="11.5" text-anchor="end" fill="#a2512a" font-weight="600" font-style="normal">NaCl / NH₄Cl effluent</text>
-<text x="844.0" y="806.0" font-size="11.5" text-anchor="end" fill="#a2512a" font-weight="600" font-style="normal">→ wastewater treatment</text>
-<rect x="884.0" y="564.0" width="165.0" height="100.0" rx="6" fill="#ffffff" stroke="#1b1b1a" stroke-width="1.6"/>
-<text x="966.5" y="596.0" font-size="14.5" text-anchor="middle" fill="#1b1b1a" font-weight="700" font-style="normal">Precipitation</text>
-<text x="966.5" y="615.0" font-size="12" text-anchor="middle" fill="#52514e" font-weight="normal" font-style="normal">Oxalate, carbonate or</text>
-<text x="966.5" y="630.0" font-size="12" text-anchor="middle" fill="#52514e" font-weight="normal" font-style="normal">hydroxide of each</text>
-<text x="966.5" y="645.0" font-size="12" text-anchor="middle" fill="#52514e" font-weight="normal" font-style="normal">pure element</text>
-<text x="966.5" y="534.0" font-size="11.5" text-anchor="middle" fill="#2a78d6" font-weight="600" font-style="normal">H₂C₂O₄ or NH₄HCO₃ (or NH₃)</text>
-<line x1="966.5" y1="540.0" x2="966.5" y2="561.0" stroke="#2a78d6" stroke-width="1.8" marker-end="url(#ar)"/>
-<path d="M926.5,690 L926.5,732 Q926.5,740 934.5,740 L978.5,740 Q986.5,740 986.5,732 L986.5,690" fill="#eef3ea" stroke="#4a4945" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" />
-<rect x="949.5" y="676.0" width="14.0" height="10.0" rx="0" fill="#ffffff" stroke="#4a4945" stroke-width="1.1"/>
-<path d="M956.5,686 L956.5,726 M944.5,726 L968.5,726" fill="none" stroke="#4a4945" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" />
-<path d="M926.5,690 L986.5,690" fill="none" stroke="#4a4945" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" />
-<rect x="936.5" y="732.0" width="4.0" height="4.0" rx="0" fill="#ffffff" stroke="#4a4945" stroke-width="0.8"/>
-<rect x="946.5" y="734.0" width="4.0" height="4.0" rx="0" fill="#ffffff" stroke="#4a4945" stroke-width="0.8"/>
-<rect x="958.5" y="733.0" width="4.0" height="4.0" rx="0" fill="#ffffff" stroke="#4a4945" stroke-width="0.8"/>
-<rect x="970.5" y="731.0" width="4.0" height="4.0" rx="0" fill="#ffffff" stroke="#4a4945" stroke-width="0.8"/>
-<rect x="940.5" y="726.0" width="4.0" height="4.0" rx="0" fill="#ffffff" stroke="#4a4945" stroke-width="0.8"/>
-<rect x="964.5" y="727.0" width="4.0" height="4.0" rx="0" fill="#ffffff" stroke="#4a4945" stroke-width="0.8"/>
-<text x="956.5" y="760.0" font-size="10.5" text-anchor="middle" fill="#8a8984" font-weight="normal" font-style="italic">precipitation tank</text>
-<line x1="1037.0" y1="666.0" x2="1037.0" y2="776.0" stroke="#a2512a" stroke-width="1.6" marker-end="url(#aw)"/>
-<text x="1043.0" y="792.0" font-size="11.5" text-anchor="end" fill="#a2512a" font-weight="600" font-style="normal">Mother liquor</text>
-<text x="1043.0" y="806.0" font-size="11.5" text-anchor="end" fill="#a2512a" font-weight="600" font-style="normal">→ treatment</text>
-<rect x="1083.0" y="564.0" width="150.0" height="100.0" rx="6" fill="#ffffff" stroke="#1b1b1a" stroke-width="1.6"/>
-<text x="1158.0" y="595.0" font-size="14.5" text-anchor="middle" fill="#1b1b1a" font-weight="700" font-style="normal">Filtration</text>
-<text x="1158.0" y="612.0" font-size="14.5" text-anchor="middle" fill="#1b1b1a" font-weight="700" font-style="normal">&amp; washing</text>
-<text x="1158.0" y="631.0" font-size="12" text-anchor="middle" fill="#52514e" font-weight="normal" font-style="normal">Pure RE oxalate /</text>
-<text x="1158.0" y="646.0" font-size="12" text-anchor="middle" fill="#52514e" font-weight="normal" font-style="normal">carbonate cake</text>
-<text x="1158.0" y="534.0" font-size="11.5" text-anchor="middle" fill="#2a78d6" font-weight="600" font-style="normal">Wash water</text>
-<line x1="1158.0" y1="540.0" x2="1158.0" y2="561.0" stroke="#2a78d6" stroke-width="1.8" marker-end="url(#ar)"/>
-<path d="M1110.0,704 L1198.0,704 M1110.0,718 L1198.0,718" fill="none" stroke="#4a4945" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" />
-<circle cx="1110.0" cy="711.0" r="7.0" fill="#eceae4" stroke="#4a4945" stroke-width="1.4"/>
-<circle cx="1198.0" cy="711.0" r="7.0" fill="#eceae4" stroke="#4a4945" stroke-width="1.4"/>
-<rect x="1118.0" y="699.0" width="60.0" height="5.0" rx="0" fill="#efe7d6" stroke="#4a4945" stroke-width="0.8"/>
-<rect x="1122.0" y="720.0" width="12.0" height="8.0" rx="0" fill="#dcd8cf" stroke="#4a4945" stroke-width="1"/>
-<rect x="1138.0" y="720.0" width="12.0" height="8.0" rx="0" fill="#dcd8cf" stroke="#4a4945" stroke-width="1"/>
-<rect x="1154.0" y="720.0" width="12.0" height="8.0" rx="0" fill="#dcd8cf" stroke="#4a4945" stroke-width="1"/>
-<rect x="1170.0" y="720.0" width="12.0" height="8.0" rx="0" fill="#dcd8cf" stroke="#4a4945" stroke-width="1"/>
-<path d="M1120.0,682 L1120.0,696" fill="none" stroke="#4a4945" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" />
-<path d="M1150.0,684 L1150.0,690 M1146.0,694 l4,-4 l4,4" fill="none" stroke="#2a78d6" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
-<path d="M1166.0,684 L1166.0,690 M1162.0,694 l4,-4 l4,4" fill="none" stroke="#2a78d6" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
-<path d="M1202.0,718 L1210.0,738 L1222.0,738" fill="none" stroke="#4a4945" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" />
-<path d="M1098.0,740 L1224.0,740" fill="none" stroke="#4a4945" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
-<text x="1158.0" y="760.0" font-size="10.5" text-anchor="middle" fill="#8a8984" font-weight="normal" font-style="italic">vacuum belt filter</text>
-<rect x="1267.0" y="564.0" width="165.0" height="100.0" rx="6" fill="#ffffff" stroke="#1b1b1a" stroke-width="1.6"/>
-<text x="1349.5" y="596.0" font-size="14.5" text-anchor="middle" fill="#1b1b1a" font-weight="700" font-style="normal">Calcination</text>
-<text x="1349.5" y="615.0" font-size="12" text-anchor="middle" fill="#52514e" font-weight="normal" font-style="normal">≈ 800–1000 °C</text>
-<text x="1349.5" y="630.0" font-size="12" text-anchor="middle" fill="#52514e" font-weight="normal" font-style="normal">oxalate or carbonate</text>
-<text x="1349.5" y="645.0" font-size="12" text-anchor="middle" fill="#52514e" font-weight="normal" font-style="normal">→ oxide</text>
-<rect x="1295.5" y="690.0" width="76.0" height="46.0" rx="0" fill="#e7dfd3" stroke="#4a4945" stroke-width="1.6"/>
-<rect x="1303.5" y="696.0" width="60.0" height="34.0" rx="0" fill="#fff3e4" stroke="#4a4945" stroke-width="1"/>
-<rect x="1309.5" y="718.0" width="14.0" height="6.0" rx="0" fill="#ffffff" stroke="#4a4945" stroke-width="1"/>
-<rect x="1327.5" y="718.0" width="14.0" height="6.0" rx="0" fill="#ffffff" stroke="#4a4945" stroke-width="1"/>
-<rect x="1345.5" y="718.0" width="14.0" height="6.0" rx="0" fill="#ffffff" stroke="#4a4945" stroke-width="1"/>
-<path d="M1309.5,724 L1357.5,724" fill="none" stroke="#4a4945" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
-<path d="M1321.5,712 q6,-4 4,-12 q-1,6 -6,6 q2,-6 -3,-9 q0,8 -5,11 z" fill="#f4a259" stroke="#4a4945" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
-<rect x="1371.5" y="680.0" width="10.0" height="18.0" rx="0" fill="#eceae4" stroke="#4a4945" stroke-width="1.2"/>
-<path d="M1376.5,676 q4,-3 0,-6" fill="none" stroke="#8a8984" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
-<path d="M1295.5,696 L1289.5,696 L1289.5,730 L1295.5,730" fill="none" stroke="#4a4945" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" />
-<path d="M1283.5,740 L1391.5,740" fill="none" stroke="#4a4945" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
-<text x="1339.5" y="760.0" font-size="10.5" text-anchor="middle" fill="#8a8984" font-weight="normal" font-style="italic">calciner (static, trays)</text>
-<line x1="1420.0" y1="666.0" x2="1420.0" y2="776.0" stroke="#a2512a" stroke-width="1.6" marker-end="url(#aw)"/>
-<text x="1426.0" y="792.0" font-size="11.5" text-anchor="end" fill="#a2512a" font-weight="600" font-style="normal">CO₂ / H₂O</text>
-<text x="1426.0" y="806.0" font-size="11.5" text-anchor="end" fill="#a2512a" font-weight="600" font-style="normal">off-gas</text>
-<rect x="1466.0" y="564.0" width="200.0" height="100.0" rx="50.0" fill="#e6f2e9" stroke="#1e7a3c" stroke-width="2.2"/>
-<text x="1566.0" y="587.5" font-size="14.5" text-anchor="middle" fill="#1b1b1a" font-weight="700" font-style="normal">High-purity</text>
-<text x="1566.0" y="604.5" font-size="14.5" text-anchor="middle" fill="#1b1b1a" font-weight="700" font-style="normal">oxides</text>
-<text x="1566.0" y="623.5" font-size="12" text-anchor="middle" fill="#52514e" font-weight="normal" font-style="normal">La₂O₃ · CeO₂ · Pr₆O₁₁</text>
-<text x="1566.0" y="638.5" font-size="12" text-anchor="middle" fill="#52514e" font-weight="normal" font-style="normal">Nd₂O₃ · Sm₂O₃ · Y₂O₃</text>
-<text x="1566.0" y="653.5" font-size="12" text-anchor="middle" fill="#52514e" font-weight="normal" font-style="normal">≈ 99–99.99 %</text>
-<rect x="1518.0" y="698.0" width="28.0" height="40.0" rx="4" fill="#ffffff" stroke="#4a4945" stroke-width="1.4"/>
-<path d="M1518.0,708 L1546.0,708 M1518.0,728 L1546.0,728" fill="none" stroke="#4a4945" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
-<rect x="1552.0" y="698.0" width="28.0" height="40.0" rx="4" fill="#ffffff" stroke="#4a4945" stroke-width="1.4"/>
-<path d="M1552.0,708 L1580.0,708 M1552.0,728 L1580.0,728" fill="none" stroke="#4a4945" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
-<rect x="1586.0" y="698.0" width="28.0" height="40.0" rx="4" fill="#ffffff" stroke="#4a4945" stroke-width="1.4"/>
-<path d="M1586.0,708 L1614.0,708 M1586.0,728 L1614.0,728" fill="none" stroke="#4a4945" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
-<path d="M1510.0,740 L1622.0,740" fill="none" stroke="#4a4945" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
-<text x="1566.0" y="760.0" font-size="10.5" text-anchor="middle" fill="#8a8984" font-weight="normal" font-style="italic">packed product</text>
+<rect x="92.0" y="564.0" width="164.0" height="100.0" rx="6" fill="#ffffff" stroke="#1b1b1a" stroke-width="1.6" stroke-dasharray="7,5"/>
+<text x="174.0" y="596.0" font-size="14.5" text-anchor="middle" fill="#1b1b1a" font-weight="700" font-style="normal">Ce removal</text>
+<text x="174.0" y="615.0" font-size="12" text-anchor="middle" fill="#52514e" font-weight="normal" font-style="normal">(optional)</text>
+<text x="174.0" y="630.0" font-size="12" text-anchor="middle" fill="#52514e" font-weight="normal" font-style="normal">Ce³⁺ → Ce⁴⁺, then</text>
+<text x="174.0" y="645.0" font-size="12" text-anchor="middle" fill="#52514e" font-weight="normal" font-style="normal">extract or precipitate</text>
+<text x="174.0" y="534.0" font-size="11.5" text-anchor="middle" fill="#2a78d6" font-weight="600" font-style="normal">Oxidant</text>
+<line x1="174.0" y1="540.0" x2="174.0" y2="561.0" stroke="#2a78d6" stroke-width="1.8" marker-end="url(#ar)"/>
+<path d="M134.0,690 L134.0,732 Q134.0,740 142.0,740 L186.0,740 Q194.0,740 194.0,732 L194.0,690" fill="#d9e7f5" stroke="#4a4945" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="157.0" y="676.0" width="14.0" height="10.0" rx="0" fill="#ffffff" stroke="#4a4945" stroke-width="1.1"/>
+<path d="M164.0,686 L164.0,726 M152.0,726 L176.0,726" fill="none" stroke="#4a4945" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M134.0,690 L194.0,690" fill="none" stroke="#4a4945" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M118.0,734 L178.0,734" fill="none" stroke="#4a4945" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="148.0" cy="724.0" r="2.2" fill="#ffffff" stroke="#4a4945" stroke-width="0.8"/>
+<circle cx="156.0" cy="716.0" r="2.2" fill="#ffffff" stroke="#4a4945" stroke-width="0.8"/>
+<circle cx="170.0" cy="722.0" r="2.2" fill="#ffffff" stroke="#4a4945" stroke-width="0.8"/>
+<circle cx="178.0" cy="710.0" r="2.2" fill="#ffffff" stroke="#4a4945" stroke-width="0.8"/>
+<circle cx="144.0" cy="708.0" r="2.2" fill="#ffffff" stroke="#4a4945" stroke-width="0.8"/>
+<text x="164.0" y="760.0" font-size="10.5" text-anchor="middle" fill="#8a8984" font-weight="normal" font-style="italic">oxidation reactor</text>
+<line x1="244.0" y1="666.0" x2="244.0" y2="776.0" stroke="#a2512a" stroke-width="1.6" marker-end="url(#aw)"/>
+<text x="250.0" y="792.0" font-size="11.5" text-anchor="end" fill="#a2512a" font-weight="600" font-style="normal">CeO₂ product</text>
+<rect x="284.0" y="564.0" width="164.0" height="100.0" rx="6" fill="#ffffff" stroke="#1b1b1a" stroke-width="1.6"/>
+<text x="366.0" y="587.5" font-size="14.5" text-anchor="middle" fill="#1b1b1a" font-weight="700" font-style="normal">Group</text>
+<text x="366.0" y="604.5" font-size="14.5" text-anchor="middle" fill="#1b1b1a" font-weight="700" font-style="normal">separation</text>
+<text x="366.0" y="623.5" font-size="12" text-anchor="middle" fill="#52514e" font-weight="normal" font-style="normal">SX split: light |</text>
+<text x="366.0" y="638.5" font-size="12" text-anchor="middle" fill="#52514e" font-weight="normal" font-style="normal">medium + heavy</text>
+<text x="366.0" y="653.5" font-size="12" text-anchor="middle" fill="#52514e" font-weight="normal" font-style="normal">(e.g. at Nd | Sm)</text>
+<text x="366.0" y="520.0" font-size="11.5" text-anchor="middle" fill="#2a78d6" font-weight="600" font-style="normal">Extractant</text>
+<text x="366.0" y="534.0" font-size="11.5" text-anchor="middle" fill="#2a78d6" font-weight="600" font-style="normal">(PC88A / D2EHPA)</text>
+<line x1="366.0" y1="540.0" x2="366.0" y2="561.0" stroke="#2a78d6" stroke-width="1.8" marker-end="url(#ar)"/>
+<rect x="311.0" y="694.0" width="8.0" height="30.0" rx="0" fill="#e4e0d6" stroke="#4a4945" stroke-width="1.1"/>
+<path d="M314.99,686 L314.99,716" fill="none" stroke="#4a4945" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="319.6" y="694.0" width="17.7" height="15.0" rx="0" fill="#f2e6c9" stroke="#4a4945" stroke-width="1.1"/>
+<rect x="319.6" y="709.0" width="17.7" height="15.0" rx="0" fill="#d9e7f5" stroke="#4a4945" stroke-width="1.1"/>
+<rect x="339.5" y="694.0" width="8.0" height="30.0" rx="0" fill="#e4e0d6" stroke="#4a4945" stroke-width="1.1"/>
+<path d="M343.49,686 L343.49,716" fill="none" stroke="#4a4945" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="348.1" y="694.0" width="17.7" height="15.0" rx="0" fill="#f2e6c9" stroke="#4a4945" stroke-width="1.1"/>
+<rect x="348.1" y="709.0" width="17.7" height="15.0" rx="0" fill="#d9e7f5" stroke="#4a4945" stroke-width="1.1"/>
+<rect x="368.0" y="694.0" width="8.0" height="30.0" rx="0" fill="#e4e0d6" stroke="#4a4945" stroke-width="1.1"/>
+<path d="M371.99,686 L371.99,716" fill="none" stroke="#4a4945" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="376.6" y="694.0" width="17.7" height="15.0" rx="0" fill="#f2e6c9" stroke="#4a4945" stroke-width="1.1"/>
+<rect x="376.6" y="709.0" width="17.7" height="15.0" rx="0" fill="#d9e7f5" stroke="#4a4945" stroke-width="1.1"/>
+<rect x="396.5" y="694.0" width="8.0" height="30.0" rx="0" fill="#e4e0d6" stroke="#4a4945" stroke-width="1.1"/>
+<path d="M400.49,686 L400.49,716" fill="none" stroke="#4a4945" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="405.1" y="694.0" width="17.7" height="15.0" rx="0" fill="#f2e6c9" stroke="#4a4945" stroke-width="1.1"/>
+<rect x="405.1" y="709.0" width="17.7" height="15.0" rx="0" fill="#d9e7f5" stroke="#4a4945" stroke-width="1.1"/>
+<line x1="313.0" y1="734.0" x2="419.0" y2="734.0" stroke="#b4521f" stroke-width="1.4" marker-end="url(#ao)"/>
+<line x1="419.0" y1="742.0" x2="313.0" y2="742.0" stroke="#2a78d6" stroke-width="1.4" marker-end="url(#aa)"/>
+<text x="366.0" y="760.0" font-size="10.5" text-anchor="middle" fill="#8a8984" font-weight="normal" font-style="italic">mixer-settler train</text>
+<rect x="476.0" y="564.0" width="164.0" height="100.0" rx="6" fill="#fff7e3" stroke="#c98500" stroke-width="3"/>
+<text x="558.0" y="587.5" font-size="14.5" text-anchor="middle" fill="#1b1b1a" font-weight="700" font-style="normal">Individual</text>
+<text x="558.0" y="604.5" font-size="14.5" text-anchor="middle" fill="#1b1b1a" font-weight="700" font-style="normal">separations</text>
+<text x="558.0" y="623.5" font-size="12" text-anchor="middle" fill="#52514e" font-weight="normal" font-style="normal">Extraction + scrub,</text>
+<text x="558.0" y="638.5" font-size="12" text-anchor="middle" fill="#52514e" font-weight="normal" font-style="normal">10s to &gt;100 stages</text>
+<text x="558.0" y="653.5" font-size="12" text-anchor="middle" fill="#52514e" font-weight="normal" font-style="normal">pairs La|Ce to Sm|Y</text>
+<text x="558.0" y="534.0" font-size="11.5" text-anchor="middle" fill="#2a78d6" font-weight="600" font-style="normal">HCl (scrub)</text>
+<line x1="558.0" y1="540.0" x2="558.0" y2="561.0" stroke="#2a78d6" stroke-width="1.8" marker-end="url(#ar)"/>
+<rect x="503.0" y="694.0" width="5.3" height="30.0" rx="0" fill="#e4e0d6" stroke="#4a4945" stroke-width="1.1"/>
+<path d="M505.66,686 L505.66,716" fill="none" stroke="#4a4945" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="508.7" y="694.0" width="11.8" height="15.0" rx="0" fill="#f2e6c9" stroke="#4a4945" stroke-width="1.1"/>
+<rect x="508.7" y="709.0" width="11.8" height="15.0" rx="0" fill="#d9e7f5" stroke="#4a4945" stroke-width="1.1"/>
+<rect x="522.0" y="694.0" width="5.3" height="30.0" rx="0" fill="#e4e0d6" stroke="#4a4945" stroke-width="1.1"/>
+<path d="M524.66,686 L524.66,716" fill="none" stroke="#4a4945" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="527.7" y="694.0" width="11.8" height="15.0" rx="0" fill="#f2e6c9" stroke="#4a4945" stroke-width="1.1"/>
+<rect x="527.7" y="709.0" width="11.8" height="15.0" rx="0" fill="#d9e7f5" stroke="#4a4945" stroke-width="1.1"/>
+<rect x="541.0" y="694.0" width="5.3" height="30.0" rx="0" fill="#e4e0d6" stroke="#4a4945" stroke-width="1.1"/>
+<path d="M543.66,686 L543.66,716" fill="none" stroke="#4a4945" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="546.7" y="694.0" width="11.8" height="15.0" rx="0" fill="#f2e6c9" stroke="#4a4945" stroke-width="1.1"/>
+<rect x="546.7" y="709.0" width="11.8" height="15.0" rx="0" fill="#d9e7f5" stroke="#4a4945" stroke-width="1.1"/>
+<rect x="560.0" y="694.0" width="5.3" height="30.0" rx="0" fill="#e4e0d6" stroke="#4a4945" stroke-width="1.1"/>
+<path d="M562.66,686 L562.66,716" fill="none" stroke="#4a4945" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="565.7" y="694.0" width="11.8" height="15.0" rx="0" fill="#f2e6c9" stroke="#4a4945" stroke-width="1.1"/>
+<rect x="565.7" y="709.0" width="11.8" height="15.0" rx="0" fill="#d9e7f5" stroke="#4a4945" stroke-width="1.1"/>
+<rect x="579.0" y="694.0" width="5.3" height="30.0" rx="0" fill="#e4e0d6" stroke="#4a4945" stroke-width="1.1"/>
+<path d="M581.66,686 L581.66,716" fill="none" stroke="#4a4945" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="584.7" y="694.0" width="11.8" height="15.0" rx="0" fill="#f2e6c9" stroke="#4a4945" stroke-width="1.1"/>
+<rect x="584.7" y="709.0" width="11.8" height="15.0" rx="0" fill="#d9e7f5" stroke="#4a4945" stroke-width="1.1"/>
+<rect x="598.0" y="694.0" width="5.3" height="30.0" rx="0" fill="#e4e0d6" stroke="#4a4945" stroke-width="1.1"/>
+<path d="M600.66,686 L600.66,716" fill="none" stroke="#4a4945" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="603.7" y="694.0" width="11.8" height="15.0" rx="0" fill="#f2e6c9" stroke="#4a4945" stroke-width="1.1"/>
+<rect x="603.7" y="709.0" width="11.8" height="15.0" rx="0" fill="#d9e7f5" stroke="#4a4945" stroke-width="1.1"/>
+<line x1="505.0" y1="734.0" x2="611.0" y2="734.0" stroke="#b4521f" stroke-width="1.4" marker-end="url(#ao)"/>
+<line x1="611.0" y1="742.0" x2="505.0" y2="742.0" stroke="#2a78d6" stroke-width="1.4" marker-end="url(#aa)"/>
+<text x="558.0" y="760.0" font-size="10.5" text-anchor="middle" fill="#8a8984" font-weight="normal" font-style="italic">mixer-settlers (org →, aq ←)</text>
+<rect x="668.0" y="564.0" width="164.0" height="100.0" rx="6" fill="#ffffff" stroke="#1b1b1a" stroke-width="1.6"/>
+<text x="750.0" y="587.5" font-size="14.5" text-anchor="middle" fill="#1b1b1a" font-weight="700" font-style="normal">Stripping &amp;</text>
+<text x="750.0" y="604.5" font-size="14.5" text-anchor="middle" fill="#1b1b1a" font-weight="700" font-style="normal">regeneration</text>
+<text x="750.0" y="623.5" font-size="12" text-anchor="middle" fill="#52514e" font-weight="normal" font-style="normal">Acid strips metal</text>
+<text x="750.0" y="638.5" font-size="12" text-anchor="middle" fill="#52514e" font-weight="normal" font-style="normal">back into water;</text>
+<text x="750.0" y="653.5" font-size="12" text-anchor="middle" fill="#52514e" font-weight="normal" font-style="normal">organic recycled</text>
+<text x="750.0" y="520.0" font-size="11.5" text-anchor="middle" fill="#2a78d6" font-weight="600" font-style="normal">HCl or HNO₃ (strip)</text>
+<text x="750.0" y="534.0" font-size="11.5" text-anchor="middle" fill="#2a78d6" font-weight="600" font-style="normal">NaOH / NH₃</text>
+<line x1="750.0" y1="540.0" x2="750.0" y2="561.0" stroke="#2a78d6" stroke-width="1.8" marker-end="url(#ar)"/>
+<rect x="685.0" y="694.0" width="10.6" height="30.0" rx="0" fill="#e4e0d6" stroke="#4a4945" stroke-width="1.1"/>
+<path d="M690.32,686 L690.32,716" fill="none" stroke="#4a4945" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="696.4" y="694.0" width="23.6" height="15.0" rx="0" fill="#f2e6c9" stroke="#4a4945" stroke-width="1.1"/>
+<rect x="696.4" y="709.0" width="23.6" height="15.0" rx="0" fill="#d9e7f5" stroke="#4a4945" stroke-width="1.1"/>
+<rect x="723.0" y="694.0" width="10.6" height="30.0" rx="0" fill="#e4e0d6" stroke="#4a4945" stroke-width="1.1"/>
+<path d="M728.32,686 L728.32,716" fill="none" stroke="#4a4945" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="734.4" y="694.0" width="23.6" height="15.0" rx="0" fill="#f2e6c9" stroke="#4a4945" stroke-width="1.1"/>
+<rect x="734.4" y="709.0" width="23.6" height="15.0" rx="0" fill="#d9e7f5" stroke="#4a4945" stroke-width="1.1"/>
+<rect x="761.0" y="694.0" width="10.6" height="30.0" rx="0" fill="#e4e0d6" stroke="#4a4945" stroke-width="1.1"/>
+<path d="M766.32,686 L766.32,716" fill="none" stroke="#4a4945" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="772.4" y="694.0" width="23.6" height="15.0" rx="0" fill="#f2e6c9" stroke="#4a4945" stroke-width="1.1"/>
+<rect x="772.4" y="709.0" width="23.6" height="15.0" rx="0" fill="#d9e7f5" stroke="#4a4945" stroke-width="1.1"/>
+<line x1="687.0" y1="734.0" x2="793.0" y2="734.0" stroke="#b4521f" stroke-width="1.4" marker-end="url(#ao)"/>
+<line x1="793.0" y1="742.0" x2="687.0" y2="742.0" stroke="#2a78d6" stroke-width="1.4" marker-end="url(#aa)"/>
+<text x="740.0" y="760.0" font-size="10.5" text-anchor="middle" fill="#8a8984" font-weight="normal" font-style="italic">strip mixer-settlers</text>
+<line x1="820.0" y1="666.0" x2="820.0" y2="776.0" stroke="#a2512a" stroke-width="1.6" marker-end="url(#aw)"/>
+<text x="826.0" y="792.0" font-size="11.5" text-anchor="end" fill="#a2512a" font-weight="600" font-style="normal">NaCl / NH₄Cl</text>
+<text x="826.0" y="806.0" font-size="11.5" text-anchor="end" fill="#a2512a" font-weight="600" font-style="normal">effluent → treatment</text>
+<rect x="860.0" y="564.0" width="164.0" height="100.0" rx="6" fill="#ffffff" stroke="#1b1b1a" stroke-width="1.6"/>
+<text x="942.0" y="587.5" font-size="14.5" text-anchor="middle" fill="#1b1b1a" font-weight="700" font-style="normal">Organic</text>
+<text x="942.0" y="604.5" font-size="14.5" text-anchor="middle" fill="#1b1b1a" font-weight="700" font-style="normal">removal</text>
+<text x="942.0" y="623.5" font-size="12" text-anchor="middle" fill="#52514e" font-weight="normal" font-style="normal">Removes entrained</text>
+<text x="942.0" y="638.5" font-size="12" text-anchor="middle" fill="#52514e" font-weight="normal" font-style="normal">solvent: settler,</text>
+<text x="942.0" y="653.5" font-size="12" text-anchor="middle" fill="#52514e" font-weight="normal" font-style="normal">coalescer, carbon</text>
+<rect x="874.0" y="700.0" width="62.0" height="26.0" rx="13" fill="#d9e7f5" stroke="#4a4945" stroke-width="1.4"/>
+<circle cx="886.0" cy="710.0" r="2.0" fill="#f2e6c9" stroke="#4a4945" stroke-width="0.8"/>
+<circle cx="894.0" cy="716.0" r="2.5" fill="#f2e6c9" stroke="#4a4945" stroke-width="0.8"/>
+<circle cx="904.0" cy="708.0" r="3.0" fill="#f2e6c9" stroke="#4a4945" stroke-width="0.8"/>
+<circle cx="916.0" cy="712.0" r="3.5" fill="#f2e6c9" stroke="#4a4945" stroke-width="0.8"/>
+<path d="M924.0,702 L924.0,724" fill="none" stroke="#4a4945" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2,2"/>
+<path d="M936.0,713 L948.0,713" fill="none" stroke="#4a4945" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="948.0" y="684.0" width="22.0" height="52.0" rx="4" fill="#5f5d58" stroke="#4a4945" stroke-width="1.4"/>
+<path d="M952.0,694 L966.0,694" fill="none" stroke="#cfcac0" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M952.0,704 L966.0,704" fill="none" stroke="#cfcac0" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M952.0,714 L966.0,714" fill="none" stroke="#cfcac0" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M952.0,724 L966.0,724" fill="none" stroke="#cfcac0" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M959.0,736 L959.0,742 L978.0,742" fill="none" stroke="#4a4945" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M870.0,742 L940.0,742" fill="none" stroke="#4a4945" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<text x="932.0" y="760.0" font-size="10.5" text-anchor="middle" fill="#8a8984" font-weight="normal" font-style="italic">coalescer + carbon column</text>
+<line x1="1012.0" y1="666.0" x2="1012.0" y2="776.0" stroke="#a2512a" stroke-width="1.6" marker-end="url(#aw)"/>
+<text x="1018.0" y="792.0" font-size="11.5" text-anchor="end" fill="#a2512a" font-weight="600" font-style="normal">Recovered solvent</text>
+<text x="1018.0" y="806.0" font-size="11.5" text-anchor="end" fill="#a2512a" font-weight="600" font-style="normal">→ back to SX</text>
+<rect x="1052.0" y="564.0" width="164.0" height="100.0" rx="6" fill="#ffffff" stroke="#1b1b1a" stroke-width="1.6"/>
+<text x="1134.0" y="596.0" font-size="14.5" text-anchor="middle" fill="#1b1b1a" font-weight="700" font-style="normal">Precipitation</text>
+<text x="1134.0" y="615.0" font-size="12" text-anchor="middle" fill="#52514e" font-weight="normal" font-style="normal">Oxalate, carbonate</text>
+<text x="1134.0" y="630.0" font-size="12" text-anchor="middle" fill="#52514e" font-weight="normal" font-style="normal">or hydroxide of</text>
+<text x="1134.0" y="645.0" font-size="12" text-anchor="middle" fill="#52514e" font-weight="normal" font-style="normal">each element</text>
+<text x="1134.0" y="520.0" font-size="11.5" text-anchor="middle" fill="#2a78d6" font-weight="600" font-style="normal">H₂C₂O₄ or NH₄HCO₃</text>
+<text x="1134.0" y="534.0" font-size="11.5" text-anchor="middle" fill="#2a78d6" font-weight="600" font-style="normal">(or NH₃)</text>
+<line x1="1134.0" y1="540.0" x2="1134.0" y2="561.0" stroke="#2a78d6" stroke-width="1.8" marker-end="url(#ar)"/>
+<path d="M1094.0,690 L1094.0,732 Q1094.0,740 1102.0,740 L1146.0,740 Q1154.0,740 1154.0,732 L1154.0,690" fill="#eef3ea" stroke="#4a4945" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="1117.0" y="676.0" width="14.0" height="10.0" rx="0" fill="#ffffff" stroke="#4a4945" stroke-width="1.1"/>
+<path d="M1124.0,686 L1124.0,726 M1112.0,726 L1136.0,726" fill="none" stroke="#4a4945" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M1094.0,690 L1154.0,690" fill="none" stroke="#4a4945" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="1104.0" y="732.0" width="4.0" height="4.0" rx="0" fill="#ffffff" stroke="#4a4945" stroke-width="0.8"/>
+<rect x="1114.0" y="734.0" width="4.0" height="4.0" rx="0" fill="#ffffff" stroke="#4a4945" stroke-width="0.8"/>
+<rect x="1126.0" y="733.0" width="4.0" height="4.0" rx="0" fill="#ffffff" stroke="#4a4945" stroke-width="0.8"/>
+<rect x="1138.0" y="731.0" width="4.0" height="4.0" rx="0" fill="#ffffff" stroke="#4a4945" stroke-width="0.8"/>
+<rect x="1108.0" y="726.0" width="4.0" height="4.0" rx="0" fill="#ffffff" stroke="#4a4945" stroke-width="0.8"/>
+<rect x="1132.0" y="727.0" width="4.0" height="4.0" rx="0" fill="#ffffff" stroke="#4a4945" stroke-width="0.8"/>
+<text x="1124.0" y="760.0" font-size="10.5" text-anchor="middle" fill="#8a8984" font-weight="normal" font-style="italic">precipitation tank</text>
+<line x1="1204.0" y1="666.0" x2="1204.0" y2="776.0" stroke="#a2512a" stroke-width="1.6" marker-end="url(#aw)"/>
+<text x="1210.0" y="792.0" font-size="11.5" text-anchor="end" fill="#a2512a" font-weight="600" font-style="normal">Mother liquor</text>
+<text x="1210.0" y="806.0" font-size="11.5" text-anchor="end" fill="#a2512a" font-weight="600" font-style="normal">→ treatment</text>
+<rect x="1244.0" y="564.0" width="164.0" height="100.0" rx="6" fill="#ffffff" stroke="#1b1b1a" stroke-width="1.6"/>
+<text x="1326.0" y="595.0" font-size="14.5" text-anchor="middle" fill="#1b1b1a" font-weight="700" font-style="normal">Filtration</text>
+<text x="1326.0" y="612.0" font-size="14.5" text-anchor="middle" fill="#1b1b1a" font-weight="700" font-style="normal">&amp; washing</text>
+<text x="1326.0" y="631.0" font-size="12" text-anchor="middle" fill="#52514e" font-weight="normal" font-style="normal">Pure RE oxalate /</text>
+<text x="1326.0" y="646.0" font-size="12" text-anchor="middle" fill="#52514e" font-weight="normal" font-style="normal">carbonate cake</text>
+<text x="1326.0" y="534.0" font-size="11.5" text-anchor="middle" fill="#2a78d6" font-weight="600" font-style="normal">Wash water</text>
+<line x1="1326.0" y1="540.0" x2="1326.0" y2="561.0" stroke="#2a78d6" stroke-width="1.8" marker-end="url(#ar)"/>
+<path d="M1278.0,704 L1366.0,704 M1278.0,718 L1366.0,718" fill="none" stroke="#4a4945" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="1278.0" cy="711.0" r="7.0" fill="#eceae4" stroke="#4a4945" stroke-width="1.4"/>
+<circle cx="1366.0" cy="711.0" r="7.0" fill="#eceae4" stroke="#4a4945" stroke-width="1.4"/>
+<rect x="1286.0" y="699.0" width="60.0" height="5.0" rx="0" fill="#efe7d6" stroke="#4a4945" stroke-width="0.8"/>
+<rect x="1290.0" y="720.0" width="12.0" height="8.0" rx="0" fill="#dcd8cf" stroke="#4a4945" stroke-width="1"/>
+<rect x="1306.0" y="720.0" width="12.0" height="8.0" rx="0" fill="#dcd8cf" stroke="#4a4945" stroke-width="1"/>
+<rect x="1322.0" y="720.0" width="12.0" height="8.0" rx="0" fill="#dcd8cf" stroke="#4a4945" stroke-width="1"/>
+<rect x="1338.0" y="720.0" width="12.0" height="8.0" rx="0" fill="#dcd8cf" stroke="#4a4945" stroke-width="1"/>
+<path d="M1288.0,682 L1288.0,696" fill="none" stroke="#4a4945" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M1318.0,684 L1318.0,690 M1314.0,694 l4,-4 l4,4" fill="none" stroke="#2a78d6" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M1334.0,684 L1334.0,690 M1330.0,694 l4,-4 l4,4" fill="none" stroke="#2a78d6" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M1370.0,718 L1378.0,738 L1390.0,738" fill="none" stroke="#4a4945" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M1266.0,740 L1392.0,740" fill="none" stroke="#4a4945" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<text x="1326.0" y="760.0" font-size="10.5" text-anchor="middle" fill="#8a8984" font-weight="normal" font-style="italic">vacuum belt filter</text>
+<rect x="1436.0" y="564.0" width="164.0" height="100.0" rx="6" fill="#ffffff" stroke="#1b1b1a" stroke-width="1.6"/>
+<text x="1518.0" y="596.0" font-size="14.5" text-anchor="middle" fill="#1b1b1a" font-weight="700" font-style="normal">Calcination</text>
+<text x="1518.0" y="615.0" font-size="12" text-anchor="middle" fill="#52514e" font-weight="normal" font-style="normal">≈ 800–1000 °C</text>
+<text x="1518.0" y="630.0" font-size="12" text-anchor="middle" fill="#52514e" font-weight="normal" font-style="normal">oxalate or carbonate</text>
+<text x="1518.0" y="645.0" font-size="12" text-anchor="middle" fill="#52514e" font-weight="normal" font-style="normal">→ oxide</text>
+<rect x="1464.0" y="690.0" width="76.0" height="46.0" rx="0" fill="#e7dfd3" stroke="#4a4945" stroke-width="1.6"/>
+<rect x="1472.0" y="696.0" width="60.0" height="34.0" rx="0" fill="#fff3e4" stroke="#4a4945" stroke-width="1"/>
+<rect x="1478.0" y="718.0" width="14.0" height="6.0" rx="0" fill="#ffffff" stroke="#4a4945" stroke-width="1"/>
+<rect x="1496.0" y="718.0" width="14.0" height="6.0" rx="0" fill="#ffffff" stroke="#4a4945" stroke-width="1"/>
+<rect x="1514.0" y="718.0" width="14.0" height="6.0" rx="0" fill="#ffffff" stroke="#4a4945" stroke-width="1"/>
+<path d="M1478.0,724 L1526.0,724" fill="none" stroke="#4a4945" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M1490.0,712 q6,-4 4,-12 q-1,6 -6,6 q2,-6 -3,-9 q0,8 -5,11 z" fill="#f4a259" stroke="#4a4945" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="1540.0" y="680.0" width="10.0" height="18.0" rx="0" fill="#eceae4" stroke="#4a4945" stroke-width="1.2"/>
+<path d="M1545.0,676 q4,-3 0,-6" fill="none" stroke="#8a8984" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M1464.0,696 L1458.0,696 L1458.0,730 L1464.0,730" fill="none" stroke="#4a4945" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M1452.0,740 L1560.0,740" fill="none" stroke="#4a4945" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<text x="1508.0" y="760.0" font-size="10.5" text-anchor="middle" fill="#8a8984" font-weight="normal" font-style="italic">calciner (static, trays)</text>
+<line x1="1588.0" y1="666.0" x2="1588.0" y2="776.0" stroke="#a2512a" stroke-width="1.6" marker-end="url(#aw)"/>
+<text x="1594.0" y="792.0" font-size="11.5" text-anchor="end" fill="#a2512a" font-weight="600" font-style="normal">CO₂ / H₂O</text>
+<text x="1594.0" y="806.0" font-size="11.5" text-anchor="end" fill="#a2512a" font-weight="600" font-style="normal">off-gas</text>
+<rect x="1628.0" y="564.0" width="164.0" height="100.0" rx="50.0" fill="#e6f2e9" stroke="#1e7a3c" stroke-width="2.2"/>
+<text x="1710.0" y="587.5" font-size="14.5" text-anchor="middle" fill="#1b1b1a" font-weight="700" font-style="normal">High-purity</text>
+<text x="1710.0" y="604.5" font-size="14.5" text-anchor="middle" fill="#1b1b1a" font-weight="700" font-style="normal">oxides</text>
+<text x="1710.0" y="623.5" font-size="12" text-anchor="middle" fill="#52514e" font-weight="normal" font-style="normal">La₂O₃ · CeO₂ · Pr₆O₁₁</text>
+<text x="1710.0" y="638.5" font-size="12" text-anchor="middle" fill="#52514e" font-weight="normal" font-style="normal">Nd₂O₃ · Sm₂O₃ · Y₂O₃</text>
+<text x="1710.0" y="653.5" font-size="12" text-anchor="middle" fill="#52514e" font-weight="normal" font-style="normal">≈ 99–99.99 %</text>
+<rect x="1662.0" y="698.0" width="28.0" height="40.0" rx="4" fill="#ffffff" stroke="#4a4945" stroke-width="1.4"/>
+<path d="M1662.0,708 L1690.0,708 M1662.0,728 L1690.0,728" fill="none" stroke="#4a4945" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="1696.0" y="698.0" width="28.0" height="40.0" rx="4" fill="#ffffff" stroke="#4a4945" stroke-width="1.4"/>
+<path d="M1696.0,708 L1724.0,708 M1696.0,728 L1724.0,728" fill="none" stroke="#4a4945" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="1730.0" y="698.0" width="28.0" height="40.0" rx="4" fill="#ffffff" stroke="#4a4945" stroke-width="1.4"/>
+<path d="M1730.0,708 L1758.0,708 M1730.0,728 L1758.0,728" fill="none" stroke="#4a4945" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M1654.0,740 L1766.0,740" fill="none" stroke="#4a4945" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<text x="1710.0" y="760.0" font-size="10.5" text-anchor="middle" fill="#8a8984" font-weight="normal" font-style="italic">packed product</text>
 <line x1="75.0" y1="614.0" x2="89.0" y2="614.0" stroke="#1b1b1a" stroke-width="2.5" marker-end="url(#am)"/>
-<line x1="264.0" y1="614.0" x2="293.0" y2="614.0" stroke="#1b1b1a" stroke-width="2.5" marker-end="url(#am)"/>
-<line x1="473.0" y1="614.0" x2="502.0" y2="614.0" stroke="#1b1b1a" stroke-width="2.5" marker-end="url(#am)"/>
-<line x1="852.0" y1="614.0" x2="881.0" y2="614.0" stroke="#1b1b1a" stroke-width="2.5" marker-end="url(#am)"/>
-<line x1="1051.0" y1="614.0" x2="1080.0" y2="614.0" stroke="#1b1b1a" stroke-width="2.5" marker-end="url(#am)"/>
-<line x1="1235.0" y1="614.0" x2="1264.0" y2="614.0" stroke="#1b1b1a" stroke-width="2.5" marker-end="url(#am)"/>
-<line x1="1434.0" y1="614.0" x2="1463.0" y2="614.0" stroke="#1b1b1a" stroke-width="2.5" marker-end="url(#am)"/>
-<rect x="515" y="824" width="325" height="44" rx="6" fill="#fff7e3" stroke="#c98500" stroke-width="1.5"/>
-<text x="677.5" y="842.0" font-size="12" text-anchor="middle" fill="#7a5200" font-weight="600" font-style="normal">Pr | Nd cascade = the step modelled in</text>
-<text x="677.5" y="857.0" font-size="12" text-anchor="middle" fill="#7a5200" font-weight="600" font-style="normal">the Rare Earth Separation Lab notebook</text>
-<line x1="1668.0" y1="614.0" x2="1696.0" y2="614.0" stroke="#8a8984" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#am)"/>
-<text x="1670.0" y="648.0" font-size="11.5" text-anchor="start" fill="#8a8984" font-weight="normal" font-style="normal">Downstream, beyond</text>
-<text x="1670.0" y="662.0" font-size="11.5" text-anchor="start" fill="#8a8984" font-weight="normal" font-style="normal">purification: metal</text>
-<text x="1670.0" y="676.0" font-size="11.5" text-anchor="start" fill="#8a8984" font-weight="normal" font-style="normal">reduction, alloys,</text>
-<text x="1670.0" y="690.0" font-size="11.5" text-anchor="start" fill="#8a8984" font-weight="normal" font-style="normal">magnets</text>
+<line x1="258.0" y1="614.0" x2="281.0" y2="614.0" stroke="#1b1b1a" stroke-width="2.5" marker-end="url(#am)"/>
+<line x1="450.0" y1="614.0" x2="473.0" y2="614.0" stroke="#1b1b1a" stroke-width="2.5" marker-end="url(#am)"/>
+<line x1="642.0" y1="614.0" x2="665.0" y2="614.0" stroke="#1b1b1a" stroke-width="2.5" marker-end="url(#am)"/>
+<line x1="834.0" y1="614.0" x2="857.0" y2="614.0" stroke="#1b1b1a" stroke-width="2.5" marker-end="url(#am)"/>
+<line x1="1026.0" y1="614.0" x2="1049.0" y2="614.0" stroke="#1b1b1a" stroke-width="2.5" marker-end="url(#am)"/>
+<line x1="1218.0" y1="614.0" x2="1241.0" y2="614.0" stroke="#1b1b1a" stroke-width="2.5" marker-end="url(#am)"/>
+<line x1="1410.0" y1="614.0" x2="1433.0" y2="614.0" stroke="#1b1b1a" stroke-width="2.5" marker-end="url(#am)"/>
+<line x1="1602.0" y1="614.0" x2="1625.0" y2="614.0" stroke="#1b1b1a" stroke-width="2.5" marker-end="url(#am)"/>
+<text x="942.0" y="506.0" font-size="11.5" text-anchor="middle" fill="#1e7a3c" font-weight="600" font-style="normal">Salt products, e.g.</text>
+<text x="942.0" y="520.0" font-size="11.5" text-anchor="middle" fill="#1e7a3c" font-weight="600" font-style="normal">La(NO₃)₃·6H₂O, LaCl₃</text>
+<text x="942.0" y="534.0" font-size="11.5" text-anchor="middle" fill="#1e7a3c" font-weight="600" font-style="normal">(evaporate, crystallise)</text>
+<line x1="942.0" y1="561.0" x2="942.0" y2="542.0" stroke="#1e7a3c" stroke-width="1.8" marker-end="url(#ag)"/>
+<rect x="388.0" y="824" width="340" height="44" rx="6" fill="#fff7e3" stroke="#c98500" stroke-width="1.5"/>
+<text x="558.0" y="842.0" font-size="12" text-anchor="middle" fill="#7a5200" font-weight="600" font-style="normal">Pr | Nd cascade = the step modelled in</text>
+<text x="558.0" y="857.0" font-size="12" text-anchor="middle" fill="#7a5200" font-weight="600" font-style="normal">the Rare Earth Separation Lab notebook</text>
+<line x1="1794.0" y1="614.0" x2="1818.0" y2="614.0" stroke="#8a8984" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#am)"/>
+<text x="1796.0" y="644.0" font-size="11" text-anchor="start" fill="#8a8984" font-weight="normal" font-style="normal">Down-</text>
+<text x="1796.0" y="657.0" font-size="11" text-anchor="start" fill="#8a8984" font-weight="normal" font-style="normal">stream:</text>
+<text x="1796.0" y="670.0" font-size="11" text-anchor="start" fill="#8a8984" font-weight="normal" font-style="normal">metal,</text>
+<text x="1796.0" y="683.0" font-size="11" text-anchor="start" fill="#8a8984" font-weight="normal" font-style="normal">alloys,</text>
+<text x="1796.0" y="696.0" font-size="11" text-anchor="start" fill="#8a8984" font-weight="normal" font-style="normal">magnets</text>
 <line x1="40.0" y1="933.0" x2="72.0" y2="933.0" stroke="#1b1b1a" stroke-width="2.5" marker-end="url(#am)"/>
-<text x="82.0" y="938.0" font-size="12.5" text-anchor="start" fill="#52514e" font-weight="normal" font-style="normal">Main process stream</text>
-<rect x="231.1" y="924" width="34" height="18" rx="3" fill="#fff" stroke="#1b1b1a" stroke-width="1.4"/>
-<text x="273.1" y="938.0" font-size="12.5" text-anchor="start" fill="#52514e" font-weight="normal" font-style="normal">Process step</text>
-<rect x="373.9" y="924" width="34" height="18" rx="9" fill="#f3f2ee" stroke="#1b1b1a" stroke-width="1.4"/>
-<text x="415.9" y="938.0" font-size="12.5" text-anchor="start" fill="#52514e" font-weight="normal" font-style="normal">Intermediate product</text>
-<rect x="571.9" y="924" width="34" height="18" rx="9" fill="#e6f2e9" stroke="#1e7a3c" stroke-width="2"/>
-<text x="613.9" y="938.0" font-size="12.5" text-anchor="start" fill="#52514e" font-weight="normal" font-style="normal">Final product</text>
-<rect x="721.5999999999999" y="924" width="34" height="18" rx="3" fill="#fff" stroke="#1b1b1a" stroke-width="1.4" stroke-dasharray="5,3"/>
-<text x="763.6" y="938.0" font-size="12.5" text-anchor="start" fill="#52514e" font-weight="normal" font-style="normal">Optional step</text>
-<rect x="871.3" y="924" width="34" height="18" rx="3" fill="#fff7e3" stroke="#c98500" stroke-width="2.4"/>
-<text x="913.3" y="938.0" font-size="12.5" text-anchor="start" fill="#52514e" font-weight="normal" font-style="normal">Modelled in the lab</text>
-<line x1="1062.4" y1="933.0" x2="1094.4" y2="933.0" stroke="#2a78d6" stroke-width="1.8" marker-end="url(#ar)"/>
-<text x="1104.4" y="938.0" font-size="12.5" text-anchor="start" fill="#52514e" font-weight="normal" font-style="normal">Reagent in</text>
-<line x1="1191.4" y1="933.0" x2="1223.4" y2="933.0" stroke="#a2512a" stroke-width="1.8" marker-end="url(#aw)"/>
-<text x="1233.4" y="938.0" font-size="12.5" text-anchor="start" fill="#52514e" font-weight="normal" font-style="normal">Waste / by-product out</text>
-<circle cx="1420.1999999999998" cy="933" r="10" fill="#fff" stroke="#1b1b1a" stroke-width="1.6"/>
-<text x="1420.2" y="938.0" font-size="11" text-anchor="middle" fill="#1b1b1a" font-weight="700" font-style="normal">A</text>
-<text x="1445.2" y="938.0" font-size="12.5" text-anchor="start" fill="#52514e" font-weight="normal" font-style="normal">Continues on next row</text>
-<rect x="1612.1" y="923.0" width="26.0" height="20.0" rx="0" fill="#eceae4" stroke="#4a4945" stroke-width="1.2"/>
-<path d="M1625.1,919 L1625.1,939" fill="none" stroke="#4a4945" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" />
-<text x="1650.1" y="938.0" font-size="12.5" text-anchor="start" fill="#52514e" font-weight="normal" font-style="normal">Typical equipment (sketch)</text>
+<text x="82.0" y="938.0" font-size="12.5" text-anchor="start" fill="#52514e" font-weight="normal" font-style="normal">Main stream</text>
+<rect x="187.0" y="924" width="34" height="18" rx="3" fill="#fff" stroke="#1b1b1a" stroke-width="1.4"/>
+<text x="229.0" y="938.0" font-size="12.5" text-anchor="start" fill="#52514e" font-weight="normal" font-style="normal">Process step</text>
+<rect x="341.0" y="924" width="34" height="18" rx="9" fill="#f3f2ee" stroke="#1b1b1a" stroke-width="1.4"/>
+<text x="383.0" y="938.0" font-size="12.5" text-anchor="start" fill="#52514e" font-weight="normal" font-style="normal">Intermediate</text>
+<rect x="495.0" y="924" width="34" height="18" rx="9" fill="#e6f2e9" stroke="#1e7a3c" stroke-width="2"/>
+<text x="537.0" y="938.0" font-size="12.5" text-anchor="start" fill="#52514e" font-weight="normal" font-style="normal">Final product</text>
+<rect x="656.0" y="924" width="34" height="18" rx="3" fill="#fff" stroke="#1b1b1a" stroke-width="1.4" stroke-dasharray="5,3"/>
+<text x="698.0" y="938.0" font-size="12.5" text-anchor="start" fill="#52514e" font-weight="normal" font-style="normal">Optional step</text>
+<rect x="817.0" y="924" width="34" height="18" rx="3" fill="#fff7e3" stroke="#c98500" stroke-width="2.4"/>
+<text x="859.0" y="938.0" font-size="12.5" text-anchor="start" fill="#52514e" font-weight="normal" font-style="normal">Modelled in the lab</text>
+<line x1="1020.0" y1="933.0" x2="1052.0" y2="933.0" stroke="#2a78d6" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="1062.0" y="938.0" font-size="12.5" text-anchor="start" fill="#52514e" font-weight="normal" font-style="normal">Reagent in</text>
+<line x1="1160.0" y1="933.0" x2="1192.0" y2="933.0" stroke="#a2512a" stroke-width="1.8" marker-end="url(#aw)"/>
+<text x="1202.0" y="938.0" font-size="12.5" text-anchor="start" fill="#52514e" font-weight="normal" font-style="normal">Waste / by-product</text>
+<line x1="1356.0" y1="933.0" x2="1388.0" y2="933.0" stroke="#1e7a3c" stroke-width="1.8" marker-end="url(#ag)"/>
+<text x="1398.0" y="938.0" font-size="12.5" text-anchor="start" fill="#52514e" font-weight="normal" font-style="normal">Alternative product</text>
+<circle cx="1576.0" cy="933" r="10" fill="#fff" stroke="#1b1b1a" stroke-width="1.6"/>
+<text x="1576.0" y="938.0" font-size="11" text-anchor="middle" fill="#1b1b1a" font-weight="700" font-style="normal">A</text>
+<text x="1601.0" y="938.0" font-size="12.5" text-anchor="start" fill="#52514e" font-weight="normal" font-style="normal">Continues</text>
+<rect x="1696.0" y="923.0" width="26.0" height="20.0" rx="0" fill="#eceae4" stroke="#4a4945" stroke-width="1.2"/>
+<path d="M1709.0,919 L1709.0,939" fill="none" stroke="#4a4945" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" />
+<text x="1734.0" y="938.0" font-size="12.5" text-anchor="start" fill="#52514e" font-weight="normal" font-style="normal">Equipment sketch</text>
 <text x="1890.0" y="1040.0" font-size="12.5" text-anchor="end" fill="#8a8984" font-weight="normal" font-style="italic">Diagram prepared with AI assistance (Anthropic Claude). Generalised teaching flowsheet, not a specific plant.</text>
 <text x="1890.0" y="1060.0" font-size="12.5" text-anchor="end" fill="#8a8984" font-weight="normal" font-style="italic">Rare Earth Separation Lab · November 2026</text>
 </svg>

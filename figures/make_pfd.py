@@ -188,6 +188,20 @@ def ic_box_calciner(cx, y0):
     P(f"M{cx-56},{y0+62} L{cx+52},{y0+62}", sw=1)
 
 
+def ic_coalescer(cx, y0):
+    # horizontal coalescer vessel (droplets merging) + activated-carbon column
+    R(cx - 58, y0 + 22, 62, 26, fill=LIQ, rx=13)
+    for bx, by, r in ((-46, 32, 2), (-38, 38, 2.5), (-28, 30, 3), (-16, 34, 3.5)):
+        C(cx + bx, y0 + by, r, fill=ORG, sw=0.8)
+    P(f"M{cx-8},{y0+24} L{cx-8},{y0+46}", sw=1, extra='stroke-dasharray="2,2"')
+    P(f"M{cx+4},{y0+35} L{cx+16},{y0+35}", sw=1.4)
+    R(cx + 16, y0 + 6, 22, 52, fill="#5f5d58", rx=4, sw=1.4)
+    for k in range(4):
+        P(f"M{cx+20},{y0+16+k*10} L{cx+34},{y0+16+k*10}", sw=0.8, col="#cfcac0")
+    P(f"M{cx+27},{y0+58} L{cx+27},{y0+64} L{cx+46},{y0+64}", sw=1.4)
+    P(f"M{cx-62},{y0+64} L{cx+8},{y0+64}", sw=1)
+
+
 def ic_drums(cx, y0):
     # product drums / big bags
     for dx in (-34, 0, 34):
@@ -199,7 +213,7 @@ def ic_drums(cx, y0):
 def sketch(kind, cx, y0, w=None):
     {"mining": ic_mining, "comminution": ic_comminution, "flotation": ic_flotation, "stockpile": ic_stockpile,
      "kiln": ic_kiln, "thickener": ic_thickener, "filter": ic_filter_press, "drums": ic_drums,
-     "belt_filter": ic_belt_filter, "box_calciner": ic_box_calciner}.get(kind, lambda *a: None)(cx, y0)
+     "belt_filter": ic_belt_filter, "box_calciner": ic_box_calciner, "coalescer": ic_coalescer}.get(kind, lambda *a: None)(cx, y0)
     if kind == "leach":
         ic_agitated(cx, y0)
     elif kind == "impurity":
@@ -211,7 +225,9 @@ def sketch(kind, cx, y0, w=None):
     elif kind == "ms_group":
         ic_mixer_settlers(cx, y0, 4, w)
     elif kind == "ms_long":
-        ic_mixer_settlers(cx, y0, 8, w)
+        ic_mixer_settlers(cx, y0, 6, w)
+    elif kind == "ms_strip":
+        ic_mixer_settlers(cx, y0, 3, w)
     elif kind == "precip":
         ic_agitated(cx, y0, fill="#eef3ea", crystals=True)
     elif kind == "calciner":
@@ -261,7 +277,7 @@ def svg_header():
     o.append(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" font-family="{FONT}">')
     mk = lambda i, c: (f'<marker id="{i}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" '
                        f'orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="{c}"/></marker>')
-    o.append("<defs>" + mk("am", INK) + mk("ar", REAG) + mk("aw", WASTE) + mk("ao", "#b4521f") + mk("aa", "#2a78d6") + "</defs>")
+    o.append("<defs>" + mk("am", INK) + mk("ar", REAG) + mk("aw", WASTE) + mk("ao", "#b4521f") + mk("aa", "#2a78d6") + mk("ag", "#1e7a3c") + "</defs>")
     o.append(f'<rect width="{W}" height="{H}" fill="#ffffff"/>')
 
 
@@ -320,43 +336,51 @@ connector(end1 + 30, RT1 + BH / 2)
 # ================================ ROW 2 ================================
 R2 = 482
 RT2 = R2 + 82
-phase_band(30, R2, 840, 418, "3", "SEPARATION BY SOLVENT EXTRACTION (SX)", "#ecf6f1")
-phase_band(884, R2, 1006, 418, "4", "PRODUCT FINISHING", "#f3effa")
-connector(62, RT2 + BH / 2)
 row2 = [
-    ("Ce removal", ["(optional) Ce³⁺ → Ce⁴⁺,", "extract or precipitate"], "optional", 170, ["Oxidant"], ["CeO₂ product"],
+    ("Ce removal", ["(optional)", "Ce³⁺ → Ce⁴⁺, then", "extract or precipitate"], "optional", ["Oxidant"], ["CeO₂ product"],
      "oxidation", "oxidation reactor"),
-    ("Group\nseparation", ["SX split: light | medium", "+ heavy (e.g. Nd | Sm)"], "process", 175, ["Extractant (PC88A)"], None,
+    ("Group\nseparation", ["SX split: light |", "medium + heavy", "(e.g. at Nd | Sm)"], "process", ["Extractant", "(PC88A / D2EHPA)"], None,
      "ms_group", "mixer-settler train"),
-    ("Individual separations (SX cascades)", ["Extraction – scrub – strip, tens to >100 stages",
-                                              "Pairs: La|Ce · Ce|Pr · Pr|Nd · … · Sm|Y"], "modelled", 345,
-     ["HCl (scrub, strip) · NaOH / NH₃ (saponification)"], ["NaCl / NH₄Cl effluent", "→ wastewater treatment"],
-     "ms_long", "counter-current mixer-settlers (organic →, aqueous ←)"),
-    ("Precipitation", ["Oxalate, carbonate or", "hydroxide of each", "pure element"], "process", 165,
-     ["H₂C₂O₄ or NH₄HCO₃ (or NH₃)"], ["Mother liquor", "→ treatment"], "precip", "precipitation tank"),
-    ("Filtration\n& washing", ["Pure RE oxalate /", "carbonate cake"], "process", 150, ["Wash water"], None,
+    ("Individual\nseparations", ["Extraction + scrub,", "10s to >100 stages", "pairs La|Ce to Sm|Y"], "modelled", ["HCl (scrub)"], None,
+     "ms_long", "mixer-settlers (org →, aq ←)"),
+    ("Stripping &\nregeneration", ["Acid strips metal", "back into water;", "organic recycled"], "process",
+     ["HCl or HNO₃ (strip)", "NaOH / NH₃"], ["NaCl / NH₄Cl", "effluent → treatment"], "ms_strip", "strip mixer-settlers"),
+    ("Organic\nremoval", ["Removes entrained", "solvent: settler,", "coalescer, carbon"], "process", None,
+     ["Recovered solvent", "→ back to SX"], "coalescer", "coalescer + carbon column"),
+    ("Precipitation", ["Oxalate, carbonate", "or hydroxide of", "each element"], "process", ["H₂C₂O₄ or NH₄HCO₃", "(or NH₃)"],
+     ["Mother liquor", "→ treatment"], "precip", "precipitation tank"),
+    ("Filtration\n& washing", ["Pure RE oxalate /", "carbonate cake"], "process", ["Wash water"], None,
      "belt_filter", "vacuum belt filter"),
-    ("Calcination", ["≈ 800–1000 °C", "oxalate or carbonate", "→ oxide"], "process", 165, None, ["CO₂ / H₂O", "off-gas"],
+    ("Calcination", ["≈ 800–1000 °C", "oxalate or carbonate", "→ oxide"], "process", None, ["CO₂ / H₂O", "off-gas"],
      "box_calciner", "calciner (static, trays)"),
-    ("High-purity\noxides", ["La₂O₃ · CeO₂ · Pr₆O₁₁", "Nd₂O₃ · Sm₂O₃ · Y₂O₃", "≈ 99–99.99 %"], "product", 200, None, None,
+    ("High-purity\noxides", ["La₂O₃ · CeO₂ · Pr₆O₁₁", "Nd₂O₃ · Sm₂O₃ · Y₂O₃", "≈ 99–99.99 %"], "product", None, None,
      "drums", "packed product"),
 ]
-x, gap2 = 92, 34
-xs2 = []
-for title, body, kind, w, reag, wst, eq, eql in row2:
-    column(x, w, RT2, title, body, kind, reag, wst, eq, eql)
-    xs2.append((x, w))
-    x += w + gap2
-arrow(75, RT2 + BH / 2, xs2[0][0] - 3, RT2 + BH / 2)
-for (a, w), (b, _) in zip(xs2[:-1], xs2[1:]):
-    arrow(a + w + 2, RT2 + BH / 2, b - 3, RT2 + BH / 2)
-mx, mw = xs2[2]
+bw2, gap2, x0 = 164, 28, 92
+xs2 = [x0 + k * (bw2 + gap2) for k in range(len(row2))]
+split = xs2[4] + bw2 + gap2 / 2                     # phase 3 | phase 4 boundary
+phase_band(30, R2, split - 6 - 30, 418, "3", "SEPARATION BY SOLVENT EXTRACTION (SX)", "#ecf6f1")
+phase_band(split + 6, R2, 1890 - split - 6, 418, "4", "PRODUCT FINISHING", "#f3effa")
+connector(62, RT2 + BH / 2)
+for xk, (title, body, kind, reag, wst, eq, eql) in zip(xs2, row2):
+    column(xk, bw2, RT2, title, body, kind, reag, wst, eq, eql)
+arrow(75, RT2 + BH / 2, xs2[0] - 3, RT2 + BH / 2)
+for a_, b_ in zip(xs2[:-1], xs2[1:]):
+    arrow(a_ + bw2 + 2, RT2 + BH / 2, b_ - 3, RT2 + BH / 2)
+# alternative salt products branch from the clean single-element solution
+GREEN = "#1e7a3c"
+sx_ = xs2[4] + bw2 / 2
+lines(sx_, RT2 - 58, ["Salt products, e.g.", "La(NO₃)₃·6H₂O, LaCl₃", "(evaporate, crystallise)"], 11.5, col=GREEN, lh=14, weight="600")
+arrow(sx_, RT2 - 3, sx_, RT2 - 22, GREEN, 1.8, "ag")
+# modelled-step callout
+mx = xs2[2] + bw2 / 2
 cy = RT2 + BH + 160
-o.append(f'<rect x="{mx + 10}" y="{cy}" width="{mw - 20}" height="44" rx="6" fill="#fff7e3" stroke="{HILITE}" stroke-width="1.5"/>')
-lines(mx + mw / 2, cy + 18, ["Pr | Nd cascade = the step modelled in", "the Rare Earth Separation Lab notebook"], 12, col="#7a5200", lh=15, weight="600")
-lx, lw = xs2[-1]
-arrow(lx + lw + 2, RT2 + BH / 2, lx + lw + 30, RT2 + BH / 2, MUTED, 2, "am", "6,4")
-lines(lx + lw + 4, RT2 + BH / 2 + 34, ["Downstream, beyond", "purification: metal", "reduction, alloys,", "magnets"], 11.5, "start", MUTED, 14)
+o.append(f'<rect x="{mx - 170}" y="{cy}" width="340" height="44" rx="6" fill="#fff7e3" stroke="{HILITE}" stroke-width="1.5"/>')
+lines(mx, cy + 18, ["Pr | Nd cascade = the step modelled in", "the Rare Earth Separation Lab notebook"], 12, col="#7a5200", lh=15, weight="600")
+# downstream
+lx = xs2[-1] + bw2
+arrow(lx + 2, RT2 + BH / 2, lx + 26, RT2 + BH / 2, MUTED, 2, "am", "6,4")
+lines(lx + 4, RT2 + BH / 2 + 30, ["Down-", "stream:", "metal,", "alloys,", "magnets"], 11, "start", MUTED, 13)
 
 # ================================ legend & attribution ================================
 ly = 937
@@ -373,6 +397,8 @@ def leg(x, kind, label):
         o.append(f'<rect x="{x}" y="{ly-13}" width="34" height="18" rx="3" fill="#fff" stroke="{INK}" stroke-width="1.4" stroke-dasharray="5,3"/>')
     elif kind == "modelled":
         o.append(f'<rect x="{x}" y="{ly-13}" width="34" height="18" rx="3" fill="#fff7e3" stroke="{HILITE}" stroke-width="2.4"/>')
+    elif kind == "branch":
+        arrow(x, ly - 4, x + 32, ly - 4, "#1e7a3c", 1.8, "ag")
     elif kind in ("reag", "waste", "main"):
         arrow(x, ly - 4, x + 32, ly - 4, {"reag": REAG, "waste": WASTE, "main": INK}[kind],
               2.5 if kind == "main" else 1.8, {"reag": "ar", "waste": "aw", "main": "am"}[kind])
@@ -385,14 +411,14 @@ def leg(x, kind, label):
     t(x + 42, ly + 1, label, 12.5, "start", INK2)
 
 
-items = [("main", "Main process stream"), ("process", "Process step"), ("inter", "Intermediate product"),
+items = [("main", "Main stream"), ("process", "Process step"), ("inter", "Intermediate"),
          ("product", "Final product"), ("optional", "Optional step"), ("modelled", "Modelled in the lab"),
-         ("reag", "Reagent in"), ("waste", "Waste / by-product out"), ("conn", "Continues on next row"),
-         ("sketch", "Typical equipment (sketch)")]
+         ("reag", "Reagent in"), ("waste", "Waste / by-product"), ("branch", "Alternative product"),
+         ("conn", "Continues"), ("sketch", "Equipment sketch")]
 x = 40
 for k, lab in items:
     leg(x, k, lab)
-    x += 48 + 6.9 * len(lab) + 12
+    x += 48 + 7.0 * len(lab) + 22
 
 t(W - 30, H - 40, "Diagram prepared with AI assistance (Anthropic Claude). Generalised teaching flowsheet, not a specific plant.",
   12.5, "end", MUTED, style="italic")
