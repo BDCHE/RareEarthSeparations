@@ -1,0 +1,999 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Rare Earth Separation Lab</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+/* Layout concept: a lab notebook page. Left-aligned prose column beside live instruments;
+   one sticky condition strip scopes every single-contact figure; periodic-table style tiles double as legend + toggles. */
+:root{
+  --bg:#f9f9f7; --surface:#fcfcfb; --ink:#0b0b0b; --ink2:#52514e; --muted:#6f6d67; --axis-text:#898781;
+  --grid:#e1e0d9; --axis:#c3c2b7; --border:rgba(11,11,11,.10); --wash:#f0efec; --good:#006300; --warn:#8a5a00;
+  --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100; --s5:#e87ba4; --s6:#008300;
+  --mix:#2a78d6; --set:#9ec5f4;
+  --font-body:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0d0d0d; --surface:#1a1a19; --ink:#ffffff; --ink2:#c3c2b7; --muted:#a8a69d; --axis-text:#898781;
+  --grid:#2c2c2a; --axis:#383835; --border:rgba(255,255,255,.10); --wash:#262624; --good:#0ca30c; --warn:#e0a63c;
+  --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500; --s5:#d55181; --s6:#008300; --mix:#6da7ec; --set:#1c5cab; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0d0d0d; --surface:#1a1a19; --ink:#ffffff; --ink2:#c3c2b7; --muted:#a8a69d; --axis-text:#898781;
+  --grid:#2c2c2a; --axis:#383835; --border:rgba(255,255,255,.10); --wash:#262624; --good:#0ca30c; --warn:#e0a63c;
+  --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500; --s5:#d55181; --s6:#008300; --mix:#6da7ec; --set:#1c5cab; color-scheme:dark;}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.55;
+  padding-inline:max(16px,env(safe-area-inset-left,0px));-webkit-text-size-adjust:100%}
+.wrap{max-width:1040px;margin-inline:auto;padding-block:32px 72px}
+h1,h2,h3{text-wrap:balance;line-height:1.15;margin:0}
+h1{font-size:clamp(2rem,5vw,3.1rem);font-weight:700;letter-spacing:-.02em}
+h2{font-size:clamp(1.35rem,3vw,1.75rem);font-weight:700;letter-spacing:-.01em}
+h3{font-size:1rem;font-weight:600}
+p{margin:0}
+.eyebrow{font-family:var(--font-mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lede{font-size:1.125rem;color:var(--ink2);max-width:62ch}
+.prose{max-width:66ch;color:var(--ink2)}
+.prose b,.prose strong{color:var(--ink);font-weight:600}
+code,.mono{font-family:var(--font-mono);font-size:.9em}
+
+header.top{display:grid;gap:20px;padding-bottom:28px}
+.intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start;padding-block:8px 8px}
+.rxn{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:18px;display:grid;gap:10px;min-width:0}
+.rxn .eq{font-family:var(--font-mono);font-size:.95rem;overflow-x:auto;white-space:nowrap;padding-bottom:2px}
+.rxn .eq2{font-family:var(--font-mono);font-size:.85rem;color:var(--ink2);overflow-x:auto;white-space:nowrap}
+.rxn small{color:var(--muted);font-size:.8rem;line-height:1.4}
+
+/* sticky conditions strip */
+.cond{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-block:1px solid var(--grid);
+  padding-block:12px;margin-bottom:8px}
+.cond-inner{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 22px;align-items:end}
+.cond-title{grid-column:1/-1;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.cond-title span:last-child{color:var(--muted);font-size:.8rem}
+.ctl{display:grid;gap:4px;min-width:0}
+.ctl label,.ctl .lab{display:flex;justify-content:space-between;gap:8px;font-size:.8rem;color:var(--ink2)}
+.ctl label.sw{justify-content:flex-start}
+.ctl output{font-family:var(--font-mono);color:var(--ink);font-size:.85rem}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:3px;background:var(--axis);border-radius:2px}
+input[type=range]::-moz-range-track{height:3px;background:var(--axis);border-radius:2px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--ink);border:3px solid var(--bg);box-shadow:0 0 0 1px var(--ink);margin-top:-7.5px}
+input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:var(--ink);border:3px solid var(--bg);box-shadow:0 0 0 1px var(--ink)}
+input[type=range]:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:4px}
+.sw{display:flex;align-items:center;gap:8px;font-size:.85rem;min-height:28px;cursor:pointer;color:var(--ink)}
+.sw input{position:absolute;opacity:0;width:1px;height:1px}
+.sw .track{width:34px;height:20px;border-radius:10px;background:var(--axis);position:relative;flex:none;transition:background .15s}
+.sw .track::after{content:"";position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:var(--bg);transition:transform .15s}
+.sw input:checked+.track{background:var(--ink)}
+.sw input:checked+.track::after{transform:translateX(14px)}
+.sw input:focus-visible+.track{outline:2px solid var(--ink);outline-offset:2px}
+
+section.lab{display:grid;gap:18px;padding-block:44px 8px;border-top:1px solid var(--grid);margin-top:36px}
+section.lab:first-of-type{margin-top:12px}
+.sec-head{display:grid;gap:8px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px;min-width:0}
+.panel h3{margin-bottom:2px}
+.panel .sub{font-size:.85rem;color:var(--muted);margin-bottom:10px}
+.chartbox{position:relative;min-width:0}
+.chartbox svg{display:block;width:100%;height:auto;overflow:visible;touch-action:pan-y}
+.tt{position:absolute;pointer-events:none;background:var(--surface);border:1px solid var(--axis);border-radius:8px;padding:8px 10px;font-size:.8rem;
+  box-shadow:0 4px 18px rgba(0,0,0,.12);z-index:3;min-width:130px;display:none}
+.tt .h{font-family:var(--font-mono);color:var(--ink2);margin-bottom:4px}
+.tt .r{display:flex;align-items:center;gap:7px;padding-block:1px}
+.tt .k{width:12px;height:2px;border-radius:1px;flex:none}
+.tt .v{font-family:var(--font-mono);color:var(--ink);font-weight:500;margin-left:auto;padding-left:10px}
+.tt .n{color:var(--ink2)}
+.cap{font-size:.8rem;color:var(--muted);margin-top:8px;max-width:78ch}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:8px}
+.btn{font:inherit;font-size:.8rem;color:var(--ink);background:transparent;border:1px solid var(--axis);border-radius:6px;padding:5px 10px;cursor:pointer}
+.btn:hover{background:var(--wash)}
+.btn:focus-visible,.tile:focus-visible,.seg button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.tablewrap{overflow-x:auto;margin-top:8px;border:1px solid var(--grid);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:.8rem}
+th,td{padding:6px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--grid)}
+th:first-child,td:first-child{text-align:left}
+td{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+th{font-weight:600;color:var(--ink2);background:var(--wash)}
+
+/* element tiles */
+.tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.tile{font:inherit;text-align:left;color:var(--ink);background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:9px 10px 9px;cursor:pointer;
+  display:grid;gap:2px;min-width:0;position:relative}
+.tile[aria-pressed=false]{opacity:.42}
+.tile .z{font-family:var(--font-mono);font-size:.7rem;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+.tile .dot{width:10px;height:10px;border-radius:50%;flex:none}
+.tile .sym{font-size:1.5rem;font-weight:700;line-height:1;letter-spacing:-.01em}
+.tile .nm{font-size:.7rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile .val{font-family:var(--font-mono);font-size:.82rem;margin-top:3px}
+.tile .val2{font-family:var(--font-mono);font-size:.72rem;color:var(--ink2)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px;min-width:0;display:grid;gap:3px}
+.stat .l{font-size:.78rem;color:var(--ink2)}
+.stat .v{font-size:1.65rem;font-weight:700;letter-spacing:-.02em;line-height:1.1;font-variant-numeric:proportional-nums}
+.stat .d{font-size:.75rem;color:var(--muted)}
+.seg{display:inline-flex;border:1px solid var(--axis);border-radius:8px;overflow:hidden;flex-wrap:wrap}
+.seg button{font:inherit;font-size:.82rem;padding:6px 12px;background:transparent;color:var(--ink);border:0;border-right:1px solid var(--axis);cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg button:not([aria-pressed=true]):hover{background:var(--wash)}
+.ctlrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 22px}
+.ctlrow.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+select{font:inherit;font-size:.9rem;color:var(--ink);background:var(--surface);border:1px solid var(--axis);border-radius:6px;padding:6px 8px;width:100%}
+.note{border-left:2px solid var(--axis);padding:2px 0 2px 14px;color:var(--ink2);max-width:70ch;font-size:.92rem}
+.flag{font-family:var(--font-mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;color:var(--warn);border:1px solid currentColor;border-radius:4px;padding:1px 5px;white-space:nowrap}
+.src li{margin-block:4px}
+.src a{color:var(--ink);text-underline-offset:3px}
+footer.foot{border-top:1px solid var(--grid);margin-top:52px;padding-top:24px;display:grid;gap:16px}
+@media (max-width:900px){
+  .intro{grid-template-columns:minmax(0,1fr)}
+  .cond{position:static}
+  .cond-inner{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid2{grid-template-columns:minmax(0,1fr)}
+  .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ctlrow{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:520px){
+  .cond-inner,.ctlrow,.ctlrow.two{grid-template-columns:minmax(0,1fr)}
+  .tile .sym{font-size:1.25rem}
+  .stat .v{font-size:1.4rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+</style>
+<div class="wrap">
+<header class="top">
+  <div class="eyebrow">Separations course project · Solvent extraction of rare earths</div>
+  <h1>Rare Earth Separation Lab</h1>
+  <p class="lede">La, Ce, Pr, Nd, Sm and Y sit next to each other in the periodic table and behave almost alike in water. Solvent extraction pulls them apart one stage at a time. Change the chemistry and the cascade below and watch the separation respond.</p>
+  <div class="intro">
+    <div class="prose" style="display:grid;gap:12px">
+      <p><b>Why it is hard.</b> Every rare earth forms a 3+ ion of nearly the same size, so adjacent elements differ in extractability by a factor of only 1.5 to 4. One contact between two liquids cannot give a pure product. A plant stacks tens to hundreds of mixer-settler stages in counter-current flow and adds a scrub section that washes the lighter element back out of the loaded solvent.</p>
+      <p><b>What you can change.</b> The conditions bar sets the extractant concentration, the equilibrium pH, the organic to aqueous ratio (O/A) and whether cerium is oxidised to Ce(IV). The sections below show what each setting does to one contact, a counter-current cascade, loading limits, a full extraction and scrub circuit for a chosen element pair, and how that circuit behaves over time.</p>
+    </div>
+    <div class="rxn" aria-label="Extraction reaction">
+      <div class="eyebrow">Cation-exchange extraction</div>
+      <div class="eq">M³⁺<sub>aq</sub> + 3 (HA)₂<sub>org</sub> ⇌ M(HA₂)₃<sub>org</sub> + 3 H⁺<sub>aq</sub></div>
+      <div class="eq2">log D = idx<sub>M</sub> + 3 (pH − 2.0) + 3 log(C / 0.5)</div>
+      <small>HA is an acidic organophosphorus extractant such as PC88A or D2EHPA, which exists as a dimer (HA)₂ in kerosene. D is the distribution ratio, organic over aqueous. Each unit of pH multiplies D by 1000, and each doubling of extractant multiplies it by 8. idx<sub>M</sub> sets how strongly element M is extracted compared with Nd.</small>
+    </div>
+  </div>
+</header>
+
+<div class="cond" id="cond" role="group" aria-label="Operating conditions">
+  <div class="cond-inner">
+    <div class="cond-title"><span class="eyebrow">Operating conditions</span><span>Applies to sections 1 to 4. Section 5 sets its own pH.</span></div>
+    <div class="ctl"><label for="cC">Extractant, C <output id="oC"></output></label><input id="cC" type="range" min="0.1" max="1.5" step="0.05" value="0.5"></div>
+    <div class="ctl"><label for="cPH">Equilibrium pH <output id="oPH"></output></label><input id="cPH" type="range" min="0" max="4" step="0.05" value="2.3"></div>
+    <div class="ctl"><label for="cOA">Organic : aqueous, O/A <output id="oOA"></output></label><input id="cOA" type="range" min="0.2" max="5" step="0.1" value="1"></div>
+    <div class="ctl"><span class="lab">Cerium oxidation</span><label class="sw" for="cCe"><input id="cCe" type="checkbox"><span class="track"></span><span>Oxidise Ce(III) to Ce(IV)</span></label></div>
+  </div>
+</div>
+
+<section class="lab" id="extraction">
+  <div class="sec-head">
+    <div class="eyebrow">1 · One contact</div>
+    <h2>Extraction versus pH</h2>
+    <p class="prose">Each curve is the share of one element that moves into the solvent in a single mixing stage. The curves are S-shaped and parallel because every element releases three H⁺. The element with the lowest pH50 (the pH where half is extracted) is the one extracted most easily. Gaps between curves are where a separation is possible.</p>
+  </div>
+  <div class="panel">
+    <h3>Extracted in one stage (%)</h3>
+    <div class="sub" id="subA"></div>
+    <div class="tiles" id="tilesA"></div>
+    <div class="chartbox" id="chartA" style="margin-top:14px"></div>
+    <div class="tools"><span class="cap" style="margin:0">Click a tile to hide or show an element. Hover the chart to read values.</span><button class="btn" id="tblA" aria-expanded="false">Show table</button></div>
+    <div class="tablewrap" id="tableA" hidden></div>
+  </div>
+</section>
+
+<section class="lab" id="selectivity">
+  <div class="sec-head">
+    <div class="eyebrow">2 · Selectivity</div>
+    <h2>Separation factors between neighbours</h2>
+    <p class="prose">The separation factor β is the ratio of two distribution ratios, D(heavier) / D(lighter). It does not change with pH or extractant concentration in this model, because both elements release the same three H⁺. It decides how many stages a split needs. A β near 1.5 means a very long cascade.</p>
+  </div>
+  <div class="grid2">
+    <div class="panel">
+      <h3>β for each adjacent pair</h3>
+      <div class="sub">Log scale. Bars take the colour of the more extractable element.</div>
+      <div class="chartbox" id="chartB"></div>
+    </div>
+    <div class="panel" style="display:grid;gap:12px;align-content:start">
+      <h3>Reading the chart</h3>
+      <div id="betaNote" class="prose" style="display:grid;gap:10px"></div>
+      <p class="note">Industrial plants lower the stage count by choosing the extractant with the largest β for the hardest pair (PC88A beats D2EHPA for adjacent light rare earths) and by oxidising Ce to Ce(IV), which removes cerium from the problem almost entirely.</p>
+    </div>
+  </div>
+</section>
+
+<section class="lab" id="stages">
+  <div class="sec-head">
+    <div class="eyebrow">3 · Counter-current stages</div>
+    <h2>What extra stages buy you</h2>
+    <p class="prose">Solvent and feed flow in opposite directions through N stages, so the solvent that meets the freshest feed leaves loaded and the solvent that meets the most depleted feed arrives clean. With constant D the extracted fraction follows the Kremser equation, where E = D · (O/A) is the extraction factor. Elements with E above 1 are recovered almost completely. Elements with E below 1 stall at a ceiling, however many stages you add.</p>
+  </div>
+  <div class="panel">
+    <h3>Recovered into the solvent (%)</h3>
+    <div class="sub" id="subC"></div>
+    <div class="ctlrow two" style="margin-bottom:12px">
+      <div class="ctl"><label for="cN">Stages shown in tiles, N <output id="oN"></output></label><input id="cN" type="range" min="1" max="20" step="1" value="5"></div>
+    </div>
+    <div class="tiles" id="tilesC"></div>
+    <div class="chartbox" id="chartC" style="margin-top:14px"></div>
+    <p class="cap" id="capC"></p>
+  </div>
+</section>
+
+<section class="lab" id="loading">
+  <div class="sec-head">
+    <div class="eyebrow">4 · Loading limit</div>
+    <h2>McCabe–Thiele diagram for one element</h2>
+    <p class="prose">Real solvent holds only so much metal. Each metal ion ties up six extractant molecules, so the organic phase saturates near C / 6 mol/L. At low feed concentration the equilibrium line is straight with slope D. At high concentration it bends over toward the capacity line, and the same number of stages recovers less. Steps between the equilibrium curve and the operating line count the stages.</p>
+  </div>
+  <div class="panel">
+    <div class="ctlrow" style="margin-bottom:12px">
+      <div class="ctl"><span class="lab">Element</span><select id="mtEl" aria-label="Element"></select></div>
+      <div class="ctl"><label for="mtF">Feed concentration <output id="oMtF"></output></label><input id="mtF" type="range" min="1" max="250" step="1" value="40"></div>
+      <div class="ctl"><label for="mtN">Stages, N <output id="oMtN"></output></label><input id="mtN" type="range" min="1" max="12" step="1" value="2"></div>
+    </div>
+    <div class="stats" id="statsD" style="margin-bottom:14px"></div>
+    <div class="chartbox" id="chartD"></div>
+    <p class="cap">Organic concentration y against aqueous concentration x, mol/L. Uses the conditions bar for C, pH and O/A. Isotherm: y = D·x / (1 + D·x / Q) with Q = C / 6.</p>
+  </div>
+</section>
+
+<section class="lab" id="cascade">
+  <div class="sec-head">
+    <div class="eyebrow">5 · Full circuit</div>
+    <h2>Extraction and scrub cascade for a chosen pair</h2>
+    <p class="prose">This is how two neighbours are split in a plant. The feed enters in the middle. Stages before the feed extract; stages after it scrub. Fresh solvent enters stage 1 and strips the more extractable element out of the raffinate. A small acidic scrub stream enters at the last stage and washes the lighter element out of the loaded solvent, so the extract leaves rich in the heavier element and the raffinate leaves rich in the lighter one. Scrub pH is lower than extraction pH, which makes D smaller in the scrub zone.</p>
+  </div>
+  <div class="panel" style="display:grid;gap:16px">
+    <div style="display:grid;gap:8px"><span class="lab" style="font-size:.8rem;color:var(--ink2)">Pair to separate (lighter | heavier)</span>
+      <div class="seg" id="pairSeg" role="group" aria-label="Element pair"></div></div>
+    <div class="ctlrow">
+      <div class="ctl"><label for="kNe">Extraction stages <output id="oKNe"></output></label><input id="kNe" type="range" min="1" max="30" step="1"></div>
+      <div class="ctl"><label for="kNs">Scrub stages <output id="oKNs"></output></label><input id="kNs" type="range" min="1" max="30" step="1"></div>
+      <div class="ctl"><label for="kS">Solvent flow, S <output id="oKS"></output></label><input id="kS" type="range" min="0.2" max="4" step="0.05"></div>
+      <div class="ctl"><label for="kW">Scrub flow, W <output id="oKW"></output></label><input id="kW" type="range" min="0.05" max="1.5" step="0.05"></div>
+      <div class="ctl"><label for="kPe">Extraction pH <output id="oKPe"></output></label><input id="kPe" type="range" min="0.5" max="3.5" step="0.05"></div>
+      <div class="ctl"><label for="kPs">Scrub pH <output id="oKPs"></output></label><input id="kPs" type="range" min="0.2" max="3.5" step="0.05"></div>
+    </div>
+    <div class="stats" id="statsE"></div>
+    <div class="grid2">
+      <div>
+        <h3>Concentration along the cascade</h3>
+        <div class="sub" style="font-size:.85rem;color:var(--muted);margin-bottom:6px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center"><span>mol/L, log scale. Aqueous flows right to left.</span>
+          <span class="seg" id="phaseSeg" role="group" aria-label="Phase"><button type="button" data-p="aq" aria-pressed="true">Aqueous</button><button type="button" data-p="org" aria-pressed="false">Organic</button></span></div>
+        <div class="chartbox" id="chartE1"></div>
+      </div>
+      <div>
+        <h3>Purity as stages are added</h3>
+        <div class="sub" style="font-size:.85rem;color:var(--muted);margin-bottom:6px">Both sections get the same number of stages. Flows and pH stay as set.</div>
+        <div class="chartbox" id="chartE2"></div>
+      </div>
+    </div>
+    <p class="note" id="noteE"></p>
+    <div class="tools" style="margin-top:0"><span class="cap" style="margin:0">Feed is F = 1 with 0.05 mol/L of each element. Flows are relative to the feed.</span><button class="btn" id="resetE" type="button">Reset this pair</button></div>
+  </div>
+</section>
+
+<section class="lab" id="dynamics">
+  <div class="sec-head">
+    <div class="eyebrow">6 · Dynamics and control</div>
+    <h2>Residence time, start-up and disturbance response</h2>
+    <p class="prose">Sections 1 to 5 describe a cascade that has already settled, with every stage at equilibrium. A real mixer-settler stage holds liquid and gives the phases only a few minutes of contact. This section adds both. Each stage is a well-mixed mixer with a first-order approach to equilibrium, followed by a settler that stores liquid. It reads the pair, flows and pH from section 5 and the extractant concentration from the conditions bar.</p>
+  </div>
+  <p class="note" id="dynInvalid" hidden></p>
+
+  <div class="panel" style="display:grid;gap:14px">
+    <div><h3>Equipment size and residence time</h3>
+      <div class="sub" style="margin:2px 0 0">Residence time = stage volume ÷ total flow through the stage. A typical mixer is sized for about 2 min.</div></div>
+    <div class="ctlrow">
+      <div class="ctl"><label for="dF">Feed flow <output id="oDF"></output></label><input id="dF" type="range" min="0.2" max="10" step="0.1"></div>
+      <div class="ctl"><label for="dVm">Mixer volume per stage <output id="oDVm"></output></label><input id="dVm" type="range" min="1" max="40" step="0.5"></div>
+      <div class="ctl"><label for="dVs">Settler volume per stage <output id="oDVs"></output></label><input id="dVs" type="range" min="2" max="200" step="1"></div>
+      <div class="ctl"><label for="dTmt">Mass-transfer time constant <output id="oDTmt"></output></label><input id="dTmt" type="range" min="2" max="120" step="1"></div>
+    </div>
+    <div class="stats" id="statsR"></div>
+    <div class="chartbox" id="chartR"></div>
+    <p class="note" id="oaNote" hidden></p>
+    <p class="cap" style="margin:0">Flows in the scrub zone are lower than in the extraction zone, so the same equipment holds the liquid longer there. Approach to equilibrium per stage is τmix ÷ (τmix + τmt), the fraction of the equilibrium gap a perfectly mixed stage closes. The time constant is an assumption, not measured data.</p>
+  </div>
+
+  <div class="panel" style="display:grid;gap:14px">
+    <div><h3>Start-up from an empty cascade</h3>
+      <div class="sub" style="margin:2px 0 0">Every stage starts full of clean aqueous and solvent. Feed, solvent and scrub all start at time zero.</div></div>
+    <div class="ctlrow two"><div class="ctl"><label for="dT1">Simulated time <output id="oDT1"></output></label><input id="dT1" type="range" min="4" max="72" step="2"></div></div>
+    <div class="stats" id="statsS"></div>
+    <div class="chartbox" id="chartS"></div>
+    <p class="cap" id="capS" style="margin:0"></p>
+  </div>
+
+  <div class="panel" style="display:grid;gap:14px">
+    <div><h3>A disturbance and a PI loop</h3>
+      <div class="sub" style="margin:2px 0 0">The cascade runs at steady state until time zero, then one input steps. The controlled variable is the share of the heavier element in the raffinate. An online analyzer reports it after a delay, and a PI controller moves the solvent flow within ±50% of nominal. Gray dashes show the same disturbance with no controller.</div></div>
+    <div class="ctlrow">
+      <div class="ctl"><span class="lab">Disturbance</span><select id="dDist" aria-label="Disturbance">
+        <option value="feed">Feed flow +20%</option><option value="comp">Feed composition shifts</option><option value="ph">Extraction pH −0.05</option><option value="scrub">Scrub flow −20%</option></select></div>
+      <div class="ctl"><label for="dT2">Simulated time <output id="oDT2"></output></label><input id="dT2" type="range" min="4" max="48" step="2"></div>
+      <div class="ctl"><label for="dTh">Analyzer delay <output id="oDTh"></output></label><input id="dTh" type="range" min="0" max="60" step="1"></div>
+      <div class="ctl"><label for="dLG">Loop gain Kc·Kp <output id="oDLG"></output></label><input id="dLG" type="range" min="0.2" max="12" step="0.2"></div>
+      <div class="ctl"><label for="dTi">Integral time Ti <output id="oDTi"></output></label><input id="dTi" type="range" min="10" max="600" step="10"></div>
+    </div>
+    <div class="stats" id="statsK"></div>
+    <div class="grid2">
+      <div><h3>Controlled variable</h3><div class="chartbox" id="chartK1" style="margin-top:8px"></div></div>
+      <div><h3>Manipulated variable</h3><div class="chartbox" id="chartK2" style="margin-top:8px"></div></div>
+    </div>
+    <p class="note" id="noteK"></p>
+    <p class="cap" style="margin:0">Kp is the steady-state change in the raffinate share for a change in solvent flow, found from the model at the section 5 conditions. Setting the loop gain as Kc·Kp keeps the tuning meaningful when the pair or flows change. Gain 1 to 3 is gentle. Large gain with a long delay oscillates. At this setting Kc is <span id="kcInfo"></span>.</p>
+  </div>
+</section>
+
+<footer class="foot">
+  <div>
+    <h2 style="font-size:1.15rem;margin-bottom:8px">Model assumptions</h2>
+    <ul class="prose" style="margin:0;padding-left:1.1em;display:grid;gap:4px">
+      <li>Equilibrium pH is held fixed in every stage, as with a saponified extractant or pH control. In an unbuffered circuit each extracted ion releases three H⁺ and the pH falls along the cascade.</li>
+      <li>Distribution ratios are constant in sections 1, 2, 3, 5 and 6, which means dilute metal and an unloaded solvent. Section 4 adds a loading limit.</li>
+      <li>Adjacent separation factors for La, Ce, Pr and Nd follow a published PC88A table (Ce/La 4.0, Pr/Ce 2.0, Nd/Pr 1.5). The factors for Sm and Y, the position of the pH50 anchor and the Ce(IV) boost are teaching values chosen to give realistic trends. Check them against a data set before using the numbers for design.</li>
+      <li>Sections 1 to 5 use ideal stages. All sections assume complete phase separation, no entrainment, no chloride or sulfate complexing in the aqueous phase and no temperature effect.</li>
+      <li>Section 6 treats each mixer as perfectly mixed with a first-order approach to equilibrium, and each settler as a lumped hold-up that lags the mixer. The mass-transfer time constant, the 20-stage hold-ups and the controller limits are teaching assumptions. Phase hold-ups are split by the nominal flow ratio, and real dispersion and disengagement times are ignored.</li>
+    </ul>
+  </div>
+  <div>
+    <h2 style="font-size:1.15rem;margin-bottom:8px">Sources</h2>
+    <ul class="prose src" style="margin:0;padding-left:1.1em">
+      <li>US Patent 10,227,676, process of solvent extraction for separation of REEs based on separation factor (PC88A separation factors for La, Ce, Pr, Nd): <a href="https://patents.justia.com/patent/10227676" target="_blank" rel="noopener">patents.justia.com/patent/10227676</a></li>
+      <li>Extraction of rare earth metals by organometallic complexation using PC88A, C. R. Chimie (2018): <a href="https://comptes-rendus.academie-sciences.fr/chimie/articles/10.1016/j.crci.2018.09.005/" target="_blank" rel="noopener">comptes-rendus.academie-sciences.fr</a></li>
+      <li>Kumari et al., Extraction of REMs from chloride medium using D2EHPA, Sep. Purif. Technol. 227 (2019), slope analysis of log D against pH giving 3: <a href="https://eprints.nmlindia.org/7930" target="_blank" rel="noopener">eprints.nmlindia.org/7930</a></li>
+      <li>Hino et al., Practical study of liquid-liquid extraction process for separation of rare earth elements, J. Chem. Eng. Japan 30 (1997), Pr/Nd mixer-settler cascade simulation: <a href="https://www.jstage.jst.go.jp/article/jcej/30/6/30_6_1040/_article" target="_blank" rel="noopener">jstage.jst.go.jp</a></li>
+      <li>Thakur et al., Separation of neodymium from lighter rare earths using PC-88A, Hydrometallurgy 34 (1993): <a href="https://acnpsearch.tweb-dev.unibo.it/singlejournalindex/5971825" target="_blank" rel="noopener">abstract</a></li>
+      <li>Design of Mixer Settlers in Solvent Extraction (mixer retention time and settler sizing): <a href="https://www.911metallurgist.com/design-large-scale-mixer-settlers/" target="_blank" rel="noopener">911metallurgist.com</a></li>
+      <li>Dynamic modeling for the separation of rare earth elements using PC88A in countercurrent mixer-settlers (Idaho National Laboratory): <a href="https://inl.elsevierpure.com/en/publications/dynamic-modeling-for-the-separation-of-rare-earth-elements-using-/" target="_blank" rel="noopener">inl.elsevierpure.com</a></li>
+      <li>Dynamic modeling of an industrial copper solvent extraction process (mixer-settler as a mixer plus settler delay): <a href="https://acris.aalto.fi/ws/portalfiles/portal/6353610/Dynamic_modeling_of_an_industrial_copper_solvent_extraction_process.pdf" target="_blank" rel="noopener">acris.aalto.fi</a></li>
+      <li>US Patent 8,802,040, counter-current mixer-settler with extraction, scrubbing and back-extraction sections: <a href="https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/8802040" target="_blank" rel="noopener">uspto.gov</a></li>
+    </ul>
+  </div>
+</footer>
+</div>
+
+<script>
+/* ---------- REE solvent-extraction teaching model ----------
+   Acidic organophosphorus extractant (PC88A / D2EHPA type), cation exchange:
+     M3+ + 3 (HA)2(org)  <=>  M(HA2)3(org) + 3 H+
+   log10 D_i = idx_i + 3 (pH - pH50_Nd_ref) + 3 log10(C_ext / C_ref)
+   idx_i = log10(D_i / D_Nd): relative extractability (separation factors vs Nd).
+*/
+const ELEMENTS = [
+  {sym:'La', name:'Lanthanum',    idx:-1.0792}, // beta Nd/La = 12
+  {sym:'Ce', name:'Cerium(III)',  idx:-0.4771}, // beta Nd/Ce = 3  (Ce/La = 4)
+  {sym:'Pr', name:'Praseodymium', idx:-0.1761}, // beta Nd/Pr = 1.5
+  {sym:'Nd', name:'Neodymium',    idx: 0.0},
+  {sym:'Sm', name:'Samarium',     idx: 0.8451}, // beta Sm/Nd ~ 7  (teaching value)
+  {sym:'Y',  name:'Yttrium',      idx: 2.4472}  // beta Y/Sm ~ 40  (teaching value)
+];
+const CE4_SHIFT = 4.0;     // oxidised Ce(IV): log D boost at same pH (illustrative)
+const PH50_REF = 2.0;      // pH at which D(Nd)=1 with C_REF extractant
+const C_REF = 0.5;         // mol/L extractant (monomer basis)
+const CAP_DIV = 6;         // 6 HA per M3+ -> organic capacity = C/6 mol metal / L
+
+function logD(el, pH, C, ce4){
+  let v = el.idx + 3*(pH-PH50_REF) + 3*Math.log10(C/C_REF);
+  if(ce4 && el.sym==='Ce') v += CE4_SHIFT;
+  return v;
+}
+function Dval(el,pH,C,ce4){ return Math.pow(10, logD(el,pH,C,ce4)); }
+function pH50(el,C,ce4){ // D=1
+  let v = PH50_REF - el.idx/3 - Math.log10(C/C_REF);
+  if(ce4 && el.sym==='Ce') v -= CE4_SHIFT/3;
+  return v;
+}
+function pctExtracted(D, oa){ const E=D*oa; return 100*E/(1+E); }
+
+/* Kremser: counter-current, constant D, fresh solvent. Fraction left in raffinate. */
+function kremserRaff(E,N){
+  if(Math.abs(E-1)<1e-9) return 1/(N+1);
+  if(E>1) { // avoid overflow
+    const lnE=Math.log(E);
+    const num=(E-1), den=Math.exp((N+1)*lnE)-1;
+    return num/den;
+  }
+  return (E-1)/(Math.pow(E,N+1)-1);
+}
+
+/* McCabe-Thiele: loading-limited isotherm y = D x /(1 + D x / Q) (Q = C/6) */
+function isoY(x,D,Q){ return D*x/(1+D*x/Q); }
+/* counter-current, fresh organic. Solve raffinate x_N by shooting from raffinate end. */
+function mccabe(xF, D, Q, oa, N){
+  const AO = 1/oa; // aqueous/organic flow ratio
+  function march(xN){
+    const xs=[xN], ys=[]; let x=xN;
+    for(let n=0;n<N;n++){
+      const y=isoY(x,D,Q); ys.push(y);
+      x = x + y/AO;               // x_{n-1} = x_n + (O/A) y_n   (y_{N+1}=0 on first pass; later stages add)
+      xs.push(x);
+    }
+    return {xs,ys,x0:x};
+  }
+  /* careful: balance for stage n (counting from raffinate end) with organic in y_{n+1}:
+     A(x_{n-1}-x_n)=O(y_n - y_{n+1})  */
+  function march2(xN){
+    const xs=[xN], ys=[]; let x=xN, yPrev=0; // yPrev = y_{n+1}
+    for(let n=0;n<N;n++){
+      const y=isoY(x,D,Q);
+      ys.push(y);
+      x = x + (y - yPrev)/AO;
+      xs.push(x);
+      yPrev=y;
+    }
+    return {xs,ys,x0:x};
+  }
+  let lo=0, hi=xF;
+  for(let i=0;i<80;i++){
+    const mid=(lo+hi)/2;
+    if(march2(mid).x0 > xF) hi=mid; else lo=mid;
+  }
+  const r=march2((lo+hi)/2);
+  return {xN:(lo+hi)/2, xs:r.xs, ys:r.ys, y1:r.ys[N-1]};
+}
+
+/* Extraction-scrub cascade (Xu-type fractional extraction), linear equilibrium.
+   Stages 1..N. Organic S enters stage 1 (fresh) and exits stage N.
+   Aqueous flows N -> 1. Feed F enters stage f. Scrub W enters stage N (no metal).
+   Stage n<=f : aqueous flow W+F ; stage n>f : W.  D per section from pH_ext / pH_scrub.
+*/
+function cascade(opts){
+  const {cF, F=1, S, W, nExt, nScr, pHext, pHscr, C, ce4, elements} = opts;
+  const N=nExt+nScr, f=nExt;
+  const out={};
+  elements.forEach(el=>{
+    const Dext=Dval(el,pHext,C,ce4), Dscr=Dval(el,pHscr,C,ce4);
+    const D=i=> (i<=f? Dext:Dscr);          // i is 1-based
+    const L=i=> (i<=f? W+F : W);            // aqueous flow leaving stage i (toward stage i-1)
+    // unknown x_1..x_N ; tridiagonal  a x_{n-1} + b x_n + c x_{n+1} = d
+    const a=[],b=[],c=[],d=[];
+    for(let n=1;n<=N;n++){
+      a.push(n>1 ? S*D(n-1) : 0);
+      b.push(-(S*D(n)+L(n)));
+      c.push(n<N ? L(n+1) : 0);
+      d.push(n===f ? -F*cF[el.sym] : 0);
+    }
+    // dense Gaussian elimination with partial pivoting (N is small)
+    const A=[];for(let i=0;i<N;i++){const row=new Array(N+1).fill(0);if(i>0)row[i-1]=a[i];row[i]=b[i];if(i<N-1)row[i+1]=c[i];row[N]=d[i];A.push(row);}
+    for(let col=0;col<N;col++){let p=col;for(let r=col+1;r<N;r++)if(Math.abs(A[r][col])>Math.abs(A[p][col]))p=r;[A[col],A[p]]=[A[p],A[col]];
+      for(let r=col+1;r<N;r++){const m=A[r][col]/A[col][col];if(m!==0)for(let k=col;k<=N;k++)A[r][k]-=m*A[col][k];}}
+    const x=new Array(N);for(let i=N-1;i>=0;i--){let sum=A[i][N];for(let k=i+1;k<N;k++)sum-=A[i][k]*x[k];x[i]=Math.max(0,sum/A[i][i]);}
+    const y=x.map((xi,i)=>D(i+1)*xi);
+    out[el.sym]={x,y, raffMol:(W+F)*x[0], extMol:S*y[N-1], feedMol:F*cF[el.sym], D:[Dext,Dscr]};
+  });
+  return out;
+}
+if(false) module.exports={ELEMENTS,logD,Dval,pH50,pctExtracted,kremserRaff,isoY,mccabe,cascade,CE4_SHIFT,C_REF};
+
+/* ---------- Dynamic mixer-settler cascade ----------
+   Per stage n (1..N):  well-mixed MIXER (finite mass-transfer rate) -> SETTLER (non-reacting hold-up lag).
+   States per element per stage: [xm, ym, xs, ys]  (aqueous/organic in mixer, aqueous/organic in settler), mol/L.
+   Volumes in L, flows in L/min, time in min.
+   Mixer:   Va dxm/dt = L(n+1) xs(n+1) [+ F cF at feed stage] - L(n) xm - Vo (D xm - ym)/tmt
+            Vo dym/dt = S ys(n-1) - S ym + Vo (D xm - ym)/tmt
+   Settler: Vas dxs/dt = L(n)(xm - xs) ;  Vos dys/dt = S (ym - ys)
+   Phase hold-ups split by nominal flow ratio, so each phase has the same residence time Q-based. */
+const BW=6;
+function bandSolve(B,rhs,n){ // B: n*(2*BW+1), no pivoting (M-matrix)
+  const W=2*BW+1;
+  for(let i=0;i<n;i++){
+    const piv=B[i*W+BW];
+    const rmax=Math.min(i+BW,n-1);
+    for(let r=i+1;r<=rmax;r++){
+      const fac=B[r*W+(i-r+BW)]/piv; if(fac===0) continue;
+      for(let c=i;c<=rmax;c++) B[r*W+(c-r+BW)]-=fac*B[i*W+(c-i+BW)];
+      rhs[r]-=fac*rhs[i];
+    }
+  }
+  for(let i=n-1;i>=0;i--){
+    let s=rhs[i]; const cmax=Math.min(i+BW,n-1);
+    for(let c=i+1;c<=cmax;c++) s-=B[i*W+(c-i+BW)]*rhs[c];
+    rhs[i]=s/B[i*W+BW];
+  }
+  return rhs;
+}
+/* cfg: {el:[lt,hv], cF:{sym:conc}, nExt, nScr, nom:{F,S,W}, Vm, Vs, tmt, C, ce4} ; p: {F,S,W,pe,ps,cs} */
+function stageVol(cfg){
+  const N=cfg.nExt+cfg.nScr,f=cfg.nExt,v=[];
+  for(let n=1;n<=N;n++){
+    const L0=(n<=f?cfg.nom.W+cfg.nom.F:cfg.nom.W), Q=cfg.nom.S+L0;
+    v.push({Q,Vam:cfg.Vm*L0/Q,Vom:cfg.Vm*cfg.nom.S/Q,Vas:cfg.Vs*L0/Q,Vos:cfg.Vs*cfg.nom.S/Q});
+  }
+  return v;
+}
+function stepElement(cfg,vols,e,p,z,dt){
+  const N=cfg.nExt+cfg.nScr,f=cfg.nExt,n4=4*N,W=2*BW+1;
+  const B=new Float64Array(n4*W), rhs=new Float64Array(n4);
+  const Dext=Dval(e,p.pe,cfg.C,cfg.ce4), Dscr=Dval(e,p.ps,cfg.C,cfg.ce4);
+  const cs=p.cs, cF=cfg.cF[e.sym]*((cs&&typeof cs==='object')?(cs[e.sym]==null?1:cs[e.sym]):(cs||1)), tmt=cfg.tmt;
+  const set=(r,c,v)=>{B[r*W+(c-r+BW)]+=v;};
+  for(let n=1;n<=N;n++){
+    const k=4*(n-1), vo=vols[n-1], D=(n<=f?Dext:Dscr);
+    const Ln=(n<=f?p.W+p.F:p.W), Lnp=(n<N? (n+1<=f?p.W+p.F:p.W):0);
+    const aXM=-(Ln+vo.Vom*D/tmt)/vo.Vam, aXY=(vo.Vom/tmt)/vo.Vam, aXn=Lnp/vo.Vam, bX=(n===f?p.F*cF/vo.Vam:0);
+    const aYX=D/tmt, aYY=-(p.S/vo.Vom+1/tmt), aYp=p.S/vo.Vom;
+    // identity
+    for(let i=0;i<4;i++) set(k+i,k+i,1);
+    // mixer aq row k
+    set(k,k,-dt*aXM); set(k,k+1,-dt*aXY); if(n<N) set(k,k+4+2,-dt*aXn);
+    // mixer org row k+1
+    set(k+1,k,-dt*aYX); set(k+1,k+1,-dt*aYY); if(n>1) set(k+1,k-4+3,-dt*aYp);
+    // settler aq row k+2
+    set(k+2,k,-dt*Ln/vo.Vas); set(k+2,k+2,dt*Ln/vo.Vas);
+    // settler org row k+3
+    set(k+3,k+1,-dt*p.S/vo.Vos); set(k+3,k+3,dt*p.S/vo.Vos);
+    for(let i=0;i<4;i++) rhs[k+i]=z[k+i];
+    rhs[k]+=dt*bX;
+  }
+  return bandSolve(B,rhs,n4);
+}
+function outputs(cfg,p,Zs){ // Zs: {sym: z}
+  const N=cfg.nExt+cfg.nScr,[lt,hv]=cfg.el,o={};
+  const raff=s=>(p.W+p.F)*Zs[s][2], ext=s=>p.S*Zs[s][4*(N-1)+3];
+  const rl=raff(lt.sym),rh=raff(hv.sym),el=ext(lt.sym),eh=ext(hv.sym);
+  o.rl=rl;o.rh=rh;o.el=el;o.eh=eh;
+  o.raffHvFrac=(rl+rh)>1e-15?rh/(rl+rh):NaN;       // impurity in raffinate (heavy element)
+  o.purRaff=(rl+rh)>1e-15?rl/(rl+rh):NaN;
+  o.purExt=(el+eh)>1e-15?eh/(el+eh):NaN;
+  return o;
+}
+function steadyState(cfg,p){
+  const vols=stageVol(cfg),Zs={},N=cfg.nExt+cfg.nScr;
+  cfg.el.forEach(e=>{Zs[e.sym]=stepElement(cfg,vols,e,p,new Float64Array(4*N),1e9);});
+  return Zs;
+}
+/* run: init 'empty' | Zs ; paramsAt(t,meas)->p ; returns series */
+function simulate(cfg,init,tEnd,dt,paramsAt,onStep){
+  const N=cfg.nExt+cfg.nScr,vols=stageVol(cfg);
+  let Zs={};cfg.el.forEach(e=>Zs[e.sym]=init&&init[e.sym]?Float64Array.from(init[e.sym]):new Float64Array(4*N));
+  const out={t:[],purExt:[],purRaff:[],raffHv:[],S:[],raffTot:[],extTot:[]};
+  const steps=Math.round(tEnd/dt);
+  for(let i=0;i<=steps;i++){
+    const t=i*dt;
+    const p0=paramsAt(t);
+    const o=outputs(cfg,p0,Zs);
+    out.raffTot.push(o.rl+o.rh);out.extTot.push(o.el+o.eh);out.t.push(t);out.purExt.push(o.purExt);out.purRaff.push(o.purRaff);out.raffHv.push(o.raffHvFrac);out.S.push(p0.S);
+    if(onStep) onStep(t,o,p0,out);
+    if(i===steps) break;
+    const p=paramsAt(t+dt,o); // controller updated in paramsAt via closure using o
+    const nZ={};cfg.el.forEach(e=>{nZ[e.sym]=stepElement(cfg,vols,e,p,Zs[e.sym],dt);});
+    Zs=nZ;
+  }
+  out.Zs=Zs;
+  return out;
+}
+if(false) module.exports={stageVol,stepElement,steadyState,simulate,outputs};
+
+/* ===== Section 6: dynamics and control ===== */
+const dy={F:1,Vm:8,Vs:40,tmt:12,T1:36,dist:'feed',LG:2,Ti:120,th:10,T2:24};
+let dynTimer=0;
+function scheduleDyn(){clearTimeout(dynTimer);dynTimer=setTimeout(renderDyn,70);}
+function putStats(id,arr){const h=document.getElementById(id);h.textContent='';arr.forEach(s=>{const d=document.createElement('div');d.className='stat';
+  [['l',s[0]],['v',s[1]],['d',s[2]]].forEach(([c,t])=>{const x=document.createElement('div');x.className=c;x.textContent=t;d.appendChild(x);});h.appendChild(d);});}
+function dynCfg(){
+  const k=st.k,pair=st.pair.split('|').map(s=>EL[s]).sort((a,b)=>effIdx(a)-effIdx(b)),cF={};pair.forEach(e=>cF[e.sym]=0.05);
+  const F=dy.F;
+  return {el:pair,cF,nExt:k.ne,nScr:k.ns,nom:{F:F,S:k.S*F,W:k.W*F},Vm:dy.Vm,Vs:dy.Vs,tmt:dy.tmt/60,C:st.C,ce4:st.ce4};
+}
+function dynBase(cfg){const k=st.k;return {F:cfg.nom.F,S:cfg.nom.S,W:cfg.nom.W,pe:k.pe,ps:k.ps,cs:null};}
+const hrs=m=>(m/60).toFixed(m/60>=10?0:1)+' h';
+function syncDynOutputs(){
+  const o=(id,t)=>{document.getElementById(id).textContent=t;};
+  o('oDF',dy.F.toFixed(1)+' L/min');o('oDVm',dy.Vm.toFixed(1)+' L');o('oDVs',dy.Vs+' L');o('oDTmt',dy.tmt+' s');o('oDT1',dy.T1+' h');
+  o('oDLG',dy.LG.toFixed(1));o('oDTi',dy.Ti+' min');o('oDTh',dy.th+' min');o('oDT2',dy.T2+' h');
+}
+function resTimes(cfg){
+  const N=cfg.nExt+cfg.nScr,f=cfg.nExt,rows=[];
+  for(let n=1;n<=N;n++){const L=(n<=f?cfg.nom.W+cfg.nom.F:cfg.nom.W),Q=cfg.nom.S+L;
+    rows.push({n,mix:cfg.Vm/Q,set:cfg.Vs/Q,oa:cfg.nom.S/L,zone:n<=f?'Extraction':'Scrub'});}
+  return rows;
+}
+function renderRes(cfg){
+  const rows=resTimes(cfg),N=rows.length,f=cfg.nExt,ext=rows[0],scr=rows[N-1];
+  const eta=r=>Math.round(100*(r.mix*60)/(r.mix*60+dy.tmt));
+  const hold=N*(cfg.Vm+cfg.Vs),transit=rows.reduce((a,r)=>a+r.mix+r.set,0);
+  putStats('statsR',[
+    ['Mixer residence time',ext.mix.toFixed(1)+' min','scrub zone '+scr.mix.toFixed(1)+' min'],
+    ['Settler residence time',ext.set.toFixed(1)+' min','scrub zone '+scr.set.toFixed(1)+' min'],
+    ['Approach to equilibrium per stage',eta(ext)+'%','scrub zone '+eta(scr)+'%'],
+    ['Liquid in the cascade',Math.round(hold)+' L','solvent transit '+hrs(transit)]]);
+  const bad=[];if(ext.oa>3||ext.oa<1/3)bad.push('extraction zone '+ext.oa.toFixed(1));if(scr.oa>3||scr.oa<1/3)bad.push('scrub zone '+scr.oa.toFixed(1));
+  const n=document.getElementById('oaNote');
+  if(bad.length){n.hidden=false;n.textContent='Mixer O/A is '+bad.join(' and ')+'. A mixer O/A near 1:1 gives the best mixing and the most stable dispersion, so plants add internal recycle of the aqueous or organic stream to hold it there. This model has no recycle.';}
+  else n.hidden=true;
+  /* stacked bars */
+  const host=document.getElementById('chartR');
+  const W=Math.max(280,Math.floor(host.getBoundingClientRect().width||600)),phone=W<520,H=phone?240:280,m={l:46,r:12,t:26,b:44};
+  const pw=W-m.l-m.r,ph=H-m.t-m.b,ymax=Math.max(...rows.map(r=>r.mix+r.set))*1.08;
+  const yt=niceTicks(0,ymax,4),sy=v=>H-m.b-v/ymax*ph,slot=pw/N,bw=Math.min(24,slot*0.72),cx=i=>m.l+slot*(i+0.5);
+  const txt='font-family:var(--font-mono);font-size:11px;fill:var(--muted)';let g='';
+  const xb=m.l+slot*f;
+  g+=`<rect x="${xb}" y="${m.t}" width="${W-m.r-xb}" height="${ph}" style="fill:var(--wash);opacity:.55"/>`;
+  g+=`<text x="${m.l+slot*f/2}" y="${m.t-9}" text-anchor="middle" style="${txt}">Extraction</text><text x="${xb+(W-m.r-xb)/2}" y="${m.t-9}" text-anchor="middle" style="${txt}">Scrub</text>`;
+  yt.forEach(t=>{g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${sy(t)}" y2="${sy(t)}" style="stroke:var(--grid)"/><text x="${m.l-8}" y="${sy(t)+4}" text-anchor="end" style="${txt}">${t}</text>`;});
+  g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${H-m.b}" y2="${H-m.b}" style="stroke:var(--axis)"/>`;
+  rows.forEach((r,i)=>{
+    const x=cx(i)-bw/2,hm=r.mix/ymax*ph,hs=r.set/ymax*ph,yb=H-m.b,ym=yb-hm,ys=ym-2-hs,rad=Math.min(4,hs/2,bw/2);
+    const tip=`Stage ${r.n} (${r.zone.toLowerCase()}): mixer ${r.mix.toFixed(1)} min, settler ${r.set.toFixed(1)} min, mixer O/A ${r.oa.toFixed(1)}`;
+    g+=`<g><title>${tip}</title><rect x="${x}" y="${ym}" width="${bw}" height="${hm}" style="fill:var(--mix)"/>`+
+      `<path d="M${x},${ys+rad} a${rad},${rad} 0 0 1 ${rad},-${rad} h${bw-2*rad} a${rad},${rad} 0 0 1 ${rad},${rad} V${ym-2} H${x} Z" style="fill:var(--set)"/></g>`;});
+  const xt=N<=14?rows.map(r=>r.n):niceTicks(1,N,8).map(Math.round);
+  xt.forEach(t=>{g+=`<text x="${cx(t-1)}" y="${H-m.b+16}" text-anchor="middle" style="${txt}">${t}</text>`;});
+  g+=`<text x="${m.l+pw/2}" y="${H-6}" text-anchor="middle" style="font-size:12px;fill:var(--ink2)">Stage (solvent enters at 1, scrub enters at ${N})</text>`;
+  g+=`<text transform="translate(13 ${m.t+ph/2}) rotate(-90)" text-anchor="middle" style="font-size:12px;fill:var(--ink2)">Residence time (min)</text>`;
+  const leg='<div style="display:flex;gap:6px 16px;flex-wrap:wrap;margin-bottom:8px;font-size:.8rem;color:var(--ink2)">'+
+    '<span style="display:inline-flex;align-items:center;gap:6px"><span style="width:12px;height:12px;background:var(--mix);display:inline-block;border-radius:2px"></span>Mixer</span>'+
+    '<span style="display:inline-flex;align-items:center;gap:6px"><span style="width:12px;height:12px;background:var(--set);display:inline-block;border-radius:2px"></span>Settler</span></div>';
+  host.innerHTML=leg+`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Mixer and settler residence time for each stage">${g}</svg>`;
+}
+const decim=(a,s)=>a.filter((_,i)=>i%s===0);
+function renderStartup(cfg,res){
+  const base=dynBase(cfg),[lt,hv]=cfg.el,T=dy.T1*60,dt=Math.max(1,T/900);
+  const sso=outputs(cfg,base,steadyState(cfg,base)),r=simulate(cfg,null,T,dt,()=>base);
+  const sR=sso.rl+sso.rh,sE=sso.el+sso.eh;
+  const pe=r.purExt.map((v,i)=>r.extTot[i]>=0.05*sE?v*100:NaN),pr=r.purRaff.map((v,i)=>r.raffTot[i]>=0.05*sR?v*100:NaN);
+  let last=-1;for(let i=0;i<r.t.length;i++){const ok=Math.abs(pe[i]-sso.purExt*100)<=1&&Math.abs(pr[i]-sso.purRaff*100)<=1;if(!ok)last=i;}
+  const settled=last<r.t.length-1,tSet=settled?r.t[last+1]:NaN;
+  const step=Math.ceil(r.t.length/300),xs=decim(r.t.map(t=>t/60),step),mk=a=>decim(a,step);
+  const series=[
+    {label:hv.sym,name:ceLabel(hv)+' purity in extract',color:COL[hv.sym],y:mk(pe)},
+    {label:lt.sym,name:ceLabel(lt)+' purity in raffinate',color:COL[lt.sym],y:mk(pr)},
+    {name:ceLabel(hv)+' extract, steady state',color:COL[hv.sym],dash:'5 4',op:.75,w:1.5,y:xs.map(()=>sso.purExt*100)},
+    {name:ceLabel(lt)+' raffinate, steady state',color:COL[lt.sym],dash:'5 4',op:.75,w:1.5,y:xs.map(()=>sso.purRaff*100)}];
+  const vals=pe.concat(pr,[sso.purExt*100,sso.purRaff*100]).filter(isFinite),lo=Math.min(...vals);
+  const ylo=lo>90?90:Math.max(0,Math.floor(lo/5)*5),Th=T/60;
+  lineChart(document.getElementById('chartS'),{xs,series,xDomain:[0,Th],yDomain:[ylo,100],xTicks:niceTicks(0,Th,6),yTicks:niceTicks(ylo,100,5),yFmt:v=>v+'%',legend:true,
+    xLabel:'Time since feed started (h)',yLabel:'Purity (%)',vlines:settled&&tSet/60<Th?[{x:tSet/60,label:'Settled'}]:[],
+    aria:'Product purity against time during start-up',tip:{head:x=>x.toFixed(1)+' h',val:v=>v.toFixed(1)+'%'}});
+  const hold=(cfg.nExt+cfg.nScr)*(cfg.Vm+cfg.Vs)/cfg.nom.F;
+  putStats('statsS',[['Time to steady state',settled?hrs(tSet):'over '+dy.T1+' h','both purities within 1 point of final'],
+    [ceLabel(hv)+' purity in extract',pct(sso.purExt),'equilibrium stages: '+pct(res.purExt)],
+    [ceLabel(lt)+' purity in raffinate',pct(sso.purRaff),'equilibrium stages: '+pct(res.purRaff)],
+    ['Hold-up ÷ feed flow',hrs(hold),'liquid in the cascade over feed flow']]);
+  document.getElementById('capS').textContent=settled?`The cascade needs about ${hrs(tSet)} of feed to settle, which is ${(tSet/hold).toFixed(1)} times the hold-up ÷ feed time. Product made before then is off its final purity. The finite time in the mixer also lowers the final purity below the equilibrium-stage value.`
+    :`The cascade has not settled within ${dy.T1} h. Raise the simulated time, or cut the mixer and settler volumes to shorten the response.`;
+}
+function distInfo(cfg,base){
+  const [lt,hv]=cfg.el;
+  return {
+    feed:{sent:'feed flow rises 20%',p:{F:base.F*1.2}},
+    comp:{sent:'the '+ceLabel(hv)+' share of the feed rises from 50% to 60%',p:(()=>{const cs={};cs[lt.sym]=0.8;cs[hv.sym]=1.2;return {cs};})()},
+    ph:{sent:'extraction pH drops by 0.05',p:{pe:base.pe-0.05}},
+    scrub:{sent:'scrub flow falls 20%',p:{W:base.W*0.8}}};
+}
+function renderControl(cfg,res){
+  const base=dynBase(cfg),[lt,hv]=cfg.el,sso=outputs(cfg,base,steadyState(cfg,base)),sp=sso.raffHvFrac;
+  const dS=0.05*base.S,pA=Object.assign({},base,{S:base.S+dS}),pB=Object.assign({},base,{S:base.S-dS});
+  const Kp=(outputs(cfg,pA,steadyState(cfg,pA)).raffHvFrac-outputs(cfg,pB,steadyState(cfg,pB)).raffHvFrac)/(2*dS);
+  const Kc=dy.LG/Math.max(Math.abs(Kp),1e-9),T=dy.T2*60,dt=3,smin=0.5*base.S,smax=1.5*base.S;
+  document.getElementById('kcInfo').textContent=(Kc/100).toFixed(2)+' L/min of solvent per point of error';
+  const dinfo=distInfo(cfg,base),dist=dinfo[dy.dist].p;
+  function run(on){
+    const delay=Math.round(dy.th/dt),hist=[];let I=0,S=base.S;
+    const paramsAt=(t,o)=>{
+      const p=Object.assign({},base,dist);
+      if(o){hist.push(o.raffHvFrac);
+        if(on){const idx=hist.length-1-delay,meas=idx>=0?hist[idx]:sp,e=meas-sp,I2=I+e*dt;let u=base.S+Kc*(e+I2/dy.Ti);
+          if(u>smax){u=smax;if(e<0)I=I2;}else if(u<smin){u=smin;if(e>0)I=I2;}else I=I2;S=u;}}
+      p.S=on?S:base.S;return p;};
+    return simulate(cfg,steadyState(cfg,base),T,dt,paramsAt);
+  }
+  const open=run(false),pi=run(true);
+  function met(r){const dev=r.raffHv.map(v=>(v-sp)*100);let peak=0,iae=0,last=-1;
+    dev.forEach((d,i)=>{const a=Math.abs(d);if(a>peak)peak=a;iae+=a*dt/60;if(!(a<=1))last=i;});
+    const settled=last<dev.length-1;return {peak,iae,tSet:settled?r.t[last+1]:NaN,settled,end:dev[dev.length-1]};}
+  const mo=met(open),mp=met(pi);
+  const step=Math.ceil(open.t.length/300),xs=decim(open.t.map(t=>t/60),step),mk=a=>decim(a,step),Th=T/60;
+  const a1=mk(open.raffHv).map(v=>v*100),a2=mk(pi.raffHv).map(v=>v*100),all=a1.concat(a2,[sp*100]);
+  const lo=Math.min(...all)-0.5,hi=Math.max(...all)+0.5,tk=niceTicks(lo,hi,5);
+  lineChart(document.getElementById('chartK1'),{xs,series:[
+      {label:'PI',name:'With PI control',color:'var(--ink)',y:a2},
+      {label:'Open',name:'No control',color:'var(--muted)',dash:'6 4',y:a1}],
+    xDomain:[0,Th],yDomain:[Math.min(lo,tk[0]),Math.max(hi,tk[tk.length-1])],xTicks:niceTicks(0,Th,6),yTicks:tk,yFmt:v=>v.toFixed(v%1?1:0)+'%',legend:true,
+    hlines:[{y:sp*100,label:'set point'}],xLabel:'Time after the disturbance (h)',yLabel:ceLabel(hv)+' share of raffinate (%)',
+    aria:'Heavy element share of the raffinate after a disturbance, with and without control',tip:{head:x=>x.toFixed(1)+' h',val:v=>v.toFixed(2)+'%'}});
+  const sArr=mk(pi.S);
+  lineChart(document.getElementById('chartK2'),{xs,series:[{label:'S',name:'Solvent flow',color:'var(--ink)',y:sArr}],
+    xDomain:[0,Th],yDomain:[smin,smax],xTicks:niceTicks(0,Th,6),yTicks:niceTicks(smin,smax,4),yFmt:v=>v.toFixed(1),noEnd:true,
+    hlines:[{y:base.S,label:'nominal'}],xLabel:'Time after the disturbance (h)',yLabel:'Solvent flow (L/min)',
+    aria:'Solvent flow chosen by the controller',tip:{head:x=>x.toFixed(1)+' h',val:v=>v.toFixed(2)+' L/min'}});
+  const satFrac=pi.S.filter(v=>v>=smax-1e-6||v<=smin+1e-6).length/pi.S.length,Send=pi.S[pi.S.length-1];
+  putStats('statsK',[['Peak deviation, no control',mo.peak.toFixed(1)+' pts','ends '+(mo.end>=0?'+':'')+mo.end.toFixed(1)+' pts from set point'],
+    ['Peak deviation, PI',mp.peak.toFixed(1)+' pts',mo.peak>0.05?Math.round(100*(1-mp.peak/mo.peak))+'% smaller':'-'],
+    ['PI back within 1 point',mp.settled?hrs(mp.tSet):'not reached','analyzer delay '+dy.th+' min'],
+    ['Solvent flow at the end',Send.toFixed(2)+' L/min','nominal '+base.S.toFixed(2)+' L/min']]);
+  let msg;
+  if(mo.peak<1) msg=`This disturbance moves the raffinate by less than 1 point, so there is little for the controller to do. Pick another disturbance.`;
+  else if(!mp.settled||satFrac>0.3) msg=`The loop is not settling. It is either hitting the solvent flow limits of ±50% or oscillating. Lower the loop gain, lengthen the integral time or shorten the analyzer delay. If the limits are the problem, no tuning helps and this disturbance needs a second manipulated variable such as pH.`;
+  else msg=`Disturbance: ${dinfo[dy.dist].sent}. With no control the raffinate settles ${Math.abs(mo.end).toFixed(1)} points ${mo.end>0?'above':'below'} its set point. The PI loop brings it back within 1 point after about ${hrs(mp.tSet)} by moving the solvent flow to ${Send.toFixed(2)} L/min.`;
+  document.getElementById('noteK').textContent=msg;
+}
+function renderDyn(){
+  syncDynOutputs();
+  const cfg=dynCfg(),k=st.k,res=cascadeFor(k,k.ne,k.ns),inv=document.getElementById('dynInvalid');
+  renderRes(cfg);
+  if(!res.valid){inv.hidden=false;inv.textContent=`Section 5 asks the solvent to hold ${Math.round(res.load*100)}% of its capacity, so the constant-D model behind the start-up and control charts does not apply. Raise the solvent flow in section 5 to bring them back.`;
+    ['chartS','chartK1','chartK2'].forEach(i=>{document.getElementById(i).textContent='';});['statsS','statsK'].forEach(i=>{document.getElementById(i).textContent='';});
+    document.getElementById('capS').textContent='';document.getElementById('noteK').textContent='';return;}
+  inv.hidden=true;renderStartup(cfg,res);renderControl(cfg,res);
+}
+function initDyn(){
+  [['dF','F'],['dVm','Vm'],['dVs','Vs'],['dTmt','tmt'],['dT1','T1'],['dLG','LG'],['dTi','Ti'],['dTh','th'],['dT2','T2']].forEach(([id,key])=>{
+    const el=document.getElementById(id);el.value=dy[key];el.addEventListener('input',()=>{dy[key]=parseFloat(el.value);syncDynOutputs();scheduleDyn();});});
+  const sel=document.getElementById('dDist');sel.value=dy.dist;sel.addEventListener('change',()=>{dy.dist=sel.value;scheduleDyn();});
+}
+
+/* ================= UI ================= */
+const $=id=>document.getElementById(id);
+const Z={La:57,Ce:58,Pr:59,Nd:60,Sm:62,Y:39};
+const COL={La:'var(--s1)',Ce:'var(--s2)',Pr:'var(--s3)',Nd:'var(--s4)',Sm:'var(--s5)',Y:'var(--s6)'};
+const EL=Object.fromEntries(ELEMENTS.map(e=>[e.sym,e]));
+const PAIRS={
+  'Pr|Nd':{S:2.9,W:0.45,pe:1.9,ps:1.8,ne:10,ns:10},
+  'La|Ce':{S:2.9,W:0.55,pe:2.2,ps:2.0,ne:4,ns:4},
+  'Ce|Pr':{S:2.9,W:0.55,pe:2.0,ps:1.9,ne:8,ns:8},
+  'La|Nd':{S:2.9,W:0.75,pe:2.2,ps:1.9,ne:4,ns:4},
+  'Nd|Sm':{S:2.9,W:1.4,pe:1.9,ps:1.7,ne:3,ns:3},
+  'Sm|Y':{S:2.9,W:0.95,pe:1.6,ps:1.1,ne:3,ns:3}
+};
+const st={C:.5,pH:2.3,OA:1,ce4:false,shown:new Set(ELEMENTS.map(e=>e.sym)),N:5,mtEl:'Nd',mtF:40,mtN:2,pair:'Pr|Nd',phase:'aq',k:Object.assign({},PAIRS['Pr|Nd'])};
+const effIdx=e=>e.idx+(st.ce4&&e.sym==='Ce'?CE4_SHIFT:0);
+const SUP='⁰¹²³⁴⁵⁶⁷⁸⁹';
+const sup=n=>String(Math.abs(n)).split('').map(c=>SUP[+c]).join('');
+const pow10=n=>'10'+(n<0?'⁻':'')+sup(n);
+const f1=v=>v.toFixed(1), f2=v=>v.toFixed(2);
+function pct(v){ v=100*v; if(v>99.995) return '>99.99%'; return v.toFixed(v>=99?2:1)+'%'; }
+function niceTicks(lo,hi,n){const raw=(hi-lo)/n,p=Math.pow(10,Math.floor(Math.log10(raw))),f=raw/p;
+  const step=(f<1.5?1:f<3?2:f<7?5:10)*p,t=[];for(let v=Math.ceil(lo/step-1e-9)*step;v<=hi+step*1e-6;v+=step)t.push(+v.toFixed(10));return t;}
+const NS='http://www.w3.org/2000/svg';
+const css=(s)=>'style="'+s+'"';
+
+/* ---------- generic line chart ---------- */
+function lineChart(host,cfg){
+  const W=Math.max(280,Math.floor(host.getBoundingClientRect().width||600)), phone=W<520;
+  const H=cfg.height||(phone?260:320);
+  const m={l:cfg.yLog?62:cfg.yLeft||46,r:cfg.noEnd?14:(phone?38:48),t:(cfg.vlines&&cfg.vlines.length)||(cfg.bands&&cfg.bands.length)?24:10,b:46};
+  const [x0,x1]=cfg.xDomain,[y0,y1]=cfg.yDomain;
+  const pw=W-m.l-m.r, ph=H-m.t-m.b;
+  const sx=v=>m.l+(v-x0)/(x1-x0)*pw;
+  const sy=cfg.yLog?(v=>H-m.b-(Math.log10(Math.max(v,y0))-Math.log10(y0))/(Math.log10(y1)-Math.log10(y0))*ph):(v=>H-m.b-(v-y0)/(y1-y0)*ph);
+  const txt='font-family:var(--font-mono);font-size:11px;fill:var(--muted)';
+  let g='';
+  (cfg.bands||[]).forEach(b=>{const a=sx(Math.max(b.x0,x0)),c=sx(Math.min(b.x1,x1));
+    g+=`<rect x="${a}" y="${m.t}" width="${Math.max(0,c-a)}" height="${ph}" style="fill:var(--wash);opacity:${b.op||.55}"/>`;
+    g+=`<text x="${(a+c)/2}" y="${m.t-8}" text-anchor="middle" style="${txt}">${b.label}</text>`;});
+  cfg.yTicks.forEach(t=>{const y=sy(t);g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y}" y2="${y}" style="stroke:var(--grid);stroke-width:1"/>`+
+    `<text x="${m.l-8}" y="${y+4}" text-anchor="end" style="${txt}">${(cfg.yFmt||String)(t)}</text>`;});
+  g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${H-m.b}" y2="${H-m.b}" style="stroke:var(--axis);stroke-width:1"/>`;
+  cfg.xTicks.forEach(t=>{const x=sx(t);g+=`<line x1="${x}" x2="${x}" y1="${H-m.b}" y2="${H-m.b+4}" style="stroke:var(--axis)"/>`+
+    `<text x="${x}" y="${H-m.b+17}" text-anchor="middle" style="${txt}">${(cfg.xFmt||String)(t)}</text>`;});
+  g+=`<text x="${m.l+pw/2}" y="${H-6}" text-anchor="middle" style="font-size:12px;fill:var(--ink2);font-family:var(--font-body)">${cfg.xLabel}</text>`;
+  g+=`<text transform="translate(13 ${m.t+ph/2}) rotate(-90)" text-anchor="middle" style="font-size:12px;fill:var(--ink2);font-family:var(--font-body)">${cfg.yLabel}</text>`;
+  (cfg.hlines||[]).forEach(h=>{const y=sy(h.y);g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y}" y2="${y}" style="stroke:var(--ink2);stroke-width:1;stroke-dasharray:5 4"/>`+
+    `<text x="${m.l+6}" y="${y-5}" style="${txt};fill:var(--ink2)">${h.label}</text>`;});
+  (cfg.vlines||[]).forEach(v=>{const x=sx(v.x),anch=x>W-m.r-60?'end':'middle';
+    g+=`<line x1="${x}" x2="${x}" y1="${m.t}" y2="${H-m.b}" style="stroke:var(--ink2);stroke-width:1;stroke-dasharray:${v.solid?'0':'4 3'}"/>`+
+    `<text x="${x}" y="${m.t-8}" text-anchor="${anch}" style="${txt};fill:var(--ink)">${v.label}</text>`;});
+  const draw=[];
+  cfg.series.forEach(s=>{
+    const pts=(s.pts||cfg.xs.map((x,i)=>[x,s.y[i]])).filter(p=>isFinite(p[1]));
+    if(!pts.length) return; draw.push({s,pts});
+    const d=pts.map((p,i)=>(i?'L':'M')+sx(p[0]).toFixed(1)+' '+sy(p[1]).toFixed(1)).join('');
+    g+=`<path d="${d}" fill="none" style="stroke:${s.color};stroke-width:${s.w||2};stroke-linejoin:round;stroke-linecap:round;${s.dash?'stroke-dasharray:'+s.dash:''};${s.op?'opacity:'+s.op:''}"/>`;
+  });
+  if(!cfg.noEnd){
+    const ends=draw.filter(d=>d.s.label).map(d=>({d,y:sy(d.pts[d.pts.length-1][1]),x:sx(d.pts[d.pts.length-1][0])})).sort((a,b)=>a.y-b.y);
+    let prev=-99; ends.forEach(e=>{
+      g+=`<circle cx="${e.x}" cy="${e.y}" r="4" style="fill:${e.d.s.color};stroke:var(--surface);stroke-width:2"/>`;
+      if(e.y-prev>=13){prev=e.y;g+=`<text x="${e.x+9}" y="${e.y+4}" style="font-size:12px;font-weight:600;fill:var(--ink)">${e.d.s.label}</text>`;}});
+  }
+  const hov=cfg.xs&&cfg.tip;
+  g+=`<line id="xh" x1="0" x2="0" y1="${m.t}" y2="${H-m.b}" style="stroke:var(--ink2);stroke-width:1;display:none"/>`;
+  if(hov) cfg.series.forEach((s,i)=>g+=`<circle class="hd" data-i="${i}" r="4.5" style="display:none;fill:${s.color};stroke:var(--surface);stroke-width:2"/>`);
+  if(hov) g+=`<rect id="ov" x="${m.l}" y="${m.t}" width="${pw}" height="${ph}" fill="transparent"/>`;
+  let legend='';
+  if(cfg.legend) legend='<div style="display:flex;gap:6px 16px;flex-wrap:wrap;margin-bottom:8px;font-size:.8rem;color:var(--ink2)">'+
+    cfg.series.map(s=>`<span style="display:inline-flex;align-items:center;gap:6px"><span style="width:16px;height:0;border-top:2px ${s.dash?'dashed':'solid'} ${s.color};display:inline-block"></span>${s.name}</span>`).join('')+'</div>';
+  host.innerHTML=legend+`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${cfg.aria}" ${hov?'tabindex="0"':''}>${g}</svg><div class="tt"></div>`;
+  if(!hov) return;
+  const svg=host.querySelector('svg'),tt=host.querySelector('.tt'),xh=svg.querySelector('#xh'),ov=svg.querySelector('#ov'),dots=[...svg.querySelectorAll('.hd')];
+  let idx=-1;
+  function show(i){
+    i=Math.max(0,Math.min(cfg.xs.length-1,i)); idx=i; const x=sx(cfg.xs[i]);
+    xh.setAttribute('x1',x);xh.setAttribute('x2',x);xh.style.display='';
+    tt.textContent=''; const h=document.createElement('div');h.className='h';h.textContent=cfg.tip.head(cfg.xs[i]);tt.appendChild(h);
+    cfg.series.forEach((s,k)=>{const v=s.y[i]; const d=dots[k]; if(!isFinite(v)){d.style.display='none';return;}
+      d.setAttribute('cx',x);d.setAttribute('cy',sy(v));d.style.display='';
+      const r=document.createElement('div');r.className='r';const kk=document.createElement('span');kk.className='k';kk.style.background=s.color;
+      const n=document.createElement('span');n.className='n';n.textContent=s.name||s.label;const vv=document.createElement('span');vv.className='v';vv.textContent=cfg.tip.val(v);
+      r.append(kk,n,vv);tt.appendChild(r);});
+    tt.style.display='block';const bw=tt.offsetWidth;let left=x+14; if(left+bw>W) left=x-bw-14; tt.style.left=Math.max(0,left)+'px';tt.style.top=(m.t+4)+'px';
+  }
+  function hide(){xh.style.display='none';dots.forEach(d=>d.style.display='none');tt.style.display='none';}
+  ov.addEventListener('pointermove',e=>{const r=svg.getBoundingClientRect();const px=(e.clientX-r.left)*(W/r.width);
+    const v=x0+(px-m.l)/pw*(x1-x0);let best=0,bd=1e9;cfg.xs.forEach((x,i)=>{const d=Math.abs(x-v);if(d<bd){bd=d;best=i;}});show(best);});
+  ov.addEventListener('pointerleave',hide);
+  svg.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){show((idx<0?-1:idx)+1);e.preventDefault();}else if(e.key==='ArrowLeft'){show((idx<0?1:idx)-1);e.preventDefault();}else if(e.key==='Escape')hide();});
+  svg.addEventListener('blur',hide);
+}
+function buildTable(host,head,xs,series,fmtX,fmtY,every){
+  const t=document.createElement('table');const hr=t.createTHead().insertRow();
+  [head].concat(series.map(s=>s.name||s.label)).forEach(h=>{const th=document.createElement('th');th.textContent=h;hr.appendChild(th);});
+  const tb=t.createTBody();xs.forEach((x,i)=>{if(i%every)return;const r=tb.insertRow();let c=r.insertCell();c.textContent=fmtX(x);
+    series.forEach(s=>{c=r.insertCell();c.textContent=fmtY(s.y[i]);});});
+  host.textContent='';host.appendChild(t);
+}
+function buildTiles(host,fn){
+  host.textContent='';
+  ELEMENTS.forEach(e=>{
+    const b=document.createElement('button');b.type='button';b.className='tile';b.setAttribute('aria-pressed',st.shown.has(e.sym));
+    const z=document.createElement('span');z.className='z';const zs=document.createElement('span');zs.textContent=Z[e.sym];const dot=document.createElement('span');dot.className='dot';dot.style.background=COL[e.sym];z.append(zs,dot);
+    const sy=document.createElement('span');sy.className='sym';sy.textContent=e.sym;
+    const nm=document.createElement('span');nm.className='nm';nm.textContent=(st.ce4&&e.sym==='Ce')?'Cerium(IV)':e.name;
+    const l=fn(e);const v=document.createElement('span');v.className='val';v.textContent=l[0];const v2=document.createElement('span');v2.className='val2';v2.textContent=l[1]||' ';
+    b.append(z,sy,nm,v,v2);
+    b.addEventListener('click',()=>{if(st.shown.has(e.sym)){if(st.shown.size>1)st.shown.delete(e.sym);}else st.shown.add(e.sym);renderAll();});
+    host.appendChild(b);});
+}
+const shownEls=()=>ELEMENTS.filter(e=>st.shown.has(e.sym));
+const ceLabel=e=>(st.ce4&&e.sym==='Ce')?'Ce(IV)':e.sym;
+
+/* ---------- section 1 ---------- */
+function renderA(){
+  $('subA').textContent=`Single mixing stage · C = ${f2(st.C)} M · O/A = ${f1(st.OA)}`;
+  buildTiles($('tilesA'),e=>['pH50 '+f2(pH50(e,st.C,st.ce4)),'D = '+fmtD(Dval(e,st.pH,st.C,st.ce4))+' @ pH '+f2(st.pH)]);
+  const xs=[];for(let p=0;p<=4.0001;p+=0.05)xs.push(+p.toFixed(2));
+  const series=shownEls().map(e=>({label:ceLabel(e),name:e.name+((st.ce4&&e.sym==='Ce')?' (IV)':''),color:COL[e.sym],y:xs.map(p=>pctExtracted(Dval(e,p,st.C,st.ce4),st.OA))}));
+  lineChart($('chartA'),{xs,series,xDomain:[0,4],yDomain:[0,100],xTicks:[0,0.5,1,1.5,2,2.5,3,3.5,4],yTicks:[0,25,50,75,100],yFmt:v=>v+'%',
+    xLabel:'Equilibrium pH',yLabel:'Extracted (%)',vlines:[{x:st.pH,label:'pH '+f2(st.pH)}],aria:'Percent extracted versus pH for each rare earth element',
+    tip:{head:x=>'pH '+f2(x),val:v=>f1(v)+'%'}});
+  if(!$('tableA').hidden) buildTable($('tableA'),'pH',xs,series,x=>f1(x),v=>f1(v)+'%',10);
+}
+function fmtD(D){ if(D>=1000||D<0.01) return D.toExponential(1).replace('e+','e'); return D>=10?D.toFixed(0):D.toFixed(2); }
+
+/* ---------- section 2 ---------- */
+function renderB(){
+  const host=$('chartB');
+  const arr=ELEMENTS.slice().sort((a,b)=>effIdx(a)-effIdx(b));
+  const rows=[];for(let i=1;i<arr.length;i++){const lo=arr[i-1],hi=arr[i];rows.push({lo,hi,beta:Math.pow(10,effIdx(hi)-effIdx(lo))});}
+  const W=Math.max(280,Math.floor(host.getBoundingClientRect().width||520)),rh=38,m={l:84,r:62,t:8,b:40},H=m.t+m.b+rows.length*rh;
+  const maxb=Math.max(100,...rows.map(r=>r.beta*1.2)),lg=Math.log10(maxb),pw=W-m.l-m.r;
+  const sx=b=>m.l+Math.log10(b)/lg*pw;
+  const txt='font-family:var(--font-mono);font-size:11px;fill:var(--muted)';let g='';
+  [1,2,5,10,20,50,100,300,1000].filter(t=>t<=maxb).forEach(t=>{const x=sx(t);g+=`<line x1="${x}" x2="${x}" y1="${m.t}" y2="${H-m.b}" style="stroke:var(--grid)"/><text x="${x}" y="${H-m.b+16}" text-anchor="middle" style="${txt}">${t}</text>`;});
+  g+=`<text x="${m.l+pw/2}" y="${H-5}" text-anchor="middle" style="font-size:12px;fill:var(--ink2)">Separation factor β (log scale)</text>`;
+  rows.forEach((r,i)=>{const y=m.t+i*rh+(rh-20)/2,x2=sx(r.beta),x1=m.l;
+    const d=`M${x1},${y} H${x2-4} a4,4 0 0 1 4,4 v12 a4,4 0 0 1 -4,4 H${x1} Z`;
+    g+=`<text x="${m.l-10}" y="${y+14}" text-anchor="end" style="font-size:13px;font-weight:600;fill:var(--ink)">${ceLabel(r.hi)} / ${ceLabel(r.lo)}</text>`;
+    g+=`<path d="${d}" style="fill:${COL[r.hi.sym]}"><title>β ${ceLabel(r.hi)}/${ceLabel(r.lo)} = ${r.beta.toFixed(2)}</title></path>`;
+    g+=`<text x="${x2+8}" y="${y+14}" style="font-family:var(--font-mono);font-size:12px;fill:var(--ink)">${r.beta<10?r.beta.toFixed(2):r.beta.toFixed(1)}</text>`;});
+  g+=`<line x1="${m.l}" x2="${m.l}" y1="${m.t}" y2="${H-m.b}" style="stroke:var(--axis)"/>`;
+  host.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Separation factor between adjacent rare earths">${g}</svg>`;
+  /* note */
+  const hard=rows.reduce((a,b)=>b.beta<a.beta?b:a),easy=rows.reduce((a,b)=>b.beta>a.beta?b:a);
+  const nmin=b=>Math.ceil(2*Math.log(999)/Math.log(b));
+  const n=$('betaNote');n.textContent='';
+  const p1=document.createElement('p');p1.innerHTML='';
+  const mk=(parts)=>{const p=document.createElement('p');parts.forEach(t=>{if(typeof t==='string')p.append(t);else{const b=document.createElement('b');b.textContent=t.b;p.append(b);}});return p;};
+  n.append(mk(['Hardest pair: ',{b:`${ceLabel(hard.hi)} / ${ceLabel(hard.lo)}, β = ${hard.beta.toFixed(2)}`},`. Easiest: `,{b:`${ceLabel(easy.hi)} / ${ceLabel(easy.lo)}, β = ${easy.beta.toFixed(1)}`},'.']),
+    mk(['Minimum stages for 99.9% purity at both ends, from the Fenske relation at total reflux, Nmin = ln(999²) / ln β:']));
+  const ul=document.createElement('ul');ul.style.cssText='margin:0;padding-left:1.1em;display:grid;gap:2px;font-family:var(--font-mono);font-size:.85rem';
+  rows.forEach(r=>{const li=document.createElement('li');li.textContent=`${ceLabel(r.hi)} / ${ceLabel(r.lo)}: ${nmin(r.beta)} stages`;ul.appendChild(li);});n.appendChild(ul);
+}
+
+/* ---------- section 3 ---------- */
+function renderC(){
+  $('subC').textContent=`Counter-current, fresh solvent · C = ${f2(st.C)} M · pH ${f2(st.pH)} · O/A = ${f1(st.OA)}`;
+  const N=st.N,E=e=>Dval(e,st.pH,st.C,st.ce4)*st.OA;
+  const rec=(e,n)=>100*(1-kremserRaff(E(e),n));
+  buildTiles($('tilesC'),e=>{const Ee=E(e);return [f1(rec(e,N))+'%  @ N='+N, Ee<1?'E = '+Ee.toFixed(2)+' · ceiling '+f1(100*Ee)+'%':'E = '+(Ee>=100?Math.round(Ee):Ee.toFixed(1))+' · no ceiling'];});
+  const xs=[];for(let n=1;n<=20;n++)xs.push(n);
+  const series=shownEls().map(e=>({label:ceLabel(e),name:e.name+((st.ce4&&e.sym==='Ce')?' (IV)':''),color:COL[e.sym],y:xs.map(n=>rec(e,n))}));
+  lineChart($('chartC'),{xs,series,xDomain:[1,20],yDomain:[0,100],xTicks:[1,5,10,15,20],yTicks:[0,25,50,75,100],yFmt:v=>v+'%',
+    xLabel:'Number of counter-current stages, N',yLabel:'Recovered (%)',vlines:[{x:N,label:'N = '+N}],aria:'Recovery versus number of stages',
+    tip:{head:x=>x+(x===1?' stage':' stages'),val:v=>f1(v)+'%'}});
+  const lowE=shownEls().filter(e=>E(e)<1).map(ceLabel);
+  $('capC').textContent=lowE.length?`Elements with E below 1 (${lowE.join(', ')}) level off at a recovery equal to E, because the solvent leaves the cascade carrying less than the feed holds. Raise pH, extractant or O/A to lift their ceiling.`:'Every element shown has E above 1, so each can be recovered completely with enough stages. Lower the pH to see the lighter elements stall.';
+}
+
+/* ---------- section 4 ---------- */
+function renderD(){
+  const e=EL[st.mtEl],D=Dval(e,st.pH,st.C,st.ce4),Q=st.C/CAP_DIV,xF=st.mtF/1000,N=st.mtN,AO=1/st.OA;
+  const r=mccabe(xF,D,Q,st.OA,N);
+  let need='>60';for(let n=1;n<=60;n++){const q=mccabe(xF,D,Q,st.OA,n);if((xF-q.xN)/xF>=0.99){need=String(n);break;}}
+  const rec=(xF-r.xN)/xF;
+  const stats=[['Raffinate concentration',f1(r.xN*1000)+' mmol/L','left in the aqueous phase'],['Recovered',(rec*100).toFixed(rec>0.99?2:1)+'%','of the feed metal'],
+    ['Solvent loading',f1(r.y1*1000)+' mmol/L',f1(100*r.y1/Q)+'% of capacity ('+f1(Q*1000)+' mmol/L)'],['Stages for 99%',need,'at these conditions']];
+  const sh=$('statsD');sh.textContent='';stats.forEach(s=>{const d=document.createElement('div');d.className='stat';[['l',s[0]],['v',s[1]],['d',s[2]]].forEach(([c,t])=>{const x=document.createElement('div');x.className=c;x.textContent=t;d.appendChild(x);});sh.appendChild(d);});
+  const eq=[];const nx=80;for(let i=0;i<=nx;i++){const x=xF*1.05*i/nx;eq.push([x*1000,isoY(x,D,Q)*1000]);}
+  const op=[[r.xN*1000,0],[xF*1000,AO*(xF-r.xN)*1000]];
+  const stair=[[r.xs[0]*1000,0]];for(let n=0;n<N;n++){stair.push([r.xs[n]*1000,r.ys[n]*1000]);stair.push([r.xs[n+1]*1000,r.ys[n]*1000]);}
+  const ymax=Math.max(...eq.map(p=>p[1]),op[1][1])*1.12,xmax=xF*1050;
+  const hl=Q*1000<=ymax?[{y:Q*1000,label:'organic capacity'}]:[];
+  lineChart($('chartD'),{xDomain:[0,xmax],yDomain:[0,ymax],xTicks:niceTicks(0,xmax,5),yTicks:niceTicks(0,ymax,4),xFmt:v=>String(v),yFmt:v=>String(v),noEnd:true,hlines:hl,legend:true,yLeft:50,
+    xLabel:'Aqueous concentration, x (mmol/L)',yLabel:'Organic, y (mmol/L)',aria:'McCabe-Thiele diagram',
+    series:[{name:'Equilibrium curve',color:COL[st.mtEl],pts:eq,w:2.5},{name:'Operating line',color:'var(--ink2)',pts:op,w:1.5,dash:'6 4'},{name:'Stage steps',color:'var(--ink)',pts:stair,w:1.5}]});
+}
+
+/* ---------- section 5 ---------- */
+function cascadeFor(k,n1,n2){
+  const pair=st.pair.split('|').map(s=>EL[s]).sort((a,b)=>effIdx(a)-effIdx(b)),cF={};pair.forEach(e=>cF[e.sym]=0.05);
+  const r=cascade({cF,F:1,S:k.S,W:k.W,nExt:n1,nScr:n2,pHext:k.pe,pHscr:k.ps,C:st.C,ce4:st.ce4,elements:pair});
+  const lt=pair[0],hv=pair[1],A=r[hv.sym],B=r[lt.sym];
+  const ex=A.extMol,exl=B.extMol,ra=B.raffMol,rah=A.raffMol;
+  const Q=st.C/CAP_DIV;let load=0,aq=0;for(let i=0;i<n1+n2;i++){let sy=0,sx=0;pair.forEach(e=>{sy+=r[e.sym].y[i];sx+=r[e.sym].x[i];});load=Math.max(load,sy/Q);aq=Math.max(aq,sx);}
+  return {pair,lt,hv,r,load,aq,valid:load<=1.0001&&isFinite(load),purExt:ex/(ex+exl),purRaff:ra/(ra+rah),recHv:ex/(ex+rah),recLt:ra/(ra+exl)};
+}
+function renderE(){
+  const k=st.k,res=cascadeFor(k,k.ne,k.ns),{lt,hv}=res;
+  const P=v=>res.valid?pct(v):'n/a';
+  const stats=[[`${ceLabel(hv)} purity in extract`,P(res.purExt),'product from the solvent'],[`${ceLabel(lt)} purity in raffinate`,P(res.purRaff),'product from the aqueous exit'],
+    [`${ceLabel(hv)} recovered`,P(res.recHv),'of the feed that reaches the extract'],[`${ceLabel(lt)} recovered`,P(res.recLt),'of the feed that stays in the raffinate']];
+  const sh=$('statsE');sh.textContent='';stats.forEach(s=>{const d=document.createElement('div');d.className='stat';[['l',s[0]],['v',s[1]],['d',s[2]]].forEach(([c,t])=>{const x=document.createElement('div');x.className=c;x.textContent=t;d.appendChild(x);});sh.appendChild(d);});
+  const N=k.ne+k.ns,xs=[];for(let i=1;i<=N;i++)xs.push(i);
+  const org=st.phase==='org';
+  const mk=e=>({label:ceLabel(e),name:ceLabel(e)+(org?' in solvent':' in aqueous'),color:COL[e.sym],y:xs.map((_,i)=>Math.max(1e-12,res.r[e.sym][org?'y':'x'][i]))});
+  const series=[mk(lt),mk(hv)];
+  let mn=Infinity,mx=0;series.forEach(s=>s.y.forEach(v=>{if(v<mn)mn=v;if(v>mx)mx=v;}));
+  const lo=Math.floor(Math.log10(Math.max(mn,1e-9))),hi=Math.ceil(Math.log10(mx*1.05)),yt=[];for(let p=lo;p<=hi;p++)yt.push(Math.pow(10,p));
+  const xt=N<=12?xs:niceTicks(1,N,6);
+  lineChart($('chartE1'),{xs,series,xDomain:[0.5,N+0.5],yDomain:[Math.pow(10,lo),Math.pow(10,hi)],yLog:true,xTicks:xt,yTicks:yt,yFmt:v=>pow10(Math.round(Math.log10(v))),
+    xLabel:'Stage (solvent enters at 1, scrub enters at '+N+')',yLabel:org?'Solvent, mol/L':'Aqueous, mol/L',legend:true,
+    bands:[{x0:0.5,x1:k.ne+0.5,label:'Extraction'},{x0:k.ne+0.5,x1:N+0.5,label:'Scrub'}],vlines:[{x:k.ne+0.5,label:'Feed',solid:true}],
+    aria:'Concentration of both elements in each stage',tip:{head:x=>'Stage '+x+(x<=k.ne?' (extraction)':' (scrub)'),val:v=>v<1e-10?'<1e-10':v.toExponential(2)}});
+  const ys=[],pe=[],pr=[];for(let n=2;n<=30;n++){const q=cascadeFor(k,n,n);ys.push(n);pe.push(q.valid?100*q.purExt:NaN);pr.push(q.valid?100*q.purRaff:NaN);}
+  const s2=[{label:ceLabel(hv),name:ceLabel(hv)+' purity in extract',color:COL[hv.sym],y:pe},{label:ceLabel(lt),name:ceLabel(lt)+' purity in raffinate',color:COL[lt.sym],y:pr}];
+  const lowp=Math.min(...pe.filter(isFinite),...pr.filter(isFinite),100),ylo=lowp>90?90:lowp>75?75:50;
+  lineChart($('chartE2'),{xs:ys,series:s2,xDomain:[2,30],yDomain:[ylo,100],xTicks:[2,5,10,15,20,25,30],yTicks:niceTicks(ylo,100,5),yFmt:v=>v+'%',legend:true,
+    xLabel:'Stages in each section',yLabel:'Purity (%)',vlines:k.ne===k.ns?[{x:k.ne,label:'now'}]:[],aria:'Product purity versus number of stages per section',
+    tip:{head:x=>x+' + '+x+' stages',val:v=>v.toFixed(v>99?3:1)+'%'}});
+  const msgs=[];
+  if(!res.valid) msgs.push(`The solvent would need to hold ${Math.round(res.load*100)}% of its capacity (C / 6), so the constant-D model no longer applies and results are hidden. Raise the solvent flow S, raise the extractant concentration, or lower the pH difference between zones.`);
+  else{
+    if(res.recHv<0.98||res.purRaff<0.98) msgs.push(`${ceLabel(hv)} is escaping into the raffinate. Raise the extraction pH, raise the solvent flow S, or add extraction stages.`);
+    if(res.purExt<0.98||res.recLt<0.98) msgs.push(`${ceLabel(lt)} is being carried into the extract. Lower the scrub pH, raise the scrub flow W, or add scrub stages.`);
+    if(!msgs.length) msgs.push(`Both products are above 98%. Fewer stages or lower flows would cut cost until one of these figures starts to drop.`);
+    msgs.push(`Peak solvent loading is ${Math.round(res.load*100)}% of capacity.`);
+  }
+  const xf=(e,z,den)=>(res.r[e.sym].D[z]*(z?k.S/k.W:k.S/den)).toFixed(2);
+  $('noteE').textContent=`${N} stages in total (${k.ne} extraction, ${k.ns} scrub). ${msgs.join(' ')} Extraction factors in the extraction zone: ${ceLabel(hv)} ${xf(hv,0,k.W+1)}, ${ceLabel(lt)} ${xf(lt,0,k.W+1)}. In the scrub zone: ${ceLabel(hv)} ${xf(hv,1)}, ${ceLabel(lt)} ${xf(lt,1)}. Rule of thumb: near the feed the heavier element wants a factor above 1 and the lighter element a factor below 1, and the two differ by β.`;
+}
+
+/* ---------- wiring ---------- */
+function syncOutputs(){
+  $('oC').textContent=f2(st.C)+' M';$('oPH').textContent=f2(st.pH);$('oOA').textContent=f1(st.OA);$('oN').textContent=st.N;
+  $('oMtF').textContent=st.mtF+' mmol/L';$('oMtN').textContent=st.mtN;
+  const k=st.k;[['KNe',k.ne,v=>v],['KNs',k.ns,v=>v],['KS',k.S,f2],['KW',k.W,f2],['KPe',k.pe,f2],['KPs',k.ps,f2]].forEach(([id,v,f])=>$('o'+id).textContent=f(v));
+}
+let raf=0;function renderAll(){cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{syncOutputs();renderA();renderB();renderC();renderD();renderE();scheduleDyn();});}
+function bindRange(id,get,set){const el=$(id);el.value=get();el.addEventListener('input',()=>{set(parseFloat(el.value));renderAll();});}
+function setKSliders(){const k=st.k;[['kNe',k.ne],['kNs',k.ns],['kS',k.S],['kW',k.W],['kPe',k.pe],['kPs',k.ps]].forEach(([id,v])=>$(id).value=v);}
+function init(){
+  bindRange('cC',()=>st.C,v=>st.C=v);bindRange('cPH',()=>st.pH,v=>st.pH=v);bindRange('cOA',()=>st.OA,v=>st.OA=v);
+  $('cCe').addEventListener('change',e=>{st.ce4=e.target.checked;renderAll();});
+  bindRange('cN',()=>st.N,v=>st.N=v);bindRange('mtF',()=>st.mtF,v=>st.mtF=v);bindRange('mtN',()=>st.mtN,v=>st.mtN=v);
+  const sel=$('mtEl');ELEMENTS.forEach(e=>{const o=document.createElement('option');o.value=e.sym;o.textContent=e.sym+' · '+e.name;sel.appendChild(o);});sel.value=st.mtEl;
+  sel.addEventListener('change',()=>{st.mtEl=sel.value;renderAll();});
+  const k=st.k;[['kNe','ne'],['kNs','ns'],['kS','S'],['kW','W'],['kPe','pe'],['kPs','ps']].forEach(([id,key])=>{const el=$(id);el.addEventListener('input',()=>{k[key]=parseFloat(el.value);renderAll();});});
+  setKSliders();
+  const seg=$('pairSeg');Object.keys(PAIRS).forEach(p=>{const b=document.createElement('button');b.type='button';b.textContent=p.replace('|',' | ');b.dataset.p=p;b.setAttribute('aria-pressed',p===st.pair);
+    b.addEventListener('click',()=>{st.pair=p;Object.assign(st.k,PAIRS[p]);setKSliders();[...seg.children].forEach(c=>c.setAttribute('aria-pressed',c.dataset.p===p));renderAll();});seg.appendChild(b);});
+  $('resetE').addEventListener('click',()=>{Object.assign(st.k,PAIRS[st.pair]);setKSliders();renderAll();});
+  $('phaseSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.phase=b.dataset.p;[...$('phaseSeg').children].forEach(c=>c.setAttribute('aria-pressed',c===b));renderAll();});
+  $('tblA').addEventListener('click',()=>{const t=$('tableA');t.hidden=!t.hidden;$('tblA').setAttribute('aria-expanded',!t.hidden);$('tblA').textContent=t.hidden?'Show table':'Hide table';renderA();});
+  let lastW=0;new ResizeObserver(es=>{const w=Math.round(es[0].contentRect.width);if(w!==lastW){lastW=w;renderAll();}}).observe(document.querySelector('.wrap'));
+  initDyn();
+  renderAll();
+}
+init();
+
+</script>
+
+</body></html>
