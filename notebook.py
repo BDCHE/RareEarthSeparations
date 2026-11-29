@@ -1974,7 +1974,7 @@ and web export were written by **Anthropic's Claude**, a large language model, w
 cloud session. The author directed the work through a series of written prompts: they set the scope and the
 reference values to reproduce, asked for changes and reviewed the results.
 
-> ✏️ **Model:** *author to add the exact Claude model name and version used here.*
+> **Models:** Claude Sonnet (planning and prototype) and Claude Opus 5.5 (build, in Claude Code).
 
 **How it was produced.** The project was built iteratively in conversation. Each request (for example "make the background
 textbook-level", "add cascade and split-range control", "use n and m for the stages") was turned into code and text by
@@ -2385,7 +2385,7 @@ The project was planned and built in three stages, all with Anthropic's Claude m
 at every stage.
 
 **Stage 1: a prototype lab.** Initial planning was carried out in a separate conversation with Claude
-(✏️ *model: author to add*). It produced a **prototype lab**: a single self-contained web page (HTML and JavaScript,
+(Claude Sonnet). It produced a **prototype lab**: a single self-contained web page (HTML and JavaScript,
 no external libraries) with six interactive sections:
 1. extraction vs pH, with a Ce(IV) switch;
 2. separation factors between neighbours;
@@ -2409,7 +2409,7 @@ result was combined into one detailed written plan (the first prompt of stage 3)
 * the attribution requirements;
 * an instruction to run the tests before committing.
 
-**Stage 3: build and extension in Claude Code.** The plan was carried out by Claude (✏️ *model: author to add*)
+**Stage 3: build and extension in Claude Code.** The plan was carried out by Claude (Claude Opus 5.5)
 working in Claude Code, which can write files, run code, use a browser and push to GitHub. The notebook was then extended
 through a series of requests:
 
@@ -5080,8 +5080,8 @@ def _(PAGES, mo, nav):
 ### Models and services used
 | Item | Role |
 |---|---|
-| Anthropic Claude (large language model), in an earlier planning conversation (✏️ *model: author to add*) | Stage 1 prototype lab (one HTML/JavaScript page, `prototype/` in the repository); source of the core model and the written plan (page 1, 1.2) |
-| Anthropic Claude (large language model), run through **Claude Code** in a cloud session | Wrote all code and text, ran the tests, built the export and committed to GitHub. *(The exact model version is not recorded in this file. ✏️ Author: fill in if required.)* |
+| Anthropic Claude (large language model), in an earlier planning conversation (Claude Sonnet) | Stage 1 prototype lab (one HTML/JavaScript page, `prototype/` in the repository); source of the core model and the written plan (page 1, 1.2) |
+| Anthropic Claude (large language model), run through **Claude Code** in a cloud session | Wrote all code and text, ran the tests, built the export and committed to GitHub. Model: Claude Opus 5.5. |
 | Anthropic web search tool (inside Claude Code) | Literature search for separation factors (search excerpts only, see below) |
 | marimo | Notebook format, UI widgets, `marimo export html-wasm` |
 | NumPy, Matplotlib | Numerics and charts |
