@@ -6,10 +6,10 @@
 #     "matplotlib>=3.8",
 # ]
 # ///
-"""Rare Earth Separation Lab: a five-page marimo notebook.
+"""Rare Earth Separation Lab: a marimo notebook.
 
 Pages: 1 Project Background, 2 Technical Background, 3 Interactive lab, 4 Python code,
-4 Attribution. Only marimo, numpy and matplotlib are used so the notebook runs
+5 Attribution, 6 Presentation draft (temporary). Only marimo, numpy and matplotlib are used so the notebook runs
 unchanged in molab and in a WebAssembly (Pyodide) export.
 """
 
@@ -37,7 +37,7 @@ def _():
 
 @app.cell(hide_code=True)
 def _(mo):
-    # The five pages, in order. The tab bar is created once in its own cell so
+    # The pages, in order (page 6 is a temporary presentation draft). The tab bar is created once in its own cell so
     # that the selected page survives every re-run of the lab cells.
     PAGES = [
         "1 · Project Background",
@@ -45,6 +45,7 @@ def _(mo):
         "3 · Interactive lab",
         "4 · Python code",
         "5 · Attribution",
+        "6 · Presentation draft",
     ]
     nav = mo.ui.tabs({_p: "" for _p in PAGES}, value=PAGES[0])
     return PAGES, nav
@@ -5072,10 +5073,12 @@ def _(PAGES, mo, nav):
 > All numbers are for teaching. They are not validated plant data.
 
 ### Author
-> **✏️ PLACEHOLDER: author name**
+> **Brett Deyhle**
 >
-> **✏️ PLACEHOLDER: author's contribution** (for example: specification of the model, equations,
-> parameter values and reference checks; review of the output).
+> **Contribution:** planned the project and developed the stage 1 prototype with Claude in the chat app; wrote the
+> written plan (equations, default settings, reference values and rules); directed every iteration in Claude Code; supplied
+> the domain corrections (stage notation, operating lines, precipitation reagents, stripping and organic removal,
+> equipment choices); reviewed the results. ✏️ *Edit as needed.*
 
 ### Models and services used
 | Item | Role |
@@ -5170,6 +5173,248 @@ conditions. Published β for Ce/La range from about 4 to above 50 depending on t
 * **SIMC closed-loop time constant:** τ_c is set to the total dead time (process θ + analyzer delay), the usual "tight
   control" choice.
 * **Test tolerances:** set to the number of decimals quoted in the specification (for example ±0.0005 for pH50 and ±0.1 point for purities).
+"""
+    )
+    return
+
+
+# ============================================================================
+# PAGE 6: Presentation draft (temporary)
+# ============================================================================
+@app.cell(hide_code=True)
+def _():
+    # The author's prompts to Claude Code, verbatim except that model names are
+    # replaced by "[model name]". Short follow-up questions about editing files
+    # are omitted. Shown on page 6 (Presentation draft).
+    PROMPT_LOG = [
+        ('1 · The written plan (first prompt to Claude Code)',
+         'Build a Python notebook as a single marimo file, notebook.py, with PEP 723 inline dependency metadata (marimo, numpy and one Pyodide-compatible plotting library only) so it runs unchanged in molab and exports with marimo export html-wasm; call it “Rare Earth Separation Lab”, with exactly four pages in this order. Page 1, “Concepts and governing equations”: explain in plain language and LaTeX how La, Ce, Pr, Nd, Sm and Y are separated by solvent extraction with PC88A/D2EHPA, using M³⁺ + 3(HA)₂ ⇌ M(HA₂)₃ + 3H⁺, log10 D = idx + 3(pH − 2.0) + 3·log10(C/0.5) with idx (relative to Nd) La −1.0792, Ce −0.4771, Pr −0.1761, Nd 0, Sm +0.8451, Y +2.4472 (adjacent factors Ce/La 4, Pr/Ce 2, Nd/Pr 1.5 from patent US 10,227,676; Sm/Nd = 7 and Y/Sm = 40 are teaching estimates, so research and cite real values and flag any you change), pH50 = 2 − idx/3 − log10(C/0.5), one-stage extraction 100E/(1+E) with E = D·O/A, a Ce(IV) switch adding +4 to log D for Ce (illustrative), Fenske N_min = ln(999²)/ln β, Kremser raffinate fraction (E−1)/(E^(N+1)−1) with the E < 1 ceiling, the McCabe–Thiele isotherm y = Dx/(1+Dx/Q) with Q = C/6 solved by bisection on the raffinate concentration, the steady extraction/scrub cascade (stages 1..N, fresh solvent S into stage 1, scrub W into stage N, feed F at stage nExt, aqueous flow W+F up to the feed stage and W after, D at extraction pH then scrub pH, balance S·D(n−1)x(n−1) − (S·D(n)+L(n))x(n) + L(n+1)x(n+1) = −F·cF·[n=f], tridiagonal per element, with a validity check that flags peak loading above Q), mixer-settler residence time τ = V/(S+L_n) with first-order transfer and approach η = τ_mix/(τ_mix+τ_mt), the dynamic model (each stage a perfectly mixed mixer with states xm, ym and transfer Vo·(D·xm − ym)/τ_mt, followed by a lumped settler with states xs, ys, phase volumes split by nominal flow ratio, solved by implicit Euler on a banded matrix with half-bandwidth 6, steady state from one huge-dt step, start-up purities masked until each product reaches 5% of its steady flow, ±1-point settling time), and the PI control loop (controlled variable heavy-element share in the raffinate through an analyzer dead time, manipulated variable solvent flow limited to ±50%, conditional-integration anti-windup, Kc = LG/|Kp| from a ±5% steady-state perturbation, four step disturbances: feed +20%, feed composition 50:50 → 60:40 heavy:light, extraction pH −0.05, scrub flow −20%), and state the assumptions (fixed pH per stage, constant D, ideal stages, no reflux, teaching-estimate τ_mt, volumes and controller limits). Page 2, “Interactive lab”: sliders and dropdowns driving live charts for six sections: % extracted vs pH; separation factors on a log axis with N_min; Kremser recovery vs stages; McCabe–Thiele with stair steps; the extraction/scrub cascade with pair selector, nExt, nScr, S, W and both pH values (defaults per pair: Pr|Nd 2.9, 0.45, 1.9, 1.8, 10+10 stages; La|Ce 2.9, 0.55, 2.2, 2.0, 4+4; Ce|Pr 2.9, 0.55, 2.0, 1.9, 8+8; La|Nd 2.9, 0.75, 2.2, 1.9, 4+4; Nd|Sm 2.9, 1.4, 1.9, 1.7, 3+3; Sm|Y 2.9, 0.95, 1.6, 1.1, 3+3) showing purities, recoveries and concentration profiles; and a dynamics-and-control section with feed flow, mixer volume, settler volume, τ_mt, residence-time bars per stage, start-up purity curves, disturbance selection, loop gain, integral time and analyzer delay, with open- versus closed-loop charts. Page 3, “Python code”: every function used on pages 1 and 2 (chemistry, Kremser, Fenske, McCabe–Thiele, cascade, banded solver, dynamics, control, tests), shown in full as readable, commented code blocks, with the tests runnable inside the notebook and a pass/fail table. Check these reference values: pH50 at C = 0.5 is La 2.360, Ce 2.159, Pr 2.059, Nd 2.000, Sm 1.718, Y 1.184; D at pH 2.3 is La 0.6619, Ce 2.648, Pr 5.295, Nd 7.943, Sm 55.60, Y 2224; Nd McCabe–Thiele (40 mmol/L, O/A 1, pH 2.3) gives raffinate 6.910, 1.122, 0.152, 0.019 mmol/L for N = 1 to 4; the default Pr|Nd cascade gives about 79.6% purity at equilibrium; and with F = 1 L/min, mixer 8 L, settler 40 L and τ_mt 12 s, the extraction-zone τ_mix is 1.84 min and τ_set 9.2 min, the scrub-zone values are 2.39 and 11.94 min, the hold-up is 960 L, steady purities are about 78.8%/78.1%, settling takes about 23 h, and a feed +20% disturbance moves the raffinate heavy-element share from 21.9% to 28.9% open loop while PI (LG 2, Ti 120 min, delay 10 min) cuts the peak deviation from 6.9 to about 1.8 points. Page 4, “Attribution”: state clearly that this is an AI-generated project, list the models and services used, list every reference with a link and whether it was read in full or only as a search excerpt, and leave a clearly marked placeholder for the author’s name and contribution. Also write a short README with the molab link template (https://molab.marimo.io/github/<username>/<repo>/blob/main/notebook.py), the export command marimo export html-wasm notebook.py -o docs --mode run and the GitHub Pages steps. Do not ask questions; make reasonable choices and note them on the attribution page. Run the tests and show me the pass/fail results before you commit, then commit notebook.py, the README and the docs/ export to this repo and push to main, and report what passed, what failed and the three weakest parts of the model.'),
+        ('2 · Balance and coverage',
+         'Everything that is in the interactive page needs to have its concepts discussed in the concepts and governing equations page. Also the goal of this project is to be 50/50 separations focused and process dynamics/control. I also want more background on liquid-liquid extraction and how it works'),
+        ('3 · Textbook depth',
+         'On the background I want there to be enough detail to explain it as if it was textbook, there is hardly any process controls aspects'),
+        ('4 · Interactive P&ID',
+         'can you add an interactive P&ID, that shows the controls, the number of stages that are changing and the concentration of REE in each stage'),
+        ('5 · Rename and mixer-settler diagram',
+         'Can you rename the concepts and governing equation page to bakcground, and can you add a diagram that shows how the mixer settlers are connected and the names of the stages and streams'),
+        ('6 · Cascade and split-range control',
+         'can you add cascade and split range control to the interactive P&ID and the interactive page. Also discuss how it works on the background page'),
+        ('7 · Notation and operating lines',
+         'Why is the numbering of stages not in n and m, and where is the equations for the operating line for McCabe-Thiele'),
+        ('8 · Presentation length',
+         'How long should this take to present in class'),
+        ('9 · Process flow diagram',
+         'Can you make a process flow diagram going from raw ore to then end of purification, dont put it in the code/website. And put the attribute in the bottom corner as I am going to put the diagram in a powerpoint bkaground presentation'),
+        ('10 · Precipitation reagents',
+         'cant your precipitate RE Oxides with ammonia and ammonium bicarbonate'),
+        ('11 · Cracking and leaching',
+         'is the cracking and leaching just acid digestion'),
+        ('12 · Equipment sketches',
+         'below each box can you have a small diagram of the unit operations'),
+        ('13 · Equipment choices',
+         'for product finishing cant it just be a filter belt instead of filter press and a normal calciner instead of a rotary calciner'),
+        ('14 · Project Background page',
+         'on the website change the background page to Technical Background, and add a new page before that called Project Background. On the project background, talk about how this is an AI generated project using Anthropic [model name], Add a section for planning which we can talk about next, then add a section on the importance of rare earth specifically the REEs used in the project, and then lastly the scope of the project including the process flow diagram that you created'),
+        ('15 · Purification after separation',
+         'on the process flow diagram shouldnt there be a step for purifying after the individual separations, where you would separate out the organic solvent and make for example Lanthanum nitrate?'),
+        ('16 · Prototype and planning history',
+         'The initial planning was conducted using Claude [model name] producing a prototype lab. After troubleshooting and adding more details a plan was synthesized and carried out by [model name] in Claude Code. This is the initial lab: [prototype HTML file attached]'),
+        ('17 · Checking against the assignment',
+         'This is what the assignment asks for, does it cover everything: Overview.  Demo what you/AI created.  Make it clear that it is an AI project exploring AI capabilities.  Explain the process, i.e., AI models, local/cloud services, prompts, etc., used to create it.  Focus on the planning, iteration steps where you provided guidance and your reasoning.  Explain key technical details of content related to this course and what you learned and what you want to learn more of in the future.  Attribution/references.'),
+        ('18 · This page',
+         'The prototype and intiital planning was done using the chat with [model name], My name is Brett Deyhle. Can you create another page for now with those 6 subsets so I can see them for now'),
+    ]
+    return (PROMPT_LOG,)
+
+
+@app.cell(hide_code=True)
+def _(PAGES, mo, nav):
+    mo.stop(nav.value != PAGES[5])
+    mo.md(
+        r"""
+## 6 · Presentation draft *(temporary page)*
+
+This page drafts six additions that cover the rest of the assignment. Once Brett has reviewed and edited them, they can
+move to page 1. **✏️ marks text Brett must write or confirm**, especially the reasoning and the learning sections,
+which have to be in his own words.
+
+| Assignment item | Where it is covered |
+|---|---|
+| Overview | Page 1 (intro, 1.4 Scope, Figure P1) |
+| Demo what you/AI created | Page 3 (Interactive lab), section 11 P&ID, Figure P1; route in **6.6** |
+| Clearly an AI project exploring AI capabilities | Page 1, 1.1, and **6.1** |
+| Process: AI models, local/cloud services, prompts | Page 1, 1.2, and **6.2** (with the full prompt log) |
+| Planning and iteration steps: your guidance and reasoning | Page 1, 1.2, and **6.3** |
+| Key technical details related to the course | Page 2 (full detail) and **6.4** (summary) |
+| What you learned and want to learn next | **6.5** |
+| Attribution and references | Page 5 |
+
+### 6.1 · What this project shows about AI capabilities
+The project tested how far a current AI model can take a technical teaching project, from a written plan to a
+tested, published website, when a student directs it.
+
+**What the AI did well (with evidence from this project)**
+* **Turned a written plan into working software in one step.** The roughly 900-word plan became a four-page notebook
+  that reproduced every reference value on the first build (41 of 41 checks).
+* **Checked its own work.** It wrote and ran an automated test suite, now 91 checks, opened every page in a headless
+  browser, and looked at screenshots to fix overlapping labels before each push.
+* **Used computation to test theory.** It confirmed that every cascade stage lies on its operating line to about
+  $10^{-13}$, that each staircase step grows by the factor $E$, and, by simulation, that the fitted plant model's
+  stability limit is conservative (ultimate loop gain about 28 on the model against 60–65 on the plant).
+* **Covered the whole workflow:** chemistry and control models in Python, SVG drawings, a marimo app, git, GitHub and
+  a WebAssembly website.
+* **Iterated quickly.** Each request was usually built, tested and pushed in a single turn.
+
+**Where the AI fell short or needed help**
+* **No direct web access in its environment.** It could not open papers or patents, so it relied on search-engine
+  excerpts and its training knowledge (marked on page 5).
+* **It made technical mistakes that had to be caught:**
+  * a distillation-style rule for the feed stage that does not hold for concentration-based McCabe–Thiele diagrams;
+  * an unphysical pH clip in the first split-range model;
+  * a "reverse acting" label that should have been "direct acting";
+  * several layout overlaps.
+
+  Its own checks caught these, sometimes only after Brett's questions pointed at the area.
+* **It needed the student's domain knowledge** to add:
+  * the course's n/m stage notation;
+  * explicit operating-line equations;
+  * ammonium bicarbonate or ammonia as precipitants;
+  * stripping and organic removal after separation;
+  * equipment choices (belt filter, static calciner).
+* **Policy limits.** It will not write model names into files pushed to the repository, so the author adds them.
+* **No plant realism check.** It flags teaching estimates but cannot validate them against plant data.
+
+> ✏️ **Brett's conclusion (draft, rewrite):** The AI is very productive at structured technical work when the human sets
+> the direction, checks the engineering, and asks pointed questions. My role shifted from writing code to specifying,
+> reviewing and correcting.
+
+### 6.2 · Process: models, services and prompts
+| Stage | Tool or service | Where it ran | Used for |
+|---|---|---|---|
+| Planning and prototype | Claude chat (claude.ai), ✏️ *model* | Cloud (Anthropic) | Brainstorming, the prototype lab (one HTML page), troubleshooting, the written plan |
+| Build and iteration | Claude Code, ✏️ *model* | Cloud container managed by Anthropic, connected to GitHub | Writing code and text, running Python and the tests, browser checks, git commits |
+| Literature search | Web search tool inside Claude Code | Cloud | Search excerpts for separation factors and IEA supply data |
+| Code hosting | GitHub, repository `BDCHE/RareEarthSeparations` | Cloud | Version history (10 commits so far, 13–29 November 2026), files, editing model names |
+| Running the notebook | molab | Cloud | Opens `notebook.py` directly from GitHub |
+| Website | GitHub Pages + Pyodide | Cloud + the viewer's browser | Static WebAssembly export; Python runs in the browser |
+| Inside the notebook | Python 3, marimo, NumPy, Matplotlib | Container, molab or browser | All models and charts |
+| Slides | ✏️ e.g. PowerPoint | ✏️ local / cloud | Figure P1 in the background presentation |
+
+As recorded, the build needed no local software: everything ran in cloud services or in the browser.
+✏️ *Add anything you ran on your own computer.*
+
+**How the prompts were used.** Brett first used the chat to plan and prototype, then condensed everything into **one
+detailed written plan** (prompt 1). The plan included equations, default settings, reference values to reproduce, and
+rules (do not ask questions, note your choices, test before committing). After that, the prompts became **short and
+targeted**. Several were **questions rather than instructions** ("Why is the numbering…", "can't you precipitate…",
+"is the cracking… just acid digestion"). These led the AI to find and fix gaps itself. The full prompt log is below.
+"""
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(PAGES, PROMPT_LOG, mo, nav):
+    mo.stop(nav.value != PAGES[5])
+    from html import escape as _escape
+    mo.vstack([
+        mo.md("**Prompt log** (Brett's prompts to Claude Code, verbatim. Model names are replaced by [model name], and "
+              "short questions about editing the file are left out). Click a prompt to expand it."),
+        mo.accordion({_t: mo.Html(f'<div style="white-space:pre-wrap;font-size:0.92em;line-height:1.45">'
+                                  f'{_escape(_p)}</div>') for _t, _p in PROMPT_LOG}),
+    ])
+    return
+
+
+@app.cell(hide_code=True)
+def _(PAGES, mo, nav):
+    mo.stop(nav.value != PAGES[5])
+    mo.md(
+        r"""
+### 6.3 · Iterations: Brett's guidance and reasoning
+Prompt numbers match the log above. **The reasoning column is a draft written from the prompts. ✏️ Brett should
+rewrite each entry in his own words.**
+
+| # | Brett's guidance | What changed | ✏️ Brett's reasoning (draft) |
+|---|---|---|---|
+| 1 | Detailed written plan from the prototype | First build: four pages, 41/41 reference checks, website | I wanted a reproducible, testable version of the prototype that runs in molab and as a website, with known reference values so I could trust the numbers. |
+| 2 | Cover every lab item in the background; 50/50 separations vs dynamics/control; more extraction background | Dynamics split into four lab sections; a background chapter for every lab section | The first version leaned towards separations, but the course weights dynamics and control equally, and some lab items were never explained. |
+| 3 | Textbook depth; much more process control | Derivations and worked examples; Bode plot and margins; tuning rules; P/PI/feedforward modes | The background read like notes. To present it I needed the theory behind each chart, especially the control theory. |
+| 4 | Interactive P&ID with controls, stages and concentrations | Animated P&ID (Lab 11) | To see the plant the way an engineer does: equipment, instruments and the state of every stage at once. |
+| 5 | Rename the page; show how mixer-settlers connect | Figure A1 with stage and stream names | Stream directions and names were hard to follow from text alone. |
+| 6 | Cascade and split-range control | Simulated inner loops in Labs 10–12, the P&ID and B13 | These are standard control structures in the course and they fit SX naturally (flow under composition; acid and alkali for pH). |
+| 7 | Why not n/m notation? Where are the operating lines? | n/m notation everywhere; derived operating lines; cascade McCabe–Thiele diagram | The course uses n extraction and m scrub stages, and a McCabe–Thiele construction is incomplete without its operating lines. The AI then also found and fixed a wrong distillation analogy. |
+| 8 | How long to present? | A timed presentation outline | Planning the class presentation. |
+| 9 | Process flow diagram, ore to purification, for PowerPoint | Figure P1 | To place the SX step in the whole process for the audience. |
+| 10 | Can't you precipitate with ammonia and ammonium bicarbonate? | Reagents corrected; carbonate route added | The diagram showed only oxalic acid, but I knew carbonate precipitation is widely used. |
+| 11 | Is cracking and leaching just acid digestion? | Explanation of cracking routes vs leaching | Checking my own understanding of the front end of the process. |
+| 12 | A small unit-operation sketch under each box | Equipment sketches in Figure P1 | To make every step concrete for the audience. |
+| 13 | Belt filter and a normal calciner instead | Sketches changed | These are more typical choices for this product. |
+| 14 | Project Background page with AI statement, planning, importance, scope | Page 1 | The assignment asks for an overview and the AI process, not only the technical content. |
+| 15 | A purification step after separation (remove organic, make e.g. La nitrate) | Stripping & regeneration, organic removal and a salt-product branch added | The diagram skipped how the product gets out of the organic phase and into a saleable form. |
+| 16 | Prototype file and planning history | Planning section 1.2, prototype kept and downloadable | So that the full process, including the planning stage, is documented. |
+| 17–18 | Check against the assignment; draft the missing parts | This page | To make sure every assessed item is covered. |
+
+### 6.4 · Key technical takeaways (course connections)
+1. **Extraction chemistry.** For PC88A or D2EHPA, $\log D$ rises by **3 per pH unit** (three H⁺ released). pH is therefore
+   the main handle: extraction runs at higher pH, scrubbing and stripping use acid (page 2, A3; Lab 1).
+2. **Separation factor sets the stage count.** By Fenske, 99.9 % purity needs at least **34 stages for Pr/Nd (β = 1.5)**
+   but about 10 for Ce/La (β = 4) (A5; Lab 2).
+3. **Kremser and the E < 1 ceiling.** With $E = D\cdot O/A$ below 1, extra stages cannot help: La at E = 0.083 never
+   exceeds 8.3 % extracted (A6; Lab 3).
+4. **McCabe–Thiele and operating lines.** Single section: $y = (A/O)(x - x_1)$. In the cascade, the extraction line
+   has slope $(W+F)/S$, the scrub line slope $W/S$, and they cross at $x = c_F$. Nearly parallel operating and
+   equilibrium lines explain why the default Pr|Nd cascade stops at **79.6 %** purity (A7–A8; Labs 4–5).
+5. **Process dynamics.** The 20-stage plant holds **960 L**. Its slowest mode is about 7–8 h, start-up takes about **23 h**,
+   and the model is stiff (about 5,200:1), which is why implicit integration is used (B3–B8; Labs 6–7).
+6. **Identification and tuning.** A step test gives an FOPDT model with τ ≈ 7 h and dead time ≈ 24 min including the
+   analyzer. SIMC suggests loop gain ≈ 8.7, and margins on the model are conservative compared with the real plant
+   (B9–B12; Labs 8–9).
+7. **Feedback structures.** P-only leaves an offset of $\Delta y/(1+LG)$, PI removes it, and S/F ratio feedforward cut the
+   feed-step peak from 1.83 to 0.63 points (B10, B13; Lab 10).
+8. **Cascade control.** A fast flow loop under the composition loop rejects a 15 % supply-pressure drop completely
+   (0.004 vs 2.08 points without cascade) (B13.1; Lab 12a).
+9. **Split-range control and pH nonlinearity.** One pH controller switches from alkali to acid (output 64 % → 44 %) when
+   feed acidity drops. With the valves in manual the pH runs up the titration curve to about 11 (B13.2; Lab 12b).
+10. **The whole flowsheet.** SX separation is the bottleneck of the rare-earth supply chain (China holds about 91 % of
+    refining). Stripping, organic removal, precipitation and calcination complete the route to oxides or salts (page 1;
+    Figure P1).
+
+### 6.5 · What I learned and what I want to learn next ✏️ *(Brett to write)*
+*Guiding questions:* What surprised you about rare-earth separation? Which course concept became clearer by seeing it
+simulated? What did you learn about working with AI: what it was good at, where you had to correct it, how your prompts
+changed? What would you study next, and why?
+
+**What I learned**
+> ✏️ *Write here.* Starting ideas taken from your questions (edit or delete):
+> * how pH and the separation factor together decide the number of stages, and why Pr/Nd is the hardest cut;
+> * how the operating lines work in a two-section cascade, and why the diagram differs from distillation;
+> * how inner loops (cascade, split range) protect product quality from fast disturbances;
+> * how a rare-earth flowsheet runs from ore to oxide or salt (cracking routes, stripping, precipitation choices);
+> * about AI: it needs a precise plan and domain checks, and asking "why" questions improved its output.
+
+**What I want to learn next**
+> ✏️ *Write here.* Possible directions (edit or delete):
+> * models with loading-dependent D and pH that drifts along the cascade (unbuffered extraction);
+> * reflux and optimal cascade design (cascade-extraction theory) to reach 99.9 % purity with fewer stages;
+> * model predictive control of both products at once;
+> * heavy rare earths (Dy, Tb) for high-temperature magnets, and magnet recycling;
+> * economics and environmental treatment of SX plants;
+> * better ways to verify AI-generated engineering work.
+
+### 6.6 · Demo script (about 13 minutes)
+| Time | Show | Assignment item |
+|---|---|---|
+| 0:00–1:30 | Page 1: 1.1 (AI project), 1.4 Scope and Figure P1 | Overview; AI project |
+| 1:30–4:00 | Page 1 1.2 Planning, then page 6: 6.2 services and prompt log, 6.3 guidance and reasoning | Process; planning and iterations |
+| 4:00–6:00 | Page 3 Labs 1, 2 and 4: pH curves, separation factors, McCabe–Thiele | Demo; technical details |
+| 6:00–8:00 | Lab 5: change *n* and *m*, show the cascade McCabe–Thiele diagram and the near-parallel lines | Demo; technical details |
+| 8:00–10:30 | Lab 11: P&ID, closed-loop disturbance, **Play**; Lab 12: cascade vs single loop, split range crossing to acid | Demo; technical details (control) |
+| 10:30–12:00 | Page 6: 6.1 AI capabilities, 6.5 learned and next | AI capabilities; learning |
+| 12:00–13:00 | Page 5: attribution and references | Attribution |
+
+**Tips:** open the lab page before starting, because it takes several seconds to compute. Rehearse each slider change
+(the simulations re-run when sliders move), and keep screenshots as a backup.
 """
     )
     return
