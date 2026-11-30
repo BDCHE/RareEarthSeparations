@@ -2512,7 +2512,7 @@ def _(PAGES, mo, nav):
 | Planning and prototype | Claude chat (claude.ai), ✏️ *model* | Cloud (Anthropic) | Brainstorming, the prototype lab (one HTML page), troubleshooting, the written plan |
 | Build and iteration | Claude Code, ✏️ *model* | Cloud container managed by Anthropic, connected to GitHub | Writing code and text, running Python and the tests, browser checks, git commits |
 | Literature search | Web search tool inside Claude Code | Cloud | Search excerpts for separation factors and IEA supply data |
-| Code hosting | GitHub, repository `BDCHE/RareEarthSeparations` | Cloud | Version history (12 commits so far, 13–29 November 2026), files, editing model names |
+| Code hosting | GitHub, repository `BDCHE/RareEarthSeparations` | Cloud | Full version history (from 13 November 2026), files, editing model names |
 | Running the notebook | molab | Cloud | Opens `notebook.py` directly from GitHub |
 | Website | GitHub Pages + Pyodide | Cloud + the viewer's browser | Static WebAssembly export; Python runs in the browser |
 | Inside the notebook | Python 3, marimo, NumPy, Matplotlib | Container, molab or browser | All models and charts |
