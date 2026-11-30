@@ -1966,8 +1966,8 @@ def _(PAGES, mo, nav):
 
 This page explains what this project is, how it was planned and built with AI, why rare earths matter, what the
 notebook covers, and what was learned. The technical material is on page 2 (Technical Background), the simulations on
-page 3 (Interactive lab), all the code on page 4 and full attribution and references on page 5. **✏️ marks text Brett
-must write or confirm**, especially the reasoning (1.4) and learning (1.9) sections, which have to be in his own words.
+page 3 (Interactive lab), all the code on page 4 and full attribution and references on page 5. **✏️ marks the few
+items Brett still has to fill in.**
 
 **How this page covers the assignment**
 
@@ -2497,6 +2497,8 @@ def _():
          'The prototype and intiital planning was done using the chat with [model name], My name is Brett Deyhle. Can you create another page for now with those 6 subsets so I can see them for now'),
         ('19 · Merge into Project Background',
          'I like most of the new page except under 6.2 there isnt going to be any slides. This can be added to the project background sheet, I still want the scope and why it matters though'),
+        ('20 · Reasoning confirmed; conclusion and learning text',
+         'The reasoning in 1.4 is spot on what I was looking for and is better written than I would have written it. Conclusion box 1.5: The AI was very productive at structuring technical work, when the direction was set. The AI always ran checks and if an issue persisted, pointed questions were asked. When I encountered a result that seemed incomplete or partially correct I reviewed it and pointed out the error. The learning section 1.9: What surprised me about rare earth separations was its general similarity to distillation with the use of the McCabe-Thiele, the Fenske equation, and the general flow. This topic has interested me for the past two years while completing my co-ops in alumina production which usually contains rare earth solutions. Different rare earth solutions would be utilized for different grades and I found it interesting how Lanthanum and Cerium can impact final product so alike and so different.  Through the project I was able to understand the process of how the separation is done for the REEs and better understand how to use AI as a tool for learning and troubleshooting. Section 1.3 I didnt use any local tools'),
     ]
     return (PROMPT_LOG,)
 
@@ -2517,8 +2519,7 @@ def _(PAGES, mo, nav):
 | Website | GitHub Pages + Pyodide | Cloud + the viewer's browser | Static WebAssembly export; Python runs in the browser |
 | Inside the notebook | Python 3, marimo, NumPy, Matplotlib | Container, molab or browser | All models and charts |
 
-As recorded, the build needed no local software: everything ran in cloud services or in the browser.
-✏️ *Add anything you ran on your own computer.*
+**No local software or tools were used.** Everything ran in cloud services or in the browser.
 
 **How the prompts were used.** Brett first used the chat to plan and prototype, then condensed everything into **one
 detailed written plan** (prompt 1). The plan included equations, default settings, reference values to reproduce, and
@@ -2549,10 +2550,9 @@ def _(PAGES, mo, nav):
     mo.md(
         r"""
 ### 1.4 · Iterations: Brett's guidance and reasoning
-Prompt numbers match the log above. **The reasoning column is a draft written from the prompts. ✏️ Brett should
-rewrite each entry in his own words.**
+Prompt numbers match the log above. The reasoning column was drafted from Brett's prompts and confirmed by Brett.
 
-| # | Brett's guidance | What changed | ✏️ Brett's reasoning (draft) |
+| # | Brett's guidance | What changed | Brett's reasoning |
 |---|---|---|---|
 | 1 | Detailed written plan from the prototype | First build: four pages, 41/41 reference checks, website | I wanted a reproducible, testable version of the prototype that runs in molab and as a website, with known reference values so I could trust the numbers. |
 | 2 | Cover every lab item in the background; 50/50 separations vs dynamics/control; more extraction background | Dynamics split into four lab sections; a background chapter for every lab section | The first version leaned towards separations, but the course weights dynamics and control equally, and some lab items were never explained. |
@@ -2572,6 +2572,7 @@ rewrite each entry in his own words.**
 | 16 | Prototype file and planning history | Planning section 1.2, prototype kept and downloadable | So that the full process, including the planning stage, is documented. |
 | 17–18 | Check against the assignment; draft the missing parts | A temporary draft page with the missing items | To make sure every assessed item is covered. |
 | 19 | No slides; move the draft into Project Background, keeping why rare earths matter and the scope | Sections 1.3–1.5 and 1.8–1.10 of this page | The presentation will run from the website itself, so everything belongs on one project page. |
+| 20 | Confirmed the reasoning; supplied the conclusion and learning text; no local tools | 1.4 confirmed; 1.5 and 1.9 in Brett's own words; 1.3 updated | Sections about my judgement and learning had to be written by me, not drafted by the AI. |
 
 ### 1.5 · What this project shows about AI capabilities
 The project tested how far a current AI model can take a technical teaching project, from a written plan to a
@@ -2608,9 +2609,9 @@ tested, published website, when a student directs it.
 * **Policy limits.** It will not write model names into files pushed to the repository, so the author adds them.
 * **No plant realism check.** It flags teaching estimates but cannot validate them against plant data.
 
-> ✏️ **Brett's conclusion (draft, rewrite):** The AI is very productive at structured technical work when the human sets
-> the direction, checks the engineering, and asks pointed questions. My role shifted from writing code to specifying,
-> reviewing and correcting.
+> **Brett's conclusion:** The AI was very productive at structuring technical work, when the direction was set. The AI
+> always ran checks and if an issue persisted, pointed questions were asked. When I encountered a result that seemed
+> incomplete or partially correct I reviewed it and pointed out the error.
 """
     )
     return
@@ -2736,21 +2737,23 @@ def _(PAGES, mo, nav):
     refining). Stripping, organic removal, precipitation and calcination complete the route to oxides or salts (page 1;
     Figure P1).
 
-### 1.9 · What I learned and what I want to learn next ✏️ *(Brett to write)*
-*Guiding questions:* What surprised you about rare-earth separation? Which course concept became clearer by seeing it
-simulated? What did you learn about working with AI: what it was good at, where you had to correct it, how your prompts
-changed? What would you study next, and why?
+### 1.9 · What I learned and what I want to learn next
+**What surprised me**
+
+What surprised me about rare earth separations was its general similarity to distillation with the use of the
+McCabe-Thiele, the Fenske equation, and the general flow. This topic has interested me for the past two years while
+completing my co-ops in alumina production which usually contains rare earth solutions. Different rare earth solutions
+would be utilized for different grades and I found it interesting how Lanthanum and Cerium can impact final product so
+alike and so different.
 
 **What I learned**
-> ✏️ *Write here.* Starting ideas taken from your questions (edit or delete):
-> * how pH and the separation factor together decide the number of stages, and why Pr/Nd is the hardest cut;
-> * how the operating lines work in a two-section cascade, and why the diagram differs from distillation;
-> * how inner loops (cascade, split range) protect product quality from fast disturbances;
-> * how a rare-earth flowsheet runs from ore to oxide or salt (cracking routes, stripping, precipitation choices);
-> * about AI: it needs a precise plan and domain checks, and asking "why" questions improved its output.
+
+Through the project I was able to understand the process of how the separation is done for the REEs and better
+understand how to use AI as a tool for learning and troubleshooting.
 
 **What I want to learn next**
-> ✏️ *Write here.* Possible directions (edit or delete):
+> ✏️ *Brett to write.* Possible directions (edit or delete):
+>
 > * models with loading-dependent D and pH that drifts along the cascade (unbuffered extraction);
 > * reflux and optimal cascade design (cascade-extraction theory) to reach 99.9 % purity with fewer stages;
 > * model predictive control of both products at once;
