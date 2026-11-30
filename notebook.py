@@ -9,7 +9,7 @@
 """Rare Earth Separation Lab: a marimo notebook.
 
 Pages: 1 Project Background, 2 Technical Background, 3 Interactive lab, 4 Python code,
-5 Attribution. Only marimo, numpy and matplotlib are used so the notebook runs
+5 Attribution, 6 AI critique. Only marimo, numpy and matplotlib are used so the notebook runs
 unchanged in molab and in a WebAssembly (Pyodide) export.
 """
 
@@ -37,7 +37,7 @@ def _():
 
 @app.cell(hide_code=True)
 def _(mo):
-    # The five pages, in order. The tab bar is created once in its own cell so
+    # The six pages, in order. The tab bar is created once in its own cell so
     # that the selected page survives every re-run of the lab cells.
     PAGES = [
         "1 · Project Background",
@@ -45,6 +45,7 @@ def _(mo):
         "3 · Interactive lab",
         "4 · Python code",
         "5 · Attribution",
+        "6 · AI critique",
     ]
     nav = mo.ui.tabs({_p: "" for _p in PAGES}, value=PAGES[0])
     return PAGES, nav
@@ -1980,6 +1981,7 @@ page 3 (Interactive lab), all the code on page 4 and full attribution and refere
 | Key technical details related to the course | Page 2 (full detail) and 1.8 (summary) |
 | What you learned and want to learn next | 1.9 |
 | Attribution and references | Page 5 |
+| Critique by a different AI model; accept/reject decisions | Page 6 (AI critique) |
 
 
 ### 1.1 · An AI-generated project
@@ -2500,6 +2502,8 @@ def _():
          'The reasoning in 1.4 is spot on what I was looking for and is better written than I would have written it. Conclusion box 1.5: The AI was very productive at structuring technical work, when the direction was set. The AI always ran checks and if an issue persisted, pointed questions were asked. When I encountered a result that seemed incomplete or partially correct I reviewed it and pointed out the error. The learning section 1.9: What surprised me about rare earth separations was its general similarity to distillation with the use of the McCabe-Thiele, the Fenske equation, and the general flow. This topic has interested me for the past two years while completing my co-ops in alumina production which usually contains rare earth solutions. Different rare earth solutions would be utilized for different grades and I found it interesting how Lanthanum and Cerium can impact final product so alike and so different.  Through the project I was able to understand the process of how the separation is done for the REEs and better understand how to use AI as a tool for learning and troubleshooting. Section 1.3 I didnt use any local tools'),
         ('21 · What I want to learn next',
          'What I want to learn next 1.9: I would like to learn more about the stages before and after the liquid liquid extraction. The cracking and the leaching sounds very interesting and reminds me of acid digestion for ICP-OES/MS. The purification and the organic removal also seems interesting as I know the purification drives the cost of the final product.'),
+        ('22 · AI critique page',
+         'Could you add a new page at the end called AI critique. I used muse to ask for critiques and this is the critiques it gave: [the critique, reproduced on page 6] Just add this two the page and then lets talk abotu whether we should make the changes to the website. Also this is what the assignment called for and I decided to do it at the end bc I knew I was going to be knit picky: Projects should compare the outcomes using different AI models. After generating a plan from one model, have a different AI model critique and suggest improvements.  Justify your decisions on what to accept/reject.  Implement the plan using at least 2 different AI models and compare.'),
     ]
     return (PROMPT_LOG,)
 
@@ -2575,6 +2579,7 @@ Prompt numbers match the log above. The reasoning column was drafted from Brett'
 | 19 | No slides; move the draft into Project Background, keeping why rare earths matter and the scope | Sections 1.3–1.5 and 1.8–1.10 of this page | The presentation will run from the website itself, so everything belongs on one project page. |
 | 20 | Confirmed the reasoning; supplied the conclusion and learning text; no local tools | 1.4 confirmed; 1.5 and 1.9 in Brett's own words; 1.3 updated | Sections about my judgement and learning had to be written by me, not drafted by the AI. |
 | 21 | Supplied "what I want to learn next" | 1.9 complete in Brett's own words | The last section that had to come from me. |
+| 22 | Added a critique of the finished notebook from a second AI tool (Muse) | Page 6 (AI critique), decisions pending | The assignment asks for a different model to critique the work, and I wanted to be nit-picky at the end. |
 
 ### 1.5 · What this project shows about AI capabilities
 The project tested how far a current AI model can take a technical teaching project, from a written plan to a
@@ -5410,6 +5415,105 @@ conditions. Published β for Ce/La range from about 4 to above 50 depending on t
 * **SIMC closed-loop time constant:** τ_c is set to the total dead time (process θ + analyzer delay), the usual "tight
   control" choice.
 * **Test tolerances:** set to the number of decimals quoted in the specification (for example ±0.0005 for pH50 and ±0.1 point for purities).
+"""
+    )
+    return
+
+
+# ============================================================================
+# PAGE 6: AI critique
+# ============================================================================
+@app.cell(hide_code=True)
+def _(PAGES, mo, nav):
+    mo.stop(nav.value != PAGES[5])
+    mo.md(
+        r"""
+## 6 · AI critique
+
+The assignment asks for a **second AI model to critique the work and suggest improvements**, and for a justification of what
+is accepted or rejected. Brett gave the finished notebook to **Muse** (✏️ *model behind Muse: author to add*) and asked for
+critiques. The critique is reproduced below **word for word**, except that the model name it mentions is shown as
+[model name]. It was not written by the model that built the notebook.
+
+### 6.1 · The critique (Muse)
+
+**What's strong**
+
+* The honesty is unusual for an AI-generated project. The prompt log, the model list ([model name] via Claude Code), and the
+  assumptions in A9/B17 are all explicit. The references page even says no reference was read in full.
+* The dynamics/control teaching is the best part. It correctly notes one solvent flow can only hold one purity, that the
+  process gain is negative so the controller must be direct-acting, and that the FOPDT model is wrong by a factor of two on
+  ultimate gain — model LG_u ≈ 28, plant LG_u 60–65, period 94 min vs 46–48 min — and it says so in B11 rather than hiding it.
+* The staging derivations (Kremser, McCabe–Thiele, cascade tridiagonal) are internally consistent mathematically.
+
+**The main critiques, middle level**
+
+**1. The chemistry numbers drive everything, and two of them are invented.**
+Sm/Nd = 7 and Y/Sm = 40 are flagged as teaching estimates, but they're not just placeholders — they set the headline results.
+With them, Sm|Y gives 100.0% purity in 3+3 stages and La|Nd gives 99.9% in 4+4, while the flagship Pr|Nd pair gives only
+79.6% in 10+10. A reader will take those as real difficulty rankings. Worse, the notebook's own reference 3 reports Ce/La ≈ 61
+at pH 2, versus the 4 used here. It notes β depends on conditions, then uses a single constant β at all pH, loading, and
+extractant concentrations. The patent numbers (Ce/La 4, Pr/Ce 2, Nd/Pr 1.5) were supplied by the author and, per the
+references page, the search excerpt "did not show these numbers."
+PC88A and D2EHPA are also treated as interchangeable with the same idx values, and the slope-3 law
+`log D = idx + 3(pH−2) + 3 log(C/0.5)` assumes dimer concentration is simply proportional to total extractant, with no
+activity, anion, temperature, or saponification effects. The H+ released by extraction — 3 per metal ion — is never balanced;
+pH is just fixed per section.
+
+**2. The three staging models don't agree with each other, and the cascade ignores loading.**
+Kremser assumes constant D, McCabe–Thiele uses the loading isotherm `y = Dx/(1+Dx/Q)`, and the cascade goes back to linear
+`y = Dx`. For Nd at 40 mmol/L, 3 stages: Kremser implies ~0.07 mmol/L raffinate, McCabe–Thiele gives 0.152 — a factor of
+two, with no reconciliation in the text.
+The cascade flaw is checkable: raise the feed to 300 mmol/L and peak organic loading hits 189 mmol/L against Q = 83.3,
+`loading_ok = False`, yet the reported purities don't move at all — still 79.6%. The cascade is linear in feed concentration,
+so the feed slider changes nothing except triggering a warning. In reality saturation would collapse D and purity. Either put
+the isotherm in the cascade, or refuse to report purities when the loading check fails.
+Fenske has the same problem in the other direction. It's a distillation total-reflux result; an extraction/scrub cascade has
+no reflux, so N_min = 34.1 stages for Nd/Pr at 99.9% isn't the minimum for this flowsheet — it's a lower bound at infinite
+internal flow. The notebook derives it cleanly but never explains why the actual cascade needs 20 stages just to reach 79.6%.
+
+**3. The control results are for an unrealistically clean loop.**
+The analyzer is a pure 10-minute dead time, continuous and noise-free. No measurement noise, no electrode lag in the main
+loop (only 30 s in the pH sub-loop), no valve stiction or nonlinear valve characteristic, no level/hydraulic dynamics. The
+FOPDT fit gives τ = 6.96 h, θ = 14 min (+10 min analyzer) — so θ/τ is only ~0.06, a lag-dominant plant where dead time
+barely matters, yet the tuning discussion is framed around dead time limiting performance.
+The step-test gain is also direction-dependent, which the notebook does note: +5% S gives Kp = −20.35, −5% gives −22.75,
+central difference −21.55 points per L/min. Tuning uses the central value, identification uses a one-sided step — a small
+inconsistency, but it means the SIMC/ZN recommendations inherit ~6% gain uncertainty before any model error.
+The inner loops are the most invented part: lumped strong-acid/strong-base pH balance with 1 M HCl/NaOH, no buffering by the
+extractant itself, no metal hydrolysis, and D clamped to ±1 pH of setpoint. The split-range and cascade demonstrations work,
+but only inside those invented parameters.
+
+**4. It's binary-only, with no strip or recycle.**
+Every lab is one light/heavy pair at 50:50 feed. A real feed contains all six elements, so a Pr|Nd cut would be contaminated
+by La/Ce on the light side and Sm/Y on the heavy side. There's no stripping section, solvent enters metal-free every time, and
+there's no solvent inventory or degradation. That makes the 79.6% / 99.9% purities best-case in a way the text doesn't stress
+enough.
+
+**Weakest three, in order**
+
+1. Sm/Nd and Y/Sm separation factors — they manufacture the easiest-looking separations in the lab.
+2. Loading-inconsistent cascade — it reports purities it knows are physically impossible at high feed.
+3. No external validation — 91 passing self-tests, zero comparisons to a measured D-vs-pH curve or a published cascade.
+
+**What I'd fix first**
+
+Replace the two estimated β values with a measured isotherm from one paper, even if it's only for one pair, and show the
+model against that curve. Then make the cascade use the same isotherm as McCabe–Thiele, so feed concentration actually
+matters. After that, add analyzer noise and a ±50% dead-time variation to the tuning tests — if SIMC still holds up there,
+the control conclusions become much more believable.
+
+### 6.2 · Decisions: accept or reject
+> ✏️ **To be completed after discussion.** For each critique point: accept or reject, the reason, and (if accepted) what was
+> changed and by which model, so that the two models' work can be compared.
+
+| # | Critique point | Decision | Reason | Change made (and by which model) |
+|---|---|---|---|---|
+| 1 | Sm/Nd and Y/Sm are invented and set the headline results; one constant β; PC88A = D2EHPA; no H⁺ balance | ✏️ | | |
+| 2 | Staging models disagree (Kremser vs McCabe–Thiele); cascade ignores loading; Fenske framing | ✏️ | | |
+| 3 | Control loop is unrealistically clean; one-sided vs central gain; invented inner-loop parameters | ✏️ | | |
+| 4 | Binary feed only; no stripping, recycle or solvent inventory | ✏️ | | |
+| — | Weakest three / "what I'd fix first" | ✏️ | | |
 """
     )
     return
