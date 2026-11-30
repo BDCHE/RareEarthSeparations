@@ -1345,6 +1345,15 @@ def _(
               max(0.0, float(hard["S"].max()) - 1.2 * plant["S"]), 1e-12)
         check("solvent flow actually saturates in that case (1 = yes)", 1.0,
               float(hard["sat_frac"] > 0.1), 0.0)
+
+        # cross-model comparison (page 6, 6.3): outputs of the Sonnet 5.5 prototype's own
+        # JavaScript model, run in Node.js on the same cases (raffinate purity, % light element)
+        for _pair, _v in (("Pr|Nd", 79.574449), ("La|Ce", 96.616763), ("Ce|Pr", 91.358939),
+                          ("La|Nd", 99.910899), ("Nd|Sm", 98.004920), ("Sm|Y", 99.988698)):
+            check(f"matches Sonnet 5.5 prototype: {_pair} raffinate purity (%)", _v,
+                  cascade_steady(_pair, **PAIR_DEFAULTS[_pair])["raff_purity"], 1e-5)
+        check("matches Sonnet 5.5 prototype: process gain Kp (points per L/min)", -21.5502,
+              process_gain(plant), 1e-3)
         return results
 
     return (run_tests,)
@@ -2056,7 +2065,8 @@ page 3 (Interactive lab), all the code on page 4 and full attribution and refere
 | Key technical details related to the course | Page 2 (full detail) and 1.8 (summary) |
 | What you learned and want to learn next | 1.9 |
 | Attribution and references | Page 5 |
-| Critique by a different AI model; accept/reject decisions | Page 6 (AI critique) |
+| Critique by a different AI model; accept/reject decisions | Page 6 (AI critique), 6.1–6.2 |
+| Implement with at least two AI models and compare | 1.2 (Sonnet 5.5 prototype, Opus 5.5 notebook) and 6.3 (numeric comparison of outcomes) |
 
 
 ### 1.1 · An AI-generated project
@@ -2477,7 +2487,7 @@ at every stage.
 
 **Stage 1: a prototype lab.** Initial planning was carried out in a separate conversation with Claude
 (Claude Sonnet 5.5). It produced a **prototype lab**: a single self-contained web page (HTML and JavaScript,
-no external libraries) with six interactive sections:
+no external libraries), and also the same lab as a marimo notebook in Python. Both have six interactive sections:
 1. extraction vs pH, with a Ce(IV) switch;
 2. separation factors between neighbours;
 3. counter-current staging (Kremser);
@@ -2504,7 +2514,7 @@ result was combined into one detailed written plan (the first prompt of stage 3)
 working in Claude Code, which can write files, run code, use a browser and push to GitHub. The notebook was then extended
 through a series of requests, listed with Brett's guidance and reasoning in 1.4.
 
-At every step the AI ran the full test suite (99 checks at present) and opened each page in a browser before pushing.
+At every step the AI ran the full test suite (106 checks at present) and opened each page in a browser before pushing.
 Problems it found along the way were fixed and recorded in the commit history. Examples include pH clipping in the first
 split-range model, a test tolerance on a valve that closes through a lag, and a distillation analogy that does not hold
 for concentration-based McCabe–Thiele diagrams.
@@ -2519,8 +2529,9 @@ for concentration-based McCabe–Thiele diagrams.
 | Control | PI on solvent flow | P, PI, feedforward, cascade and split-range control; step test, tuning rules, stability margins |
 | Code and tests | Code embedded in the page | All code shown on page 4, with an automated test suite |
 
-You can download the original prototype below. It is also kept unchanged in the repository at
-`prototype/Rare_Earth_Separation_Lab.html`.
+You can download the original prototype below. Both versions are kept unchanged in the repository at
+`prototype/Rare_Earth_Separation_Lab.html` and `prototype/prototype_notebook.py`. Their numerical results are compared
+with this notebook in 6.3.
 """
         ),
         mo.download(data=prototype_html, filename="Rare_Earth_Separation_Lab_prototype.html", mimetype="text/html",
@@ -2581,6 +2592,8 @@ def _():
          'Could you add a new page at the end called AI critique. I used muse to ask for critiques and this is the critiques it gave: [the critique, reproduced on page 6] Just add this two the page and then lets talk abotu whether we should make the changes to the website. Also this is what the assignment called for and I decided to do it at the end bc I knew I was going to be knit picky: Projects should compare the outcomes using different AI models. After generating a plan from one model, have a different AI model critique and suggest improvements.  Justify your decisions on what to accept/reject.  Implement the plan using at least 2 different AI models and compare.'),
         ('23 · Accept/reject decisions',
          'I agree with your accept and deny and make sure to add that table to page. Muse is developed by Meta and it does not have specific model names it is a general model'),
+        ('24 · Compare the outcomes of the two models',
+         'yes  [in reply to the offer: "I can run your Sonnet 5.5 prototype\'s own code on the same reference cases (pH50, distribution ratios, cascade purity, start-up and the disturbance response) and add a numeric comparison table to page 6. Want me to do it?"]  Then: \'Here was the code from the intial prototype html: [the marimo/Python version of the prototype, kept as prototype/prototype_notebook.py]\''),
     ]
     return (PROMPT_LOG,)
 
@@ -2593,7 +2606,7 @@ def _(PAGES, mo, nav):
 ### 1.3 · Process: models, services and prompts
 | Stage | Tool or service | Where it ran | Used for |
 |---|---|---|---|
-| Planning and prototype | Claude chat (claude.ai), Claude Sonnet 5.5 | Cloud (Anthropic) | Brainstorming, the prototype lab (one HTML page), troubleshooting, the written plan |
+| Planning and prototype | Claude chat (claude.ai), Claude Sonnet 5.5 | Cloud (Anthropic) | Brainstorming, the prototype lab (an HTML page and a marimo notebook), troubleshooting, the written plan |
 | Build and iteration | Claude Code, Claude Opus 5.5 | Cloud container managed by Anthropic, connected to GitHub | Writing code and text, running Python and the tests, browser checks, git commits |
 | Literature search | Web search tool inside Claude Code | Cloud | Search excerpts for separation factors and IEA supply data |
 | Critique | Muse, Meta's general AI model (no published version name) | Cloud (Meta) | Independent critique of the finished notebook (page 6) |
@@ -2659,6 +2672,7 @@ Prompt numbers match the log above. The reasoning column was drafted from Brett'
 | 21 | Supplied "what I want to learn next" | 1.9 complete in Brett's own words | The last section that had to come from me. |
 | 22 | Added a critique of the finished notebook from a second AI tool (Muse) | Page 6 (AI critique), decisions pending | The assignment asks for a different model to critique the work, and I wanted to be nit-picky at the end. |
 | 23 | Agreed the accept/reject decisions; Muse identified as Meta's general model | Loading-consistent cascade, Kremser reconciliation, β sensitivity, robustness check and gain asymmetry implemented; decisions table on page 6 | Fix what can be checked and corrected in the model, and be open about what needs real data. |
+| 24 | Agreed to a numeric comparison of the two implementations; supplied the prototype's Python version | Both Sonnet 5.5 prototype versions (JavaScript and Python) run on the same cases as the notebook; comparison in 6.3; 7 cross-model tests | The assignment asks to compare the *outcomes* of the two models, not just their features. |
 
 ### 1.5 · What this project shows about AI capabilities
 The project tested how far a current AI model can take a technical teaching project, from a written plan to a
@@ -2667,7 +2681,7 @@ tested, published website, when a student directs it.
 **What the AI did well (with evidence from this project)**
 * **Turned a written plan into working software in one step.** The roughly 900-word plan became a four-page notebook
   that reproduced every reference value on the first build (41 of 41 checks).
-* **Checked its own work.** It wrote and ran an automated test suite, now 99 checks, opened every page in a headless
+* **Checked its own work.** It wrote and ran an automated test suite, now 106 checks, opened every page in a headless
   browser, and looked at screenshots to fix overlapping labels before each push.
 * **Used computation to test theory.** It confirmed that every cascade stage lies on its operating line to about
   $10^{-13}$, that each staircase step grows by the factor $E$, and, by simulation, that the fitted plant model's
@@ -5678,7 +5692,8 @@ is accepted or rejected. Brett gave the finished notebook to **Muse**, Meta's ge
 separate version name for it), and asked for critiques. The critique is reproduced below **word for word**, except that the
 model name it mentions is shown as [model name]. It comes from a different company's model than the one that built the
 notebook (Anthropic's Claude, page 1, 1.3). The decisions on each point (6.2) were agreed between Brett and the build model,
-which then made the accepted changes.
+which then made the accepted changes. Section 6.3 then compares the **outcomes** of the two Claude models that implemented the
+plan: the Claude Sonnet 5.5 prototype and this Claude Opus 5.5 notebook.
 
 ### 6.1 · The critique (Muse)
 
@@ -5754,7 +5769,7 @@ McCabe–Thiele 0.152 mmol/L; 300 mmol/L feed giving a loading of 189 against Q 
 and La|Nd 99.9 %; Ce/La ≈ 61 in reference 3. Two framing claims were found to be overstated. A5 already presents Fenske as a
 total-reflux lower bound, and A8 already explains the 79.6 % through the extraction-factor window and the near-parallel
 operating lines. B4 already calls the plant lag-dominant. Changes were made by **Claude Code, the build model (page 1,
-1.3)**, and checked with the test suite (now 99 checks).
+1.3)**, and checked with the test suite (106 checks at present).
 
 | # | Critique point | Decision | Reason | What changed |
 |---|---|---|---|---|
@@ -5775,6 +5790,71 @@ operating lines. B4 already calls the plant lag-dominant. Changes were made by *
 inconsistency, and control robustness) were accepted and fixed. The chemistry points that need real data were rejected or
 deferred, with the reason recorded and the limitation made more visible in the notebook. The critique therefore led to one
 substantive model correction (loading in the cascade), one new robustness result, and clearer statements of uncertainty.
+
+### 6.3 · Comparison of outcomes: Sonnet 5.5 prototype vs Opus 5.5 notebook
+The assignment also asks for the plan to be **implemented with at least two AI models and the outcomes compared**. Two
+Claude models implemented this project: **Claude Sonnet 5.5** wrote the prototype lab in a chat (stage 1, page 1, 1.2), and
+**Claude Opus 5.5** wrote this notebook in Claude Code (stage 3). Sonnet 5.5 produced the prototype in **two versions**: the
+HTML/JavaScript lab and a marimo/Python notebook (both kept in `prototype/`). To compare *results* rather than features, both
+prototype versions were run **unchanged** on the same cases as the notebook: the JavaScript model functions in Node.js,
+and the Python notebook directly.
+Both tools use the same default settings: C = 0.5 mol/L, a 100 mmol/L 50:50 feed, Pr|Nd with 10 + 10 stages, S = 2.9 and
+W = 0.45 L/min, 8 L mixers, 40 L settlers, a 12 s mass-transfer time, and PI control with loop gain 2, Ti = 120 min and a
+10 min analyzer delay. The prototype's results are reproduced in the notebook's test suite (7 checks).
+
+**Table 6.3a · The shared model: both implementations give the same numbers**
+
+| Quantity | Sonnet 5.5 prototype (JavaScript and Python versions agree) | Opus 5.5 notebook (Python) |
+|---|---|---|
+| pH50 of La, Ce, Pr, Nd, Sm, Y (C = 0.5 M) | 2.360, 2.159, 2.059, 2.000, 1.718, 1.184 | 2.360, 2.159, 2.059, 2.000, 1.718, 1.184 |
+| D at pH 2.3, La … Y | 0.662, 2.65, 5.30, 7.94, 55.6, 2224 | 0.662, 2.65, 5.30, 7.94, 55.6, 2224 |
+| Kremser raffinate, Nd, 3 stages (mmol/L) | 0.0698 | 0.0698 |
+| McCabe–Thiele raffinate, Nd, n = 1–4 (mmol/L) | 6.910, 1.122, 0.152, 0.019 | 6.910, 1.122, 0.152, 0.019 |
+| Cascade purity, raffinate / extract (dilute model) | Pr\|Nd 79.57 / 79.62 · La\|Ce 96.62 / 97.11 · Ce\|Pr 91.36 / 90.75 · La\|Nd 99.91 / 99.94 · Nd\|Sm 98.00 / 98.44 · Sm\|Y 99.99 / 99.99 % | identical (difference < 10⁻¹⁰ points) |
+| Peak solvent loading, Pr\|Nd | 62.9 mmol/L (75 % of Q) | 62.9 mmol/L (75 % of Q) |
+| Mixer-settler steady purity, Pr\|Nd (12 s transfer) | 78.11 / 78.81 % | 78.11 / 78.81 % |
+| Start-up: time until both purities are within 1 point | 23.1 h | 23.1 h |
+| Process gain Kp (heavy share of raffinate vs solvent flow) | −21.55 points per L/min | −21.55 points per L/min |
+| Feed flow +20 %: peak deviation, no control / PI; IAE with PI | 6.90 / 1.82 points; 11.96 point·h | 6.90 / 1.82 points; 11.96 point·h |
+| Feed composition 60 % heavy | 7.34 / 1.40 points; 9.59 point·h | 7.34 / 1.40 points; 9.59 point·h |
+| Extraction pH −0.05 | 15.17 / 5.15 points; 36.5 point·h | 15.17 / 5.15 points; 36.5 point·h |
+| Scrub flow −20 % | 3.83 / 0.76 points; 4.85 point·h | 3.83 / 0.76 points; 4.85 point·h |
+
+Sonnet's Python version gives the same values as its JavaScript version in every row; its start-up time is
+23.08 h and its PI loop ends at the same solvent flows (3.28, 3.23, 4.10 and 2.69 L/min for the four disturbances).
+
+**Why they agree.** The written plan (stage 2) carried the prototype's equations, parameter values and reference results
+into the build, so the two models implemented the **same mathematical model**. They wrote it independently, in different
+languages and with different numerical methods: the JavaScript prototype uses dense Gaussian elimination for the cascade
+and an unpivoted banded solver for the dynamics, and the Python prototype uses dense NumPy solves and a matrix inverse;
+the notebook uses the Thomas algorithm and a banded LU factorisation. The
+remaining differences are at the level of rounding and time step: a start-up time of 23.08 h with a 2.4 min step against
+23.07 h with a 2 min step, and Kp differing in the sixth digit. Agreement to this level is an **independent check that both
+codes solve the equations correctly**. It is *not* evidence that the model is physically right, because both share the same
+assumptions, including the two estimated separation factors (6.2, point 1a).
+
+**Table 6.3b · Where the outcomes differ**
+
+| Outcome | Sonnet 5.5 prototype | Opus 5.5 notebook | What it means |
+|---|---|---|---|
+| Pr\|Nd purity at the default feed | 79.6 / 79.6 %, shown as **valid** (loading 75 % of capacity) | Dilute model 79.6 / 79.6 %; with **competitive loading 56.3 / 91.2 %**, Nd recovery 24 % | Both models made the same error: a "loading below capacity" check that is too lenient. A prototype user would accept a raffinate purity about 23 points too high. Neither Claude model caught it; the critique from a different company's model did (6.2, point 2b). |
+| Other pairs with competitive loading (raffinate / extract) | Not available | La\|Ce 74.8 / 99.6 · Ce\|Pr 61.2 / 97.9 · La\|Nd 90.8 / 99.999 · Nd\|Sm 87.2 / 99.8 · Sm\|Y 99.5 / 100.0 % | Loading matters for every pair, most for the hardest separations. |
+| Controller tuning | Loop gain and Ti set by hand | FOPDT step-test fit, SIMC, Ziegler–Nichols, Cohen–Coon and lambda rules, Bode gain and phase margins | Only the notebook can *design* the controller and show its stability margins. |
+| Control structure | One PI loop on the solvent flow | P, PI and feedforward modes; cascade flow loop FIC-101; split-range pH loop pHIC-201 | Seven disturbances instead of four, including the inner-loop upsets. |
+| Robustness | Not tested | Dead time ×0.5 / ×1 / ×1.5 with analyzer noise: SIMC settles every time; noise raises solvent-flow travel about 45× | Only the notebook supports the claim that the tuning is robust. |
+| Verification | No automated tests | 106 automated checks, run before every push | Errors in the notebook are caught when code changes. |
+| Visual output | Charts | Charts, an animated P&ID with stage concentrations, stage and cascade diagrams, a process flow diagram | Better for presenting the process as a plant. |
+| Delivery | One 80 kB HTML file that runs in any browser at once, plus a 700-line marimo notebook | 6-page marimo notebook (about 6,000 lines) exported to WebAssembly; the first load downloads Python | The prototype is far lighter; the notebook adds the teaching text, the code page and the process documentation. |
+
+**Comparison summary.**
+* **Correctness of the shared model:** a tie. Sonnet 5.5 in a chat produced a correct prototype in two languages, and
+  Opus 5.5 reproduced every one of its numbers.
+* **Depth:** Opus 5.5 in Claude Code went much further: loading, controller design, robustness, inner loops, tests and
+  diagrams. This is partly the model and partly the tool. Claude Code could run code, test it and check pages in a
+  browser, which a chat cannot.
+* **Blind spots:** both Claude models shared the same blind spot (the lenient loading check, `valid = loading <= 1.0`
+  in Sonnet's code). Running the plan through a second implementation copied the error rather than exposing it. A critique by a **different** model (Muse) found it.
+  That is the strongest argument in this project for using more than one AI model.
 """
     )
     return
