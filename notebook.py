@@ -267,31 +267,60 @@ def _(C_REF, distribution_ratio, np):
         return N, L
 
     def cascade_steady(pair, n_ext, n_scr, S, W, pH_ext, pH_scr, F=1.0,
-                       cF=CF_DEFAULT, frac_heavy=0.5, C=C_REF):
+                       cF=CF_DEFAULT, frac_heavy=0.5, C=C_REF, loading="dilute",
+                       beta_scale=1.0, omega=0.5, tol=1e-10, max_iter=5000):
         """Ideal-stage steady state. For each element and stage i = 1..n+m:
            S D(i-1) x(i-1) - (S D(i) + L(i)) x(i) + L(i+1) x(i+1) = -F cF [i = n]
-        which is tridiagonal, one system per element (constant D, no coupling)."""
+        which is tridiagonal, one system per element.
+
+        loading = "dilute":      D is constant (the dilute limit); the elements do not
+                                 interact. Valid only while the organic is far from full.
+        loading = "competitive": both elements share the loading capacity Q = C/6,
+                                 y_k = D_k x_k / (1 + sum_j D_j x_j / Q)  (the McCabe-Thiele
+                                 isotherm extended to two elements). Solved by damped
+                                 successive substitution on the stage loading factor
+                                 theta_i = 1/(1 + sum_j D_j x_j / Q); each pass is the same
+                                 tridiagonal solve with D_eff = D theta, so every pass
+                                 conserves mass exactly.
+        beta_scale multiplies D of the heavy element (a separation-factor sensitivity knob)."""
         light, heavy = pair.split("|")
         N, L = cascade_flows(n_ext, n_scr, W, F)
         pH = np.array([pH_ext if n <= n_ext else pH_scr for n in range(1, N + 1)])
         f = n_ext - 1                     # 0-based feed stage
         Q = 1000.0 * C / 6.0              # loading capacity, mmol/L
+        D0 = {light: distribution_ratio(light, pH, C),
+              heavy: distribution_ratio(heavy, pH, C) * beta_scale}
+        theta = np.ones(N)                # loading factor per stage (1 = unloaded)
+        it = 0
+        for it in range(1, max_iter + 1):
+            xs = {}
+            for el, frac in ((light, 1.0 - frac_heavy), (heavy, frac_heavy)):
+                D = D0[el] * theta
+                a, b, c, d = np.zeros(N), np.zeros(N), np.zeros(N), np.zeros(N)
+                for i in range(N):
+                    b[i] = -(S * D[i] + L[i])
+                    if i > 0:
+                        a[i] = S * D[i - 1]   # organic arriving from stage i-1
+                    if i < N - 1:
+                        c[i] = L[i + 1]       # aqueous arriving from stage i+1
+                d[f] = -F * cF * frac
+                xs[el] = thomas_solve(a, b, c, d)
+            if loading == "dilute":
+                break
+            new = 1.0 / (1.0 + (D0[light] * xs[light] + D0[heavy] * xs[heavy]) / Q)
+            err = float(np.max(np.abs(new - theta)))
+            theta = (1.0 - omega) * theta + omega * new
+            if err < tol:
+                break
         out = {"N": N, "L": L, "pH": pH, "Q": Q, "light": light, "heavy": heavy,
-               "n_ext": n_ext, "S": S}
+               "n_ext": n_ext, "S": S, "loading": loading, "iterations": it,
+               "theta_min": float(theta.min()), "beta_scale": beta_scale}
         for el, frac in ((light, 1.0 - frac_heavy), (heavy, frac_heavy)):
-            D = distribution_ratio(el, pH, C)
-            a, b, c, d = np.zeros(N), np.zeros(N), np.zeros(N), np.zeros(N)
-            for i in range(N):
-                b[i] = -(S * D[i] + L[i])
-                if i > 0:
-                    a[i] = S * D[i - 1]   # organic arriving from stage i-1
-                if i < N - 1:
-                    c[i] = L[i + 1]       # aqueous arriving from stage i+1
-            d[f] = -F * cF * frac
-            x = thomas_solve(a, b, c, d)
-            out[el] = {"x": x, "y": D * x, "D": D,
+            D = D0[el] * theta            # effective D (equals D0 in the dilute model)
+            x = xs[el]
+            out[el] = {"x": x, "y": D * x, "D": D, "D0": D0[el],
                        "raff": L[0] * x[0],             # leaves stage 1 in the aqueous
-                       "ext": S * D[-1] * x[-1],        # leaves stage N in the organic
+                       "ext": S * D[-1] * x[-1],        # leaves stage n+m in the organic
                        "feed": F * cF * frac}
         rl, rh = out[light]["raff"], out[heavy]["raff"]
         el_, eh = out[light]["ext"], out[heavy]["ext"]
@@ -301,7 +330,7 @@ def _(C_REF, distribution_ratio, np):
         out["rec_heavy"] = 100.0 * eh / out[heavy]["feed"]
         out["balance_error"] = abs(rl + rh + el_ + eh - F * cF) / (F * cF)
         out["peak_loading"] = float(np.max(out[light]["y"] + out[heavy]["y"]))
-        out["loading_ok"] = out["peak_loading"] <= Q   # validity check
+        out["loading_ok"] = out["peak_loading"] <= Q   # validity check (dilute model)
         return out
 
     def cascade_operating_lines(cas, el, S, W, F=1.0):
@@ -313,7 +342,7 @@ def _(C_REF, distribution_ratio, np):
             S y_{i-1} = W x_i + S y_{n+m}          ->  y = (W/S) x + y_{n+m}
         The lines cross at x = c_F (the feed line). Returns the line parameters,
         the staircase through the stage points, and the largest balance residual."""
-        x, y, D = cas[el]["x"], cas[el]["y"], cas[el]["D"]
+        x, y, D = cas[el]["x"], cas[el]["y"], cas[el]["D0"]   # D0: dilute-limit equilibrium lines
         n, N = cas["n_ext"], cas["N"]
         x1, yP, cF = x[0], y[-1], cas[el]["feed"] / F
         ext_slope, scr_slope = (W + F) / S, W / S
@@ -670,8 +699,10 @@ def _(
 
     def simulate_disturbance(plant, name, closed_loop, LG=2.0, Ti=120.0, delay=10.0,
                              t_end=None, nsteps=None, limit=0.5, mode="PI", frame_every=15,
-                             flow_mode="ideal", ph_mode="ideal", ph_LG=4.0):
+                             flow_mode="ideal", ph_mode="ideal", ph_LG=4.0, noise_sd=0.0, seed=1):
         """Step disturbance at t = 0 from the nominal steady state.
+        noise_sd adds Gaussian analyzer noise (percentage points, fixed seed) to the
+        measurement the controller sees; the plant output itself is noise-free.
 
         mode = "PI": feedback PI on the delayed analyzer signal.
         mode = "P only": proportional feedback, no integral (leaves an offset).
@@ -720,6 +751,8 @@ def _(
         cv[0], s_hist[0] = sp, S0
         inner = inner_init(plant)
         upH_hist[0], acid_hist[0], alk_hist[0] = inner["u"], inner["acid"], inner["alk"]
+        noise = (np.random.default_rng(seed).normal(0.0, noise_sd, nsteps + 1) if noise_sd > 0
+                 else np.zeros(nsteps + 1))
         use_inner = flow_mode != "ideal" or ph_mode != "ideal"
         e_flow = S0 * u[:, -1]
         ext[0] = 100.0 * e_flow[1] / e_flow.sum()
@@ -757,7 +790,7 @@ def _(
             e_flow = S * u[:, -1]
             ext[k] = 100.0 * e_flow[1] / e_flow.sum()   # heavy purity of the extract
             if closed_loop:
-                measured = cv[max(0, k - nd)]       # analyzer dead time
+                measured = cv[max(0, k - nd)] + noise[k]   # analyzer dead time + noise
                 e = measured - sp                   # too much heavy -> more solvent
                 if use_i:
                     trial = S_base + Kc * (e + (integral + e * dt) / Ti)
@@ -779,7 +812,23 @@ def _(
                     S_sp=ssp_hist, valve=v_hist, pH=ph_hist, u_ph=upH_hist, acid=acid_hist,
                     alk=alk_hist, supply=supply, acid_factor=acid_factor,
                     ph_peak=float(np.max(np.abs(ph_hist - plant["pH_ext"]))),
-                    ph_out_of_range=bool(np.any(np.abs(ph_hist - plant["pH_ext"]) > PH_D_RANGE)))
+                    ph_out_of_range=bool(np.any(np.abs(ph_hist - plant["pH_ext"]) > PH_D_RANGE)),
+                    mv_travel=float(np.sum(np.abs(np.diff(ssp_hist)))), noise_sd=noise_sd,
+                    late_swing=float(np.ptp(cv[t >= t[-1] - 360.0] - sp)))
+
+    def robustness_check(plant, name, LG, Ti, assumed_delay, noise_sd=0.2,
+                         factors=(0.5, 1.0, 1.5), t_end=24 * 60.0, nsteps=288):
+        """Run one PI tuning against plants whose analyzer dead time is a multiple of the
+        delay assumed when tuning, with analyzer noise. A case 'settles' when the CV
+        swings by less than 1 point over the last 6 h."""
+        rows = []
+        for fac in factors:
+            r = simulate_disturbance(plant, name, True, LG=LG, Ti=Ti, delay=assumed_delay * fac,
+                                     t_end=t_end, nsteps=nsteps, noise_sd=noise_sd, frame_every=10 ** 6)
+            rows.append(dict(factor=fac, delay=assumed_delay * fac, peak=r["peak"], iae=r["iae"],
+                             mv_travel=r["mv_travel"], late_swing=r["late_swing"],
+                             settles=r["late_swing"] < 1.0))
+        return rows
 
     return (
         CONTROL_MODES,
@@ -788,6 +837,7 @@ def _(
         fopdt_smith,
         heavy_share_raffinate,
         process_gain,
+        robustness_check,
         simc_tuning,
         simulate_disturbance,
         step_test,
@@ -1050,6 +1100,7 @@ def _(
     np,
     pH50,
     process_gain,
+    robustness_check,
     separation_factor,
     simc_tuning,
     simulate_disturbance,
@@ -1110,6 +1161,24 @@ def _(
         check("Pr|Nd cascade raffinate purity (%)", 79.6, cas["raff_purity"], 0.1)
         check("Pr|Nd cascade extract purity (%)", 79.6, cas["ext_purity"], 0.1)
         check("cascade mass balance closure", 0.0, cas["balance_error"], 1e-10)
+        # competitive loading (response to the AI critique)
+        dPN = PAIR_DEFAULTS["Pr|Nd"]
+        comp = cascade_steady("Pr|Nd", **dPN, loading="competitive")
+        check("competitive cascade: mass balance closure", 0.0, comp["balance_error"], 1e-10)
+        check("competitive cascade: loading never exceeds Q (excess, mmol/L)", 0.0,
+              max(0.0, comp["peak_loading"] - comp["Q"]), 1e-9)
+        lo_c = cascade_steady("Pr|Nd", **dPN, cF=0.01, loading="competitive")
+        check("competitive -> dilute purity at a very dilute feed (points)", cas["raff_purity"], lo_c["raff_purity"], 0.05)
+        hi_c = cascade_steady("Pr|Nd", **dPN, cF=300.0, loading="competitive")
+        check("competitive: raffinate purity falls as the feed concentration rises (1 = yes)", 1.0,
+              float(hi_c["raff_purity"] < comp["raff_purity"] < lo_c["raff_purity"]), 0.0)
+        hi_d = cascade_steady("Pr|Nd", **dPN, cF=300.0)
+        check("dilute model flags loading above Q at 300 mmol/L (1 = flagged)", 1.0, float(not hi_d["loading_ok"]), 0.0)
+        b2 = cascade_steady("Pr|Nd", **dPN, beta_scale=2.0)
+        check("β multiplier 2 raises both purities (1 = yes)", 1.0,
+              float(b2["raff_purity"] > cas["raff_purity"] and b2["ext_purity"] > cas["ext_purity"]), 0.0)
+        check("McCabe-Thiele with unlimited capacity equals Kremser (Nd, 3 stages)",
+              40.0 * float(kremser_raffinate_fraction(D_nd, 3)), mccabe_thiele(40.0, D_nd, 1.0, 3, 1e12)[0], 1e-6)
         # McCabe-Thiele operating lines of the cascade: every stage on its line, lines cross at x = c_F
         for _pair in ("Pr|Nd", "La|Ce"):
             _c = cascade_steady(_pair, **PAIR_DEFAULTS[_pair])
@@ -1165,6 +1234,12 @@ def _(
         tt = np.linspace(0, 600, 6001)
         fit = fopdt_smith(tt, fopdt_response(tt, 0.0, 2.0, 1.0, 100.0, 20.0), 0.0, 2.0)
         check("Smith two-point fit recovers tau = 100 min", 100.0, fit["tau"], 0.5)
+        # robustness of SIMC tuning to dead-time error and analyzer noise (response to the AI critique)
+        fit_up = fopdt_smith(up["t"], up["y"], up["y0"], up["y_inf"])
+        simc_up = simc_tuning(fit_up["tau"], fit_up["theta"] + 10.0)
+        rob = robustness_check(plant, "Feed flow +20%", simc_up["LG"], simc_up["Ti"], 10.0, noise_sd=0.2)
+        check("SIMC settles with dead time ×0.5, ×1, ×1.5 and noise σ 0.2 (cases settled)", 3.0,
+              float(sum(r["settles"] for r in rob)), 0.0)
         check("Smith two-point fit recovers theta = 20 min", 20.0, fit["theta"], 0.5)
         simc = simc_tuning(10.0, 2.0)
         check("SIMC loop gain, tau 10, theta 2", 2.5, simc["LG"], 1e-12)
@@ -2429,7 +2504,7 @@ result was combined into one detailed written plan (the first prompt of stage 3)
 working in Claude Code, which can write files, run code, use a browser and push to GitHub. The notebook was then extended
 through a series of requests, listed with Brett's guidance and reasoning in 1.4.
 
-At every step the AI ran the full test suite (91 checks at present) and opened each page in a browser before pushing.
+At every step the AI ran the full test suite (99 checks at present) and opened each page in a browser before pushing.
 Problems it found along the way were fixed and recorded in the commit history. Examples include pH clipping in the first
 split-range model, a test tolerance on a valve that closes through a lag, and a distillation analogy that does not hold
 for concentration-based McCabe–Thiele diagrams.
@@ -2504,6 +2579,8 @@ def _():
          'What I want to learn next 1.9: I would like to learn more about the stages before and after the liquid liquid extraction. The cracking and the leaching sounds very interesting and reminds me of acid digestion for ICP-OES/MS. The purification and the organic removal also seems interesting as I know the purification drives the cost of the final product.'),
         ('22 · AI critique page',
          'Could you add a new page at the end called AI critique. I used muse to ask for critiques and this is the critiques it gave: [the critique, reproduced on page 6] Just add this two the page and then lets talk abotu whether we should make the changes to the website. Also this is what the assignment called for and I decided to do it at the end bc I knew I was going to be knit picky: Projects should compare the outcomes using different AI models. After generating a plan from one model, have a different AI model critique and suggest improvements.  Justify your decisions on what to accept/reject.  Implement the plan using at least 2 different AI models and compare.'),
+        ('23 · Accept/reject decisions',
+         'I agree with your accept and deny and make sure to add that table to page. Muse is developed by Meta and it does not have specific model names it is a general model'),
     ]
     return (PROMPT_LOG,)
 
@@ -2519,6 +2596,7 @@ def _(PAGES, mo, nav):
 | Planning and prototype | Claude chat (claude.ai), Claude Sonnet 5.5 | Cloud (Anthropic) | Brainstorming, the prototype lab (one HTML page), troubleshooting, the written plan |
 | Build and iteration | Claude Code, Claude Opus 5.5 | Cloud container managed by Anthropic, connected to GitHub | Writing code and text, running Python and the tests, browser checks, git commits |
 | Literature search | Web search tool inside Claude Code | Cloud | Search excerpts for separation factors and IEA supply data |
+| Critique | Muse, Meta's general AI model (no published version name) | Cloud (Meta) | Independent critique of the finished notebook (page 6) |
 | Code hosting | GitHub, repository `BDCHE/RareEarthSeparations` | Cloud | Full version history (from 13 November 2026), files, editing model names |
 | Running the notebook | molab | Cloud | Opens `notebook.py` directly from GitHub |
 | Website | GitHub Pages + Pyodide | Cloud + the viewer's browser | Static WebAssembly export; Python runs in the browser |
@@ -2580,6 +2658,7 @@ Prompt numbers match the log above. The reasoning column was drafted from Brett'
 | 20 | Confirmed the reasoning; supplied the conclusion and learning text; no local tools | 1.4 confirmed; 1.5 and 1.9 in Brett's own words; 1.3 updated | Sections about my judgement and learning had to be written by me, not drafted by the AI. |
 | 21 | Supplied "what I want to learn next" | 1.9 complete in Brett's own words | The last section that had to come from me. |
 | 22 | Added a critique of the finished notebook from a second AI tool (Muse) | Page 6 (AI critique), decisions pending | The assignment asks for a different model to critique the work, and I wanted to be nit-picky at the end. |
+| 23 | Agreed the accept/reject decisions; Muse identified as Meta's general model | Loading-consistent cascade, Kremser reconciliation, β sensitivity, robustness check and gain asymmetry implemented; decisions table on page 6 | Fix what can be checked and corrected in the model, and be open about what needs real data. |
 
 ### 1.5 · What this project shows about AI capabilities
 The project tested how far a current AI model can take a technical teaching project, from a written plan to a
@@ -2588,7 +2667,7 @@ tested, published website, when a student directs it.
 **What the AI did well (with evidence from this project)**
 * **Turned a written plan into working software in one step.** The roughly 900-word plan became a four-page notebook
   that reproduced every reference value on the first build (41 of 41 checks).
-* **Checked its own work.** It wrote and ran an automated test suite, now 91 checks, opened every page in a headless
+* **Checked its own work.** It wrote and ran an automated test suite, now 99 checks, opened every page in a headless
   browser, and looked at screenshots to fix overlapping labels before each push.
 * **Used computation to test theory.** It confirmed that every cascade stage lies on its operating line to about
   $10^{-13}$, that each staircase step grows by the factor $E$, and, by simulation, that the fitted plant model's
@@ -3182,6 +3261,13 @@ stage 2, and so on. The number of vertical steps needed to reach $x = x_F$ is th
 > $y^*(40) = 66.0$ mmol/L, so complete extraction needs $(O/A)_{min} = 40/66.0 = 0.61$. Below it, even 30 stages leave
 > Nd in the raffinate (try O/A = 0.6).
 
+**Why Kremser and McCabe–Thiele give different answers.** For the same case (Nd, 40 mmol/L, O/A = 1, pH 2.3, 3 stages),
+Kremser gives $x_1$ = 0.070 mmol/L and McCabe–Thiele 0.152 mmol/L. Kremser is the **dilute limit**: it uses the straight
+line $y = Dx$. The isotherm bends below that line as the organic fills (at $y$ = 40 mmol/L the solvent is about half
+saturated), so the loaded stages near the feed extract less, and about twice as much Nd is left in the raffinate. As $Q \to \infty$ the
+isotherm becomes the straight line and the two methods agree exactly (a test on page 4 checks this). Lab 4 now draws the
+dilute line and lists both raffinates.
+
 ### A8 · The extraction / scrub cascade  → *Lab 5*
 To split a binary feed into **two** pure products, the feed enters the **middle** of a cascade (Figure A1b in A1.9):
 
@@ -3280,9 +3366,38 @@ because the two sections have different pH values.
 organic (light-product reflux). This raises internal flows towards the Fenske limit and achieves high purity in fewer
 stages. The lab has no reflux, so its purities are lower than a refluxed plant would reach with the same stages.
 
+**Loading in the cascade: two models.** The stage balance above uses a constant $D$, the **dilute** model. It is exact
+only while the organic is far from its capacity $Q = C/6$. Lab 5 also offers a **competitive loading** model, which extends
+the McCabe–Thiele isotherm to two elements that share the same capacity:
+
+$$y_k = \frac{D_k\,x_k}{1 + \sum_j D_j x_j / Q}\qquad\Longrightarrow\qquad D_{k,\text{eff}} = D_k\,\theta_i,\quad
+\theta_i = \frac{1}{1 + \sum_j D_j x_{j,i}/Q}$$
+
+It is solved by **damped successive substitution**: guess the stage loading factors $\theta_i$, solve the same tridiagonal
+system with $D_{\text{eff}}$, update $\theta_i$, and repeat until nothing changes. Every pass conserves mass exactly, and
+the organic can never exceed $Q$.
+
+> **Worked example (Pr|Nd defaults, 100 mmol/L feed).** The dilute model gives 79.6 % / 79.6 %. With competitive
+> loading the organic is up to 39 % saturated, the effective $D$ falls, more Nd escapes into the raffinate, and the purities
+> become **56.3 % (raffinate) and 91.2 % (extract)**. At 300 mmol/L the dilute model predicts a loading of 189 mmol/L, which is
+> impossible because $Q$ = 83.3 mmol/L. In that case Lab 5 **hides the dilute purities** and points to the competitive model.
+> As the feed becomes very dilute, the two models agree (a test on page 4 checks this).
+
+The dilute model stays the default because the reference values of the original plan use it. Lab 5 always shows the
+competitive result next to it and warns when the two differ by more than 1 point. This answers a point raised in the AI
+critique (page 6): the earlier "loading ≤ Q" check alone was too lenient.
+
+**How much to trust the purities.** The Sm/Nd and Y/Sm separation factors are teaching estimates, so the Nd|Sm and Sm|Y
+purities are illustrative. Lab 5 flags these pairs and has a **β multiplier** (0.5–2×) to show how sensitive any pair is to its
+separation factor. All the cascade purities are also **best case** for three reasons: the feed holds only the two key
+elements (a real feed carries all six, so La and Ce would contaminate the light side of a Pr|Nd cut, and Sm and Y the
+heavy side), the solvent arrives perfectly stripped, and $\beta$ is held constant whatever the pH, loading or extractant.
+
 ### A9 · Assumptions of Part A
-* $D$ follows the slope-3 law with constant separation factors. Activity, complexation, temperature and loading effects
-  are ignored, except for the loading check and the McCabe–Thiele isotherm.
+* $D$ follows the slope-3 law with constant separation factors (the same values are used for PC88A and D2EHPA). Activity,
+  complexation and temperature effects are ignored. Loading is included only in the McCabe–Thiele isotherm and in the
+  optional competitive-loading cascade; the default cascade is the dilute limit.
+* The 3 H⁺ released per extracted metal ion are not balanced; the pH of each section is simply fixed.
 * The pH is fixed in each stage (perfect saponification or acid control).
 * Stages are ideal: equilibrium is reached and phase separation is perfect, with no entrainment, crud or third phase.
 * There is no reflux and no stripping section (the solvent enters metal-free).
@@ -3518,7 +3633,8 @@ test**:
 
 **Steady-state gain.** $K_p = \Delta y_\infty/\Delta u$. In Lab 8, a +5 % step in S gives −20.35 points per L/min and a
 −5 % step gives −22.75. The controller uses the average of the two, −21.55, which equals the central difference of the
-±5 % steady states.
+±5 % steady states. The two step gains differ by about 11 % (±6 % around the central value). That is a gain uncertainty
+every tuning rule inherits before any other model error, and Lab 8 now shows both step gains side by side.
 
 **Smith's two-point method.** For an FOPDT model, $y(t) = 1 - e^{-(t-\theta)/\tau}$ (normalised) reaches 28.3 % at
 $t = \theta + \tau/3$ and 63.2 % at $t = \theta + \tau$. Subtracting the two:
@@ -3667,6 +3783,16 @@ FOPDT model ($K$, $\tau$, $\theta$), written as loop gain $LG = K_c|K|$, are:
 > analyzer delay. Lambda tuning sets $T_i = \tau$ = 7 h, so it removes the integrated error slowly. That suits setpoint
 > changes but not disturbances on a lag-dominant process, and it is exactly why SIMC caps $T_i$ at $4(\tau_c + \theta)$.
 > **SIMC is the recommended starting point:** good margins and a peak less than half the default's.
+
+**Robustness to model error and noise.** Nominal performance is not enough, so the SIMC tuning (LG 8.7, $T_i$ 192 min) is
+tested on plants whose analyzer dead time is 0.5, 1 and 1.5 times the assumed 10 min, with Gaussian analyzer noise of
+σ = 0.2 points (the robustness check under Lab 10, also a test on page 4). The feed +20 % peak stays at 0.76–0.81 points and
+the loop settles in every case, so the tuning is robust. This is expected for a lag-dominant plant ($\theta/\tau \approx 0.06$,
+see B4), where dead time limits the achievable speed only weakly.
+
+The noise shows up somewhere else: it makes the solvent flow move about **45 times more** (total setpoint travel 25.8 against
+0.57 L/min), because proportional action passes the noise straight to the pump. Real composition loops therefore
+**filter** the analyzer signal, or use a smaller proportional gain, accepting a slightly slower response for much less wear.
 """
     )
     return
@@ -3940,7 +4066,8 @@ degrades.
 * Mixers and settlers are perfectly mixed. There is no plug flow in settlers, no hydraulic (level) dynamics, no transfer in
   settlers, and phase volumes stay fixed at the nominal split.
 * $\tau_{mt}$ = 12 s, the 8 L mixer and 40 L settler, the ±50 % MV limit and the analyzer (a pure dead time, continuous,
-  noise-free) are **teaching estimates**.
+  noise-free unless the Lab 10 noise slider is used) are **teaching estimates**. There is no valve stiction, nonlinear
+  valve characteristic or level dynamics.
 * The composition controller acts once per 2‑min integration step (5 min in Lab 12). Feedforward is static.
 * The flow loop is either ideal or a PI cascade on a first-order valve (6 s) with linear characteristic. The supply upset
   scales the valve gain.
@@ -4002,6 +4129,16 @@ def _(PAIR_DEFAULTS, mo):
 
 
 @app.cell(hide_code=True)
+def _(mo):
+    LOADING_MODELS = {"Dilute (constant D)": "dilute",
+                      "Competitive loading (isotherm, Q = C/6)": "competitive"}
+    dd_load = mo.ui.dropdown(list(LOADING_MODELS), value="Dilute (constant D)", label="Loading model")
+    sl_beta = mo.ui.slider(0.5, 2.0, 0.05, value=1.0, label="β multiplier (sensitivity)", show_value=True,
+                           debounce=True)
+    return LOADING_MODELS, dd_load, sl_beta
+
+
+@app.cell(hide_code=True)
 def _(CF_DEFAULT, PAIR_DEFAULTS, dd_pair, mo):
     # Re-created whenever the pair changes, so every slider jumps to that pair's defaults.
     _d = PAIR_DEFAULTS[dd_pair.value]
@@ -4035,7 +4172,10 @@ def _(CONTROL_MODES, DISTURBANCES, FLOW_MODES, PH_MODES, mo):
     dd_flow = mo.ui.dropdown(list(FLOW_MODES), value=list(FLOW_MODES)[0], label="Solvent-flow structure")
     dd_ph = mo.ui.dropdown(list(PH_MODES), value=list(PH_MODES)[0], label="Extraction pH control")
     sl_phLG = mo.ui.slider(0.5, 10, 0.5, value=4.0, label="pHIC-201 loop gain", show_value=True, debounce=True)
+    sl_noise = mo.ui.slider(0.0, 1.0, 0.05, value=0.0, label="Analyzer noise σ (points)", show_value=True, debounce=True)
+    btn_rob = mo.ui.run_button(label="Run robustness check (SIMC tuning, dead time ×0.5 / ×1 / ×1.5)")
     return (
+        btn_rob,
         dd_dist,
         dd_flow,
         dd_mode,
@@ -4048,6 +4188,7 @@ def _(CONTROL_MODES, DISTURBANCES, FLOW_MODES, PH_MODES, mo):
         sl_Vs,
         sl_delay,
         sl_limit,
+        sl_noise,
         sl_step,
         sl_tmt,
     )
@@ -4221,6 +4362,7 @@ def _(
     dd_el4,
     distribution_ratio,
     isotherm,
+    kremser_raffinate_fraction,
     label_axes,
     mccabe_thiele,
     mo,
@@ -4242,6 +4384,12 @@ def _(
     _fig, (_ax,) = new_figure(1, 7.5, 4.2)
     _xx = np.linspace(0, _xF * 1.05, 300)
     _ax.plot(_xx, isotherm(_xx, _D, _Q), color=COLORS[_el], lw=2)
+    # the dilute (Kremser) equilibrium line y = D x, for comparison with the loading isotherm
+    _ax.plot(_xx, _D * _xx, color=COLORS[_el], lw=1.2, ls="--")
+    _xk = min(_xx[-1], 0.9 * min(_Q * 1.08, max(_ys) * 1.25 + 1) / _D)
+    _ax.annotate("dilute limit y = D·x (Kremser)", (_xk, _D * _xk), xytext=(6, -4), textcoords="offset points",
+                 ha="left", fontsize=8, color=INK2)
+    _x1_k = _xF * float(kremser_raffinate_fraction(_D * _OA, _N))
     _xl = min(_xF * 0.5, _xs[1] if len(_xs) > 1 else _xF) * 0.35
     _ax.annotate(f"equilibrium (isotherm), {_el}", (_xl, isotherm(_xl, _D, _Q)), xytext=(6, 0),
                  textcoords="offset points", ha="left", fontsize=8, color=INK)
@@ -4265,12 +4413,16 @@ def _(
     _ax.set_ylim(0, min(_Q * 1.08, max(_ys) * 1.25 + 1))
     label_axes(_ax, f"{_el}: D = {_D:.4g}, O/A = {_OA}, n = {_N} stages (stage 1 = raffinate end)",
                "Aqueous x (mmol/L)", "Organic y (mmol/L)")
-    _table = [{"n": _k, "Raffinate x_1 (mmol/L)": float(f"{mccabe_thiele(_xF, _D, _OA, _k, _Q)[0]:.4g}")}
+    _table = [{"n": _k, "x_1 with loading (mmol/L)": float(f"{mccabe_thiele(_xF, _D, _OA, _k, _Q)[0]:.4g}"),
+               "x_1 Kremser, dilute (mmol/L)": float(f"{_xF * float(kremser_raffinate_fraction(_D * _OA, _k)):.4g}")}
               for _k in range(1, 9)]
     mo.vstack([
         mo.md("### 4 · McCabe–Thiele with stair steps\n"
               f"Raffinate **x₁ = {_x1:.4g} mmol/L**, recovery **{100 * (1 - _x1 / _xF):.2f} %**. "
               "The raffinate is found by bisection.\n\n"
+              f"**Kremser (dilute, no loading limit) would give x₁ = {_x1_k:.4g} mmol/L.** The loading limit leaves "
+              f"{(_x1 / _x1_k if _x1_k > 0 else float('nan')):.2f} times as much {_el} in the raffinate, because the "
+              "isotherm bends below the dilute line as the organic fills (Technical Background, A7).\n\n"
               f"**Equilibrium line:** $y = D x/(1 + D x/Q)$ with $D$ = {_D:.4g} and $Q$ = {_Q:.1f} mmol/L.  \n"
               f"**Operating line** (balance around stages 1…i, Technical Background A7): $O\\,y_i = A\\,(x_{{i+1}} - x_1)$, so "
               f"$y = (A/O)(x - x_1)$ = **{1 / _OA:.3g} (x − {_x1:.4g})**. It runs from the raffinate end "
@@ -4285,12 +4437,15 @@ def _(
 # --------------------------------------------------- Section 5: cascade
 @app.cell(hide_code=True)
 def _(
+    LOADING_MODELS,
     PAGES,
     cascade_steady,
+    dd_load,
     dd_pair,
     mo,
     nav,
     sl_S,
+    sl_beta,
     sl_W,
     sl_cF,
     sl_fh,
@@ -4300,9 +4455,14 @@ def _(
     sl_pHs,
 ):
     mo.stop(nav.value != PAGES[2])
-    cas = cascade_steady(dd_pair.value, sl_next.value, sl_nscr.value, sl_S.value, sl_W.value,
-                         sl_pHe.value, sl_pHs.value, 1.0, sl_cF.value, sl_fh.value)
-    return (cas,)
+    # the selected loading model drives the charts; the other one is computed for comparison
+    _sel = LOADING_MODELS[dd_load.value]
+    _other = "competitive" if _sel == "dilute" else "dilute"
+    _args = (dd_pair.value, sl_next.value, sl_nscr.value, sl_S.value, sl_W.value,
+             sl_pHe.value, sl_pHs.value, 1.0, sl_cF.value, sl_fh.value)
+    cas = cascade_steady(*_args, loading=_sel, beta_scale=sl_beta.value)
+    cas_alt = cascade_steady(*_args, loading=_other, beta_scale=sl_beta.value)
+    return cas, cas_alt
 
 
 @app.cell(hide_code=True)
@@ -4312,7 +4472,9 @@ def _(
     INK,
     INK2,
     cas,
+    cas_alt,
     cascade_operating_lines,
+    dd_load,
     dd_mt,
     dd_pair,
     fenske_nmin,
@@ -4323,6 +4485,7 @@ def _(
     separation_factor,
     sl_S,
     sl_W,
+    sl_beta,
     sl_cF,
     sl_fh,
     sl_next,
@@ -4358,9 +4521,10 @@ def _(
     _ytop = max(_op["y"].max(), _op["yP"]) * 1.25
     _xl_e = min(_xmax * 0.95, 0.85 * _ytop / max(_op["D_ext"], 1e-9))
     _xl_s = min(_xmax * 0.55, 0.85 * _ytop / max(_op["D_scr"], 1e-9))
-    _mx.annotate(f"equilibrium, extraction pH: y = {_op['D_ext']:.3f} x", (_xl_e, _op["D_ext"] * _xl_e),
+    _lim = " (dilute limit)" if cas["loading"] == "competitive" else ""
+    _mx.annotate(f"equilibrium{_lim}, extraction pH: y = {_op['D_ext']:.3f} x", (_xl_e, _op["D_ext"] * _xl_e),
                  xytext=(-6, 4), textcoords="offset points", ha="right", fontsize=8, color=INK)
-    _mx.annotate(f"equilibrium, scrub pH: y = {_op['D_scr']:.3f} x", (_xl_s, _op["D_scr"] * _xl_s),
+    _mx.annotate(f"equilibrium{_lim}, scrub pH: y = {_op['D_scr']:.3f} x", (_xl_s, _op["D_scr"] * _xl_s),
                  xytext=(6, -14), textcoords="offset points", ha="left", fontsize=8, color=INK)
     # each operating line is drawn over the x-range its passing-stream pairs actually use
     _x_ext_hi = max(_op["cF"], float(_op["x"][:_op["n"]].max()))
@@ -4393,21 +4557,52 @@ def _(
     _efac = [{"Section": _sec, f"E {_l} (light)": round(float(sl_S.value * cas[_l]["D"][_i] / cas["L"][_i]), 3),
               f"E {_h} (heavy)": round(float(sl_S.value * cas[_h]["D"][_i] / cas["L"][_i]), 3)}
              for _sec, _i in (("Extraction", 0), ("Scrub", cas["N"] - 1))]
-    _warn = (mo.callout(mo.md(f"**Validity check failed:** peak organic loading {cas['peak_loading']:.1f} mmol/L "
-                              f"exceeds Q = C/6 = {cas['Q']:.1f} mmol/L. Constant D is not valid here."), kind="danger")
-             if not cas["loading_ok"] else
-             mo.callout(mo.md(f"Loading check OK: peak {cas['peak_loading']:.1f} ≤ Q = {cas['Q']:.1f} mmol/L."), kind="success"))
+    # validity: refuse dilute purities above Q; warn when loading changes the answer by > 1 point
+    _dil, _com = (cas, cas_alt) if cas["loading"] == "dilute" else (cas_alt, cas)
+    _diff = max(abs(_dil["raff_purity"] - _com["raff_purity"]), abs(_dil["ext_purity"] - _com["ext_purity"]))
+    _hide = cas["loading"] == "dilute" and not cas["loading_ok"]
+    _msgs = []
+    if _hide:
+        _msgs.append(mo.callout(mo.md(
+            f"**Dilute model invalid, purities not reported.** The peak organic loading it predicts "
+            f"({cas['peak_loading']:.1f} mmol/L) exceeds the capacity Q = C/6 = {cas['Q']:.1f} mmol/L. "
+            f"Switch the loading model to *Competitive loading*, which gives {_com['raff_purity']:.1f} % / "
+            f"{_com['ext_purity']:.1f} %."), kind="danger"))
+    elif cas["loading"] == "dilute" and _diff > 1.0:
+        _msgs.append(mo.callout(mo.md(
+            f"**Loading matters at this feed concentration.** With competitive loading the purities are "
+            f"{_com['raff_purity']:.1f} % / {_com['ext_purity']:.1f} % instead of {_dil['raff_purity']:.1f} % / "
+            f"{_dil['ext_purity']:.1f} % (the organic is up to {100 * (1 - _com['theta_min']):.0f} % saturated). "
+            "The dilute result is the low-concentration limit (Technical Background, A8)."), kind="warn"))
+    elif cas["loading"] == "competitive":
+        _msgs.append(mo.callout(mo.md(
+            f"Competitive loading: the organic is up to {100 * (1 - cas['theta_min']):.0f} % saturated "
+            f"(converged in {cas['iterations']} iterations). The dilute model would give {_dil['raff_purity']:.1f} % / "
+            f"{_dil['ext_purity']:.1f} %."), kind="info"))
+    else:
+        _msgs.append(mo.callout(mo.md(f"Loading check OK: peak {cas['peak_loading']:.1f} mmol/L, far below Q = "
+                                      f"{cas['Q']:.1f} mmol/L; both loading models agree within 1 point."), kind="success"))
+    if dd_pair.value in ("Nd|Sm", "Sm|Y"):
+        _msgs.append(mo.callout(mo.md(
+            "**Teaching estimate.** The separation factor for this pair (Sm/Nd = 7 or Y/Sm = 40) is an estimate, not "
+            "literature data, so these purities are illustrative. Use the β multiplier to see how sensitive they are."),
+            kind="warn"))
+    _warn = mo.vstack(_msgs)
+    _pr = "—" if _hide else f"{cas['raff_purity']:.2f} %"
+    _pe = "—" if _hide else f"{cas['ext_purity']:.2f} %"
     mo.vstack([
         mo.md("### 5 · Extraction / scrub cascade (ideal stages)"),
         mo.hstack([dd_pair, sl_next, sl_nscr], justify="start", gap=1.5, wrap=True),
         mo.hstack([sl_S, sl_W, sl_cF], justify="start", gap=1.5, wrap=True),
         mo.hstack([sl_pHe, sl_pHs, sl_fh], justify="start", gap=1.5, wrap=True),
+        mo.hstack([dd_load, sl_beta], justify="start", gap=1.5, wrap=True),
         mo.hstack([
-            mo.stat(f"{cas['raff_purity']:.2f} %", label=f"Raffinate purity ({_l})", bordered=True),
-            mo.stat(f"{cas['ext_purity']:.2f} %", label=f"Extract purity ({_h})", bordered=True),
+            mo.stat(_pr, label=f"Raffinate purity ({_l})", bordered=True),
+            mo.stat(_pe, label=f"Extract purity ({_h})", bordered=True),
             mo.stat(f"{cas['rec_light']:.2f} %", label=f"{_l} recovery", bordered=True),
             mo.stat(f"{cas['rec_heavy']:.2f} %", label=f"{_h} recovery", bordered=True),
-            mo.stat(f"{fenske_nmin(_beta):.1f}", label=f"Fenske N_min (β={_beta:.3g})", bordered=True),
+            mo.stat(f"{fenske_nmin(_beta * sl_beta.value):.1f}", label=f"Fenske N_min (β={_beta * sl_beta.value:.3g})",
+                    bordered=True),
         ], widths="equal"),
         _warn,
         mo.ui.table(_efac, selection=None, label="Extraction factors E = S·D/L (separation needs heavy > 1 > light)"),
@@ -4591,12 +4786,13 @@ def _(COLORS, INK, INK2, label_axes, mo, new_figure, np, plant, startup):
 @app.cell(hide_code=True)
 def _(fopdt_smith, plant, simc_tuning, sl_delay, sl_step, step_test):
     if sl_step.value == 0:
-        stp, fit, simc = None, None, None
+        stp, fit, simc, stp_opp = None, None, None, None
     else:
         stp = step_test(plant, sl_step.value / 100.0)
+        stp_opp = step_test(plant, -sl_step.value / 100.0)   # same size, opposite direction
         fit = fopdt_smith(stp["t"], stp["y"], stp["y0"], stp["y_inf"])
         simc = simc_tuning(fit["tau"], fit["theta"] + float(sl_delay.value))
-    return fit, simc, stp
+    return fit, simc, stp, stp_opp
 
 
 @app.cell(hide_code=True)
@@ -4617,6 +4813,7 @@ def _(
     sl_step,
     stability_margins,
     stp,
+    stp_opp,
     tuning_rules,
 ):
     _head = mo.md("### 8 · Step test, process model and tuning rules")
@@ -4625,6 +4822,7 @@ def _(
         _out = mo.vstack([_head, _ctrl, mo.callout(mo.md("Choose a non-zero step size."), kind="warn")])
     else:
         _K = (stp["y_inf"] - stp["y0"]) / stp["dS"]
+        _K_opp = (stp_opp["y_inf"] - stp_opp["y0"]) / stp_opp["dS"]
         _th = stp["t"] / 60
         _f, (_a,) = new_figure(1, 9.5, 3.4)
         _a.plot(_th, stp["y"], color=ACCENT1, lw=2)
@@ -4651,8 +4849,9 @@ def _(
             _head,
             _ctrl,
             mo.hstack([
-                mo.stat(f"{_K:.2f}", label="Kp from this step (points per L/min)", bordered=True),
-                mo.stat(f"{process_gain(plant):.2f}", label="Kp from ±5 % steady states", bordered=True),
+                mo.stat(f"{_K:.2f} / {_K_opp:.2f}", label=f"Kp from {sl_step.value:+d} % / {-sl_step.value:+d} % step",
+                        bordered=True),
+                mo.stat(f"{process_gain(plant):.2f}", label="Kp from ±5 % steady states (used by the PI)", bordered=True),
                 mo.stat(f"{fit['tau'] / 60:.2f} h", label="Time constant τ", bordered=True),
                 mo.stat(f"{fit['theta']:.1f} min", label="Apparent dead time θ", bordered=True),
                 mo.stat(f"{_theta_tot:.1f} min", label="θ + analyzer delay", bordered=True),
@@ -4662,7 +4861,10 @@ def _(
                 f"**SIMC suggestion** (τ_c = θ + analyzer delay = {_theta_tot:.1f} min): "
                 f"loop gain **LG ≈ {simc['LG']:.1f}**, **Ti ≈ {simc['Ti']:.0f} min**. "
                 "The table compares the classic PI rules on the fitted model. Margins are computed on the FOPDT "
-                "model, which is conservative for this plant (see page 2, B11)."), kind="info"),
+                "model, which is conservative for this plant (see page 2, B11). "
+                f"The gain depends on the step direction ({_K:.2f} vs {_K_opp:.2f}, a "
+                f"{100 * abs(_K - _K_opp) / abs(0.5 * (_K + _K_opp)):.0f} % difference), so every tuning rule here "
+                "carries that much gain uncertainty before any other model error."), kind="info"),
             mo.ui.table(_rows, selection=None, label="PI tuning rules for the fitted FOPDT model"),
         ])
     _out
@@ -4766,13 +4968,14 @@ def _(
     sl_Ti,
     sl_delay,
     sl_limit,
+    sl_noise,
     sl_phLG,
 ):
     closed_loop = simulate_disturbance(plant, dd_dist.value, closed_loop=True, LG=sl_LG.value,
                                        Ti=float(sl_Ti.value), delay=float(sl_delay.value),
                                        limit=sl_limit.value / 100.0, mode=dd_mode.value,
                                        flow_mode=FLOW_MODES[dd_flow.value], ph_mode=PH_MODES[dd_ph.value],
-                                       ph_LG=sl_phLG.value)
+                                       ph_LG=sl_phLG.value, noise_sd=sl_noise.value)
     return (closed_loop,)
 
 
@@ -4836,6 +5039,7 @@ def _(
         mo.hstack([dd_dist, dd_mode, sl_LG], justify="start", gap=1.5, wrap=True),
         mo.hstack([sl_Ti, sl_delay, sl_limit], justify="start", gap=1.5, wrap=True),
         mo.hstack([dd_flow, dd_ph, sl_phLG], justify="start", gap=1.5, wrap=True),
+        mo.hstack([sl_noise], justify="start", gap=1.5, wrap=True),
         _notes,
         mo.hstack([
             mo.stat(f"{open_loop['sp']:.1f} → {open_loop['final']:.1f} %", label="CV open loop (start → end)", bordered=True),
@@ -4851,6 +5055,44 @@ def _(
         ], widths="equal"),
         _f,
     ])
+    return
+
+
+# --------------------------------------------------- Section 10b: robustness check
+@app.cell(hide_code=True)
+def _(PAGES, btn_rob, dd_dist, mo, nav, open_loop, plant, robustness_check, simc, sl_delay, sl_noise):
+    mo.stop(nav.value != PAGES[2])
+    _head = mo.md(
+        "#### Robustness check: does the tuning survive model error and noise?\n"
+        "This is the response to the AI critique (page 6). It applies the **SIMC** tuning from section 8 to plants whose "
+        "analyzer dead time is **0.5, 1 and 1.5 times** the value assumed when tuning, with analyzer noise σ from the "
+        "slider above (0.2 points is used if it is set to zero), for the disturbance selected in section 10. A case "
+        "*settles* when the CV swings by less than 1 point over the last 6 h. **MV travel** is the total movement of the "
+        "solvent-flow setpoint, a measure of pump and valve wear.")
+    if simc is None:
+        _out = mo.vstack([_head, mo.callout(mo.md("Set a non-zero step in section 8 first."), kind="warn")])
+    elif not btn_rob.value:
+        _out = mo.vstack([_head, btn_rob, mo.md("*Press the button to run the three simulations (a few seconds).*")])
+    else:
+        _nsd = sl_noise.value if sl_noise.value > 0 else 0.2
+        _rows = robustness_check(plant, dd_dist.value, simc["LG"], simc["Ti"], float(sl_delay.value) or 10.0,
+                                 noise_sd=_nsd)
+        _tab = [{"Dead time vs assumed": f"×{r['factor']:g}", "Analyzer delay (min)": round(r["delay"], 1),
+                 "Peak deviation (points)": round(r["peak"], 2), "IAE (point·h)": round(r["iae"], 2),
+                 "MV travel (L/min)": round(r["mv_travel"], 2), "Late swing (points)": round(r["late_swing"], 3),
+                 "Settles": "yes" if r["settles"] else "NO"} for r in _rows]
+        _ok = all(r["settles"] for r in _rows)
+        _out = mo.vstack([
+            _head, btn_rob,
+            mo.callout(mo.md(
+                f"SIMC tuning (LG {simc['LG']:.1f}, Ti {simc['Ti']:.0f} min) with noise σ = {_nsd:.2f} points: "
+                + ("**settles in all three cases**" if _ok else "**fails to settle in at least one case**")
+                + f". Open-loop peak for comparison: {open_loop['peak']:.2f} points. Noise mainly shows up as extra MV "
+                "travel, which is why real composition loops filter the analyzer signal."),
+                kind="success" if _ok else "danger"),
+            mo.ui.table(_tab, selection=None),
+        ])
+    _out
     return
 
 
@@ -5327,6 +5569,7 @@ def _(PAGES, mo, nav):
 |---|---|
 | Anthropic Claude (large language model), in an earlier planning conversation (Claude Sonnet 5.5) | Stage 1 prototype lab (one HTML/JavaScript page, `prototype/` in the repository); source of the core model and the written plan (page 1, 1.2) |
 | Anthropic Claude (large language model), run through **Claude Code** in a cloud session | Wrote all code and text, ran the tests, built the export and committed to GitHub. Model: Claude Opus 5.5. |
+| Muse, Meta's general AI model (no published version name) | Critique of the finished notebook; accept/reject decisions on page 6 |
 | Anthropic web search tool (inside Claude Code) | Literature search for separation factors (search excerpts only, see below) |
 | marimo | Notebook format, UI widgets, `marimo export html-wasm` |
 | NumPy, Matplotlib | Numerics and charts |
@@ -5431,9 +5674,11 @@ def _(PAGES, mo, nav):
 ## 6 · AI critique
 
 The assignment asks for a **second AI model to critique the work and suggest improvements**, and for a justification of what
-is accepted or rejected. Brett gave the finished notebook to **Muse** (✏️ *model behind Muse: author to add*) and asked for
-critiques. The critique is reproduced below **word for word**, except that the model name it mentions is shown as
-[model name]. It was not written by the model that built the notebook.
+is accepted or rejected. Brett gave the finished notebook to **Muse**, Meta's general AI model (Meta does not publish a
+separate version name for it), and asked for critiques. The critique is reproduced below **word for word**, except that the
+model name it mentions is shown as [model name]. It comes from a different company's model than the one that built the
+notebook (Anthropic's Claude, page 1, 1.3). The decisions on each point (6.2) were agreed between Brett and the build model,
+which then made the accepted changes.
 
 ### 6.1 · The critique (Muse)
 
@@ -5504,16 +5749,32 @@ matters. After that, add analyzer noise and a ±50% dead-time variation to the t
 the control conclusions become much more believable.
 
 ### 6.2 · Decisions: accept or reject
-> ✏️ **To be completed after discussion.** For each critique point: accept or reject, the reason, and (if accepted) what was
-> changed and by which model, so that the two models' work can be compared.
+Each claim in the critique was first **re-checked against the model**. Every number it quotes is correct: Kremser 0.070 vs
+McCabe–Thiele 0.152 mmol/L; 300 mmol/L feed giving a loading of 189 against Q = 83.3 with the purity unchanged; Sm|Y 99.99 %
+and La|Nd 99.9 %; Ce/La ≈ 61 in reference 3. Two framing claims were found to be overstated. A5 already presents Fenske as a
+total-reflux lower bound, and A8 already explains the 79.6 % through the extraction-factor window and the near-parallel
+operating lines. B4 already calls the plant lag-dominant. Changes were made by **Claude Code, the build model (page 1,
+1.3)**, and checked with the test suite (now 99 checks).
 
-| # | Critique point | Decision | Reason | Change made (and by which model) |
+| # | Critique point | Decision | Reason | What changed |
 |---|---|---|---|---|
-| 1 | Sm/Nd and Y/Sm are invented and set the headline results; one constant β; PC88A = D2EHPA; no H⁺ balance | ✏️ | | |
-| 2 | Staging models disagree (Kremser vs McCabe–Thiele); cascade ignores loading; Fenske framing | ✏️ | | |
-| 3 | Control loop is unrealistically clean; one-sided vs central gain; invented inner-loop parameters | ✏️ | | |
-| 4 | Binary feed only; no stripping, recycle or solvent inventory | ✏️ | | |
-| — | Weakest three / "what I'd fix first" | ✏️ | | |
+| 1a | Sm/Nd and Y/Sm are invented and set the headline results | **Partly accepted** | Replacing them was **rejected**: the build model could not open papers (search excerpts only), so any "measured" value would just be a new, unverified guess. Making their influence visible was accepted. | Lab 5 flags Nd\|Sm and Sm\|Y as illustrative and adds a **β multiplier** (0.5–2×) to show sensitivity; A8 explains it; test added |
+| 1b | One constant β at all conditions; PC88A = D2EHPA; simple slope-3 law; no H⁺ balance | **Rejected (documented)** | Each needs measured data and a major model extension, beyond the agreed scope (page 1, 1.7). | A9 now states each limitation explicitly |
+| 1c | Patent values unverified; reference 3 gives Ce/La ≈ 61 | **Rejected (already disclosed)** | Page 5 already says the patent excerpt did not show the numbers. Reference 3 is a monazite leach liquor under different conditions, so it is not a like-for-like value. | None beyond this note |
+| 2a | Kremser and McCabe–Thiele disagree (0.07 vs 0.152) | **Accepted** | A real gap in the explanation: the difference is the loading limit, but the text never said so. | A7 explains it; Lab 4 draws the dilute line and lists both raffinates; test: McCabe–Thiele with unlimited capacity equals Kremser |
+| 2b | The cascade ignores loading and reports impossible purities | **Accepted** | The most serious flaw found: purities were shown that the model itself flagged as invalid. | New **competitive-loading** cascade (shared capacity Q, solved iteratively); dilute purities **hidden** above Q; warning when the models differ by > 1 point; 5 tests. **Finding:** at the default 100 mmol/L feed the Pr\|Nd purities change from 79.6/79.6 % to **56.3/91.2 %**, so loading already matters well below Q |
+| 2c | Fenske framed as a minimum; 79.6 % never explained | **Rejected** | Overstated: A5 presents Fenske as the total-reflux lower bound, and A8 explains the 79.6 %. | None |
+| 3a | Clean loop: no analyzer noise; dead time assumed exact | **Accepted** | Nominal performance alone is not convincing. | Lab 10 **analyzer-noise** slider and a **robustness check** (SIMC at dead time ×0.5/×1/×1.5 with noise); test. **Finding:** SIMC settles in every case (peak 0.76–0.81 points), but noise multiplies solvent-flow movement about 45×, which shows why analyzer filtering is needed (B12) |
+| 3b | Tuning framed around dead time although θ/τ ≈ 0.06 | **Accepted (wording)** | Fair. B4 noted it, but the tuning discussion did not connect the two. | B12 explains why dead time matters only weakly here |
+| 3c | One-sided step gain vs central-difference gain | **Accepted** | Small but real inconsistency. | Lab 8 shows both step gains and the % difference; B9 quantifies about 11 % (±6 %) |
+| 3d | The inner-loop (pH, valve) parameters are invented | **Rejected (documented)** | The inner loops demonstrate control *structure*, not plant data; the parameters are already labelled teaching estimates (B17). | B17 also lists the missing stiction, valve characteristic and level dynamics |
+| 4 | Binary feed only; no stripping, recycle or solvent inventory | **Rejected as a model change; accepted as wording** | A multi-element cascade with stripping and recycle is a major extension beyond the scope. It is also exactly the area Brett wants to learn next (page 1, 1.9). | A8 now states plainly that all purities are **best case** and why |
+| — | "No external validation" (weakest point 3) | **Deferred** | Correct, but it needs a measured D-vs-pH curve or a published cascade, which the build model cannot access. | If Brett supplies a paper's data, the model can be fitted and compared in the same way |
+
+**Summary.** Of the critique's four main points, the two that were checkable in the model (the staging and loading
+inconsistency, and control robustness) were accepted and fixed. The chemistry points that need real data were rejected or
+deferred, with the reason recorded and the limitation made more visible in the notebook. The critique therefore led to one
+substantive model correction (loading in the cascade), one new robustness result, and clearer statements of uncertainty.
 """
     )
     return
