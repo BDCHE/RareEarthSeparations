@@ -2509,8 +2509,8 @@ def _(PAGES, mo, nav):
 ### 1.3 · Process: models, services and prompts
 | Stage | Tool or service | Where it ran | Used for |
 |---|---|---|---|
-| Planning and prototype | Claude chat (claude.ai), ✏️ *model* | Cloud (Anthropic) | Brainstorming, the prototype lab (one HTML page), troubleshooting, the written plan |
-| Build and iteration | Claude Code, ✏️ *model* | Cloud container managed by Anthropic, connected to GitHub | Writing code and text, running Python and the tests, browser checks, git commits |
+| Planning and prototype | Claude chat (claude.ai), Claude Sonnet 5.5 | Cloud (Anthropic) | Brainstorming, the prototype lab (one HTML page), troubleshooting, the written plan |
+| Build and iteration | Claude Code, Claude Opus 5.5 | Cloud container managed by Anthropic, connected to GitHub | Writing code and text, running Python and the tests, browser checks, git commits |
 | Literature search | Web search tool inside Claude Code | Cloud | Search excerpts for separation factors and IEA supply data |
 | Code hosting | GitHub, repository `BDCHE/RareEarthSeparations` | Cloud | Full version history (from 13 November 2026), files, editing model names |
 | Running the notebook | molab | Cloud | Opens `notebook.py` directly from GitHub |
