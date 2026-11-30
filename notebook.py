@@ -5576,7 +5576,7 @@ def _(PAGES, mo, nav):
 > **Contribution:** planned the project and developed the stage 1 prototype with Claude in the chat app; wrote the
 > written plan (equations, default settings, reference values and rules); directed every iteration in Claude Code; supplied
 > the domain corrections (stage notation, operating lines, precipitation reagents, stripping and organic removal,
-> equipment choices); reviewed the results. ✏️ *Edit as needed.*
+> equipment choices); reviewed the results.
 
 ### Models and services used
 | Item | Role |
