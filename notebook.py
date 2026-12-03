@@ -4309,6 +4309,7 @@ def _(
     label_axes(_ax, "Adjacent separation factors (hatched = teaching estimate)", "", "β (log scale)")
     mo.vstack([
         mo.md(f"### 2 · Separation factors and Fenske minimum stages\n"
+              f"**Fenske: purity of a split between two elements.**\n\n"
               f"$N_{{min}} = \\ln\\big((P/(1-P))^2\\big)/\\ln\\beta$ with P = {sl_purity.value:.4f} "
               f"(P = 0.999 gives ln(999²)/ln β)."),
         mo.hstack([sl_purity, sw_ce4], justify="start", gap=1.5, wrap=True),
@@ -4356,7 +4357,7 @@ def _(
     _ax.set_ylim(0, 102)
     label_axes(_ax, "Counter-current recovery (dashed = E < 1 ceiling)", "Number of stages n", "% extracted")
     mo.vstack([
-        mo.md("### 3 · Kremser recovery vs stages\nFraction left in the raffinate after n stages: x₁/x_F = (E−1)/(E^(n+1)−1), with E = D·O/A (Background A6)."),
+        mo.md("### 3 · Kremser recovery vs stages\n**Kremser: recovery of one element.**\n\nFraction left in the raffinate after n stages: x₁/x_F = (E−1)/(E^(n+1)−1), with E = D·O/A (Background A6)."),
         mo.hstack([sl_pH3, sl_OA3], justify="start", gap=1.5, wrap=True),
         ms_els3,
         _fig,
