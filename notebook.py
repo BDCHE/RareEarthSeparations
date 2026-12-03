@@ -5900,7 +5900,7 @@ assumptions, including the two estimated separation factors (6.2, point 1a).
 def _():
     # YouTube link of the presentation: paste it between the quotes, e.g.
     # VIDEO_URL = "https://www.youtube.com/watch?v=XXXXXXXXXXX"
-    VIDEO_URL = ""
+    VIDEO_URL = "https://www.youtube.com/watch?v=Jk0P9dq1EVc"
 
     # Verbatim YouTube auto-generated transcript: (start time, text), not edited.
     TRANSCRIPT = [
@@ -6190,7 +6190,17 @@ def _():
 def _(PAGES, TRANSCRIPT, VIDEO_URL, mo, nav):
     mo.stop(nav.value != PAGES[6])
     if VIDEO_URL:
-        _video = mo.md(f"**Watch on YouTube:** [{VIDEO_URL}]({VIDEO_URL})")
+        _vid = VIDEO_URL.split("v=")[-1].split("&")[0]
+        _video = mo.vstack([
+            mo.md(f"**Watch on YouTube:** [{VIDEO_URL}]({VIDEO_URL})"),
+            mo.Html(
+                f'<div style="position:relative;width:100%;max-width:960px;aspect-ratio:16/9">'
+                f'<iframe src="https://www.youtube-nocookie.com/embed/{_vid}" title="Video presentation" '
+                f'style="position:absolute;inset:0;width:100%;height:100%;border:0" '
+                f'allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" '
+                f'allowfullscreen></iframe></div>'
+            ),
+        ])
     else:
         _video = mo.callout(mo.md("**The YouTube link will be added here.**"), kind="info")
     _rows = "\n".join(f"| {_t} | {_x} |" for _t, _x in TRANSCRIPT)
