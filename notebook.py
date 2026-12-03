@@ -5058,6 +5058,18 @@ def _(
               mo.md("Inner loops: see section 12 for cascade and split-range control in detail."))
     mo.vstack([
         mo.md("### 10 · Disturbance rejection: P, PI and feedforward\n"
+              "**What the controls do**\n\n"
+              "| Control | Effect |\n"
+              "|---|---|\n"
+              "| **Disturbance** | Chooses the upset that hits the plant at t = 0 |\n"
+              "| **Controller mode** | **P only** leaves an offset; **PI** removes it; **+ feedforward** moves the solvent flow as soon as the feed flow changes |\n"
+              "| **Loop gain LG ↑** | Faster, smaller peak, but more overshoot and oscillation |\n"
+              "| **Integral time Ti ↓** | Removes the offset sooner, but more oscillation |\n"
+              "| **Analyzer delay ↑** | The controller reacts later: bigger peak, less stable |\n"
+              "| **Solvent-flow limit ↓** | The valve hits its limit sooner; the loop may not recover |\n"
+              "| **Solvent-flow structure / pH control** | Adds the inner loops of section 12 (cascade flow loop, split-range pH) |\n"
+              "| **pHIC-201 loop gain ↑** | Faster correction of the extraction pH |\n"
+              "| **Analyzer noise ↑** | Noisier measurement: the solvent valve moves much more |\n\n"
               "The grey band on the S chart is the allowed range of the solvent flow."
               + (f" Linear theory predicts a P-only offset of Δy/(1 + LG) ≈ {_p_offset:+.2f} points."
                  if dd_mode.value == "P only" else "")),
