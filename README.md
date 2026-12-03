@@ -1,6 +1,6 @@
 # Rare Earth Separation Lab
 
-This is a six-page [marimo](https://marimo.io) notebook (`notebook.py`) about separating La, Ce, Pr, Nd, Sm and Y by
+This is a seven-page [marimo](https://marimo.io) notebook (`notebook.py`) about separating La, Ce, Pr, Nd, Sm and Y by
 solvent extraction with PC88A / D2EHPA. It is split evenly between two halves:
 
 * **Part A, Separations:** liquid–liquid extraction basics, equilibrium, Fenske/Kremser staging, McCabe–Thiele
@@ -12,7 +12,7 @@ solvent extraction with PC88A / D2EHPA. It is split evenly between two halves:
   and split-range (acid/alkali pH) control, and an animated interactive P&ID showing the control loops and the
   concentration in every stage.
 
-The six pages are:
+The seven pages are:
 
 1. **Project Background:** an AI-generated project statement, how the project was planned (from a prototype to this
    notebook), why rare earths
@@ -24,6 +24,7 @@ The six pages are:
 5. **Attribution:** an AI-generated project; lists models, services and references
 6. **AI critique:** a critique by a second AI model (Muse, Meta), the accept/reject decisions, and a numeric
    comparison of the Sonnet 5.5 prototype and the Opus 5.5 notebook on the same cases
+7. **Video Presentation:** the YouTube video of the presentation and its verbatim auto-generated transcript
 
 The stage 1 prototype (Claude Sonnet 5.5) is kept in `prototype/` in its two versions: a single HTML page
 (`Rare_Earth_Separation_Lab.html`) and a marimo notebook (`prototype_notebook.py`).

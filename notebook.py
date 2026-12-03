@@ -37,7 +37,7 @@ def _():
 
 @app.cell(hide_code=True)
 def _(mo):
-    # The six pages, in order. The tab bar is created once in its own cell so
+    # The seven pages, in order. The tab bar is created once in its own cell so
     # that the selected page survives every re-run of the lab cells.
     PAGES = [
         "1 · Project Background",
@@ -46,6 +46,7 @@ def _(mo):
         "4 · Python code",
         "5 · Attribution",
         "6 · AI critique",
+        "7 · Video Presentation",
     ]
     nav = mo.ui.tabs({_p: "" for _p in PAGES}, value=PAGES[0])
     return PAGES, nav
@@ -2051,7 +2052,8 @@ def _(PAGES, mo, nav):
 
 This page explains what this project is, how it was planned and built with AI, why rare earths matter, what the
 notebook covers, and what was learned. The technical material is on page 2 (Technical Background), the simulations on
-page 3 (Interactive lab), all the code on page 4 and full attribution and references on page 5.
+page 3 (Interactive lab), all the code on page 4, full attribution and references on page 5, the AI critique on page 6,
+and the video presentation with its transcript on page 7.
 
 **How this page covers the assignment**
 
@@ -2065,6 +2067,8 @@ page 3 (Interactive lab), all the code on page 4 and full attribution and refere
 | Key technical details related to the course | Page 2 (full detail) and 1.8 (summary) |
 | What you learned and want to learn next | 1.9 |
 | Attribution and references | Page 5 |
+| YouTube video of the presentation, linked on the website | Page 7 (Video Presentation), 7.1 |
+| Verbatim YouTube auto-generated transcript | Page 7 (Video Presentation), 7.2 |
 | Critique by a different AI model; accept/reject decisions | Page 6 (AI critique), 6.1–6.2 |
 | Implement with at least two AI models and compare | 1.2 (Sonnet 5.5 prototype, Opus 5.5 notebook) and 6.3 (numeric comparison of outcomes) |
 
@@ -5886,6 +5890,325 @@ assumptions, including the two estimated separation factors (6.2, point 1a).
   That is the strongest argument in this project for using more than one AI model.
 """
     )
+    return
+
+
+# ============================================================================
+# PAGE 7: Video Presentation
+# ============================================================================
+@app.cell(hide_code=True)
+def _():
+    # YouTube link of the presentation: paste it between the quotes, e.g.
+    # VIDEO_URL = "https://www.youtube.com/watch?v=XXXXXXXXXXX"
+    VIDEO_URL = ""
+
+    # Verbatim YouTube auto-generated transcript: (start time, text), not edited.
+    TRANSCRIPT = [
+        ('0:00', "So today we'll be talking about uh my AI project for separations and process dynamics and controls. So my topic is uh"),
+        ('0:09', 'rare earth separations and the process controls within there. So this project is fully AI generated. So uh to make'),
+        ('0:18', 'this project I first started planning with uh Claude Sonnet and then from there built an interactive page and'),
+        ('0:27', "built a final planned that was then uh given to Opus 5.5 to where uh we built the website that you're seeing now. And"),
+        ('0:36', 'then after the website was fully uh developed I used Museai to uh for some critiques to build upon there. So uh now'),
+        ('0:46', 'into the project itself. So what is rare earth?'),
+        ('0:52', 'So uh here on our project uh background slide'),
+        ('0:59', 'uh we have things that I had looked into and wanted to add in the conversations I'),
+        ('1:04', 'had had with AI. But now on to uh why kind of rare earth matters. So rare'),
+        ('1:12', 'earth uh is mainly composed of the lanthnides from lanthnum to luteium plus yrium'),
+        ('1:20', 'and uh a lot of these have many uses in everyday life. Uh if you drive a car your catalytic converter is used uh'),
+        ('1:29', 'within your car your catalytic converter has aluminina that is stabilized by lanthinum serium praodmium and more.'),
+        ('1:37', 'And then towards uh the heavier lanthnides you also are they are also'),
+        ('1:44', 'used for uh nuclear medicine as well and magnets.'),
+        ('1:50', 'So uh this is kind of our basis on what rare earth is and its overall impacts.'),
+        ('1:55', "So uh what we're going to go through first. So we first kind of touched on our uh what rare earth is. Then we're"),
+        ('2:03', "going to go into uh the process uh some of the technical background within there. And then we're going to go"),
+        ('2:10', "into uh our lab uh which we'll first start with the separations portion and then go into the process dynamics and controls."),
+        ('2:20', "So now that we've defined what rare earth is uh what is the phenomena behind it that uh is used to separate it."),
+        ('2:33', 'So going now to our technical background.'),
+        ('2:40', 'So rare earth uh refining in general is very difficult due to something known as the lanthnide contraction. So the'),
+        ('2:49', 'lanthnide contraction is something that is u'),
+        ('3:00', 'it is something that makes rare separation very difficult. So from all the way from lantham to latium plusum they are all trivalent meaning they have'),
+        ('3:09', 'three uh protons in acid solutions. So their chemistry is very similar and you then in addition to that you have the'),
+        ('3:17', "lanthnine contraction. So as you're going across from the lighter uh from lanthnum serium all the way down to"),
+        ('3:24', 'luteium you are going to notice that your that uh your ionic radius is going to steadily shrink as it goes on.'),
+        ('3:33', 'And uh thoughum is not a lanthnide, it still does follow kind of the same general rule with its ionic radius being very similar to homeium.'),
+        ('3:44', 'And another bit of an exception is uh for uh one of the elements that we will be'),
+        ('3:51', "discussing in this is serium. Serium can actually be oxidized to uh 4 plus and uh europium which we won't be discussing can be reduced down to 2+."),
+        ('4:03', 'So this is the overall chemistry that makes it very difficult as they act very similar to one another which makes the separation more difficult.'),
+        ('4:13', 'So the mechanism of separation used for to separate these rare earth elements'),
+        ('4:20', "is something known as liquid liquid extraction which liquid liquid extraction is where you're transferring a solute from one liquid phase to"),
+        ('4:28', 'another liquid phase uh based off of one based off of the solute having an affinity an affinity for one of the two'),
+        ('4:36', 'phases. So of these two phases uh there you have the aquous phase as well as the'),
+        ('4:44', 'organic phase. So the aquous phase uh which is what comes in as your feed. So'),
+        ('4:53', "when you're looking at your feed you have uh you have uh ore that has previously been"),
+        ('5:02', "cracked and leeched which is very similar to something known as acid digestion. So if you're thinking about uh with work uh on my co-op experience,"),
+        ('5:11', 'I worked in aluminum manufacturing uh with rare earth ad with rare earth'),
+        ('5:17', 'additives. So uh kind of my intuition before uh looking into that was well for'),
+        ('5:25', "ICP uh we have to do acid digestion. So where you're taking a solid and then digesting it into a liquid"),
+        ('5:33', 'uh which is something that is semi similar to that of uh of uh the feed for'),
+        ('5:40', "rare earth. So now if we go back to our project background, we'll actually look at"),
+        ('5:48', 'the overall rare earth processing'),
+        ('5:54', "from mining all the way to high purity oxides such as lantham oxide, serum oxide, and so forth. But what we're"),
+        ('6:02', 'specifically going to be looking on into is this individual separations here in green with the uh yellow boxes in there'),
+        ('6:10', 'with the mixer settlers. And what I was previously referring to uh for the feed is your cracking and leeching done here,'),
+        ('6:20', 'which then goes into your feed just as an overall basis.'),
+        ('6:27', 'And now back to our technical background and looking back into uh the two different phases.'),
+        ('6:34', 'So uh the aquous phase which is our feed. So the two most the uh three most important properties are the acidity. So your pH and then your metal composition.'),
+        ('6:46', 'So uh your metal composition is very dependent on what um is very dependent on what the separation'),
+        ('6:54', "you're going to get throughout. And then as well as the ionic strength which can change your metal activity"),
+        ('7:02', 'and then the most important is your organic phase. So the organic phase often referred to as uh the organic'),
+        ('7:09', 'solvent is a mixture. So you have your extractant which is what is reacting with the metal and carrying it into the'),
+        ('7:16', 'organic phase which is what uh which is what creates that affinity uh grabbing'),
+        ('7:23', 'uh either the lighter or the heavier of the two uh rarest elements. So for this'),
+        ('7:31', 'specific uh project this is using organo phosphorus uh extractants in solutions.'),
+        ('7:39', 'So this PC88A and this D2 EHPA these are all organo phosphorus and this is where the organic'),
+        ('7:48', "uh has a higher affinity for the heavier rare earth elements and in my personal experience uh I've gotten solutions"),
+        ('7:56', "before with tributal phosphate trace amounts of that in lanthinum nitrate which this is where it's sort of the"),
+        ('8:03', 'opposite so where uh the lighter rare earth elements will go into the organic rather than the aquous'),
+        ('8:12', 'and then uh your other component is your dilutin which dissolves extractants and sets your density. So this is often kerosene'),
+        ('8:20', 'and then when we look into uh sort of the distribution between u your'),
+        ('8:27', 'different element your different uh concentrations. We use something known as the distribution factor which is uh'),
+        ('8:37', 'your ratio of your molar concentration in the organic uh divided by the aquous.'),
+        ('8:46', "And then furthermore we have the extraction factor which we'll get to in a more physical sense in uh the lab as well."),
+        ('9:04', 'And if we were to zoom in on our picture from our uh process diagram. So within'),
+        ('9:10', 'liquid liquid liquid extraction, we have our mixer settlers. So we have our mixer here, which is where our organic is'),
+        ('9:19', 'coming in from the top and our mixer is coming in from the bottom.'),
+        ('9:23', "And in there it's being mixed around. So you're getting two distinct layers. And then they'll separate out in your settler. And then your organic will then"),
+        ('9:33', 'travel to the right in to the mixer to the right. And uh your aquous will then'),
+        ('9:42', 'go to the mixer on the left travel back around.'),
+        ('9:46', "So if we look uh zoom in a little bit, we'll zoom out a little bit now looking at overall our different stages and so"),
+        ('9:55', 'forth. So uh we have our organic that is our organic solvent that is coming in going from the left to the right which'),
+        ('10:02', "is then leaving with our loaded uh organic which is where uh for this specific uham for this specific example we're using"),
+        ('10:11', 'the organo phosphorus u organic solvent as the extractant. So'),
+        ('10:19', "that's going to pull the heavier products up there. So if we were using neodymium in pra in praodymium, it would pull the neodymium into uh the loaded"),
+        ('10:29', 'organic which would then leave from there in a higher concentration. And then at the bottom you have your aquous'),
+        ('10:36', "which is often a uh form of acid usually hydrochloric, nitric and so forth uh depending on your uh feed composition and what you're trying to change."),
+        ('10:48', 'So uh you have your scrub which is coming in through the bottom here and then your leaving stream how you have the loaded organic coming uh'),
+        ('10:57', 'being your heavy stream coming out. You have your raffinet which is your lighter product coming out through the bottom as well from your aquous phase. And then'),
+        ('11:06', "you're going to have your feed coming in through the middle and uh your stage assuming your streams are set as this."),
+        ('11:12', 'You have your extraction section and then you have your scrub section.'),
+        ('11:19', 'And the notation is uh below for the numbering as well. So the number of your extraction stages is n and your number'),
+        ('11:28', 'of scrub stages is m and then your total stages is n plus m. So now moving on uh'),
+        ('11:36', "to our interactive lab, we'll first start again with our separations and then"),
+        ('11:42', 'transfer into our uh process dynamics and controls.'),
+        ('11:48', "So our first uh lab that we're going to look into is our percent extracted"),
+        ('11:55', 'versus our pH. So as we can see through here we have uh the distribution between'),
+        ('12:02', "these uh six rare earth elements that we're going to be using throughout. So we have itrium though not technically a"),
+        ('12:10', 'lanthnanide functions very similar to alanthnide and then we have samarium neodymium praodymium serium and lanum.'),
+        ('12:19', 'So what we see is how important our pH is here as that kind of is our biggest driving'),
+        ('12:26', 'force as uh what we had talked about in the aquous uh uh for the aquous uh phase is your pH.'),
+        ('12:36', "So this is very important here. So what we're able to adjust, we can we can adjust our extract into concentration"),
+        ('12:43', "for this. I'm going to leave that uh the same. But what we'll see is we have our organic to aquous ratio here. So as we adjust this, we actually shift our pH."),
+        ('12:53', 'The distribution between the two will not change.'),
+        ('12:57', "So if we shift this to 2.2, what we'll notice is that everything will shift down in favor a lower pH."),
+        ('13:05', 'And if we increase it further, it will go down even further.'),
+        ('13:08', 'So, uh ultimately your organic to aquous ratio is dependent on uh'),
+        ('13:16', "your overall downstream process. If you're able to recover all of that organic that you're using within your mixer settlers and recovering it from"),
+        ('13:25', "your purification step so it's not leaving in your finished product, uh whether that be totes that you're sending to other sites and things like"),
+        ('13:33', "that, your customers, then uh if you're able to recover it, then your organic to aquous, you can move it around a little"),
+        ('13:39', "bit more. If you're sending out uh less purified, then it becomes something you want to monitor more closely. So overall"),
+        ('13:47', 'we see that that shifts uh as you uh change your organic to aquous ratio. Uh but the biggest uh thing that we can'),
+        ('13:57', "know from this is when you oxidize your serum from serum 3+ to the trivalent to four what we'll notice is that serum"),
+        ('14:05', 'shifts all the way over. So that allows you to extract serum uh as the earliest and allows for uh easier separation compared to the others.'),
+        ('14:16', 'So now on to our next lab is where we have our separation factors and the'),
+        ('14:22', 'fensky minimum stages. So uh similar to dissolation we also have the fensky equation where uh you can use this to'),
+        ('14:31', "determine your uh minimum number of stages. So for this uh it's the purity of a split between two elements. So we"),
+        ('14:38', "have uh multiple uh uh elemental ratios. So we have serum and lanthinum praio demium which I'll"),
+        ('14:47', 'refer to as just simply praio and then serium neodymium praio and then samarium neodymium atrium samarium.'),
+        ('14:56', 'So uh if we look at our equation so what we have here is our n minimum number of stages and we have our p here which is'),
+        ('15:04', 'equal to our purity which we can actually set here. So a little bit of background on the target purity. So what'),
+        ('15:10', 'we see is overall uh kind of your cap within the industry is 0.999.'),
+        ('15:18', 'So 4 9 is the most pure you can get and uh the least pure you can get is 0.99.'),
+        ('15:26', 'So those are your general range of purity. Though on in uh on paper it'),
+        ('15:33', "doesn't uh sound like too big of a difference between the two. Uh in reality it's very significant as you could have uh going"),
+        ('15:42', "from three nines to four well going from four 9ines to 3 9's you can get uh excess tributal phosphate in your system"),
+        ('15:50', "which if you have any uh PVC within your process it will uh degrade it. So it's very important to monitor that as well."),
+        ('16:00', 'So as you would expect if you increase your purity your minimum number of stages is also going to increase.'),
+        ('16:08', 'And I forgot to mention we also have something known as beta which is our um which is our ratio of our distribution'),
+        ('16:15', 'factors. So the heavy uh the heavy distribution factor divided by uh the light.'),
+        ('16:22', "So as we can see and what you would assume is that as you're increasing the target purity uh your your uh n minimum"),
+        ('16:30', 'number of stages is also going to increase. And then if uh you oxidize your serum you would also expect your minimum number of stages uh to decrease.'),
+        ('16:43', 'And uh as a part of that your serium your serium containing uh'),
+        ('16:52', 'compounds not compounds uh your mixtures uh your beta uh your distribution fraction ratio uh that pretty much tells'),
+        ('17:02', 'you your uh ease of separation. So the larger the beta the easier it is to separate. So uh so serum and lanthinum'),
+        ('17:11', 'after you had oxidized it your minimum number of stages is 1.2 and your beta increases expon exponentially.'),
+        ('17:21', 'And now on to our third lab we have our cremecy recovery versus our stages. So the cremey equation is uh'),
+        ('17:30', 'also used for scrubbers and is used for uh scrubbers and strippers as well. So the cremey equation is mainly focusing'),
+        ('17:39', 'on just recovery of one specific element and uh we have our equation here for our'),
+        ('17:46', 'n stages and we also have our extraction coefficient which is very important.'),
+        ('17:52', 'So our extraction coefficient is uh the'),
+        ('17:59', 'it describes the affinity of uh an element going into the organic. So what'),
+        ('18:06', 'you would expect is that your heavier elements neodymium, praisemian and serium would have a higher uh'),
+        ('18:15', 'extraction factor and want to go into the organic rather than lanthnum which is the lightest.'),
+        ('18:23', 'So when we actually adjust our pH, we can see that our distribution uh very much changes. So we have very little uh'),
+        ('18:32', 'distribution and your percent extracted is very small with that small of a pH uh independent of how many stages you have.'),
+        ('18:40', 'And then as you increase your number of stages what you see is that your percent extracted increases. So neodymium is'),
+        ('18:48', 'actually heavier than praisio and serium and lanthnum. So you would expect that to have the highest uh uh extraction'),
+        ('18:56', "factor. And then also when you change the organic to aquous uh we'll see this drive even go further to where our"),
+        ('19:04', "lanthnum ends up just uh being by itself on an island as it's uh as it has a very low affinity towards going into the"),
+        ('19:12', 'organic with the organic phosphorus uh uh solvents.'),
+        ('19:23', 'And now on to our maby for our stair steps. So uh mate Tilly is uh often used'),
+        ('19:31', 'to uh show your to determine your uh composition of alternate of counterurren'),
+        ('19:38', 'uh flows. So this also apply just how it applies for distillation. It also applies for'),
+        ('19:47', "uh liquid liquid extraction as well but it's slightly different. So, similar to uh distillation, you still have your"),
+        ('19:54', 'equilibrium line, which is uh which is our solid yellow line here. And'),
+        ('20:03', 'then we have our operating line, which is the dark black line here. So, for this specific uh'),
+        ('20:10', 'example, we can use uh any of the ones above. I just have neodymium selected at the moment. So as uh so we can adjust'),
+        ('20:19', 'our number of stages, our organic to aquous, our feed, our extract and concentration as well as our pH.'),
+        ('20:28', 'Uh but the biggest two uh that are worth sliding and adjusting is your pH and your organic to aquous.'),
+        ('20:34', "So when you move the organic to aquous, you're moving the operating line."),
+        ('20:41', "And then when you move the pH, you're moving your equilibrium line."),
+        ('20:52', 'And then what we can also see is that uh when you change your number of stages, uh overall your number of stair steps is'),
+        ('21:01', 'till going to be very similar as uh you can add you can pretty much have a pinch down here at the bottom.'),
+        ('21:10', 'They can also show that uh neodymium is probably not the greatest example for that, but lanum might be a better example of'),
+        ('21:23', 'where you could have a pinch there at the bottom.'),
+        ('21:34', "Or maybe it was pretty dim. But yes, you can get a pinch there at the bottom. But when you're doing this sort of exercise, you already have your number of stages"),
+        ('21:41', 'decided and mability is not uh is not your first choice of determining how many stages you need.'),
+        ('21:50', "And then we have our uh extraction and our scrub cascade. I'm going to skip this top part and focus in more on the McCabe Ty diagram of the cascade."),
+        ('22:02', 'So uh what we notice here uh which is I thought this was very interesting when'),
+        ('22:09', 'uh learning about this is how uh both the extraction and the scrub sections are put together.'),
+        ('22:18', 'So we have our equations up here and so forth for the extraction and the scrub.'),
+        ('22:24', 'So uh similar to a normal Maby you have uh your operating line uh which is in black and then you have uh your equilibrium lines as well in uh yellow.'),
+        ('22:37', 'So you start up with your stairs uh going up. So uh the overall design for this project is 20 stages, 10 for the'),
+        ('22:45', "scrub, 10 for the extraction, which we'll see throughout. So uh"),
+        ('22:52', "we'll start in uh the extraction. So we have our operating lines and our equilibrium lines. So we will steadily go up and then till we get to 10. And"),
+        ('23:01', "then when we and then when we get to 10 we'll then go over and jump to uh"),
+        ('23:10', 'the scrub section. Uh so from there we get a little bit of a pinch there at the top. And then from there we can get all'),
+        ('23:17', 'the way down until we get to 20, which then works out perfectly to where we get to there. And then where our operating'),
+        ('23:25', 'lines intersect is where we have our uh our feed line. So I thought this was something that was very interesting. Uh'),
+        ('23:34', "it's a little difficult to kind of see with uh so many lines, but it's something that I thought was"),
+        ('23:40', 'interesting, especially when considering uh jumping from the rectifying to the stripping section in distillation.'),
+        ('23:49', "So, praisemium uh follows something that's very similar as well, where you're starting at uh the"),
+        ('23:58', 'extraction and then going to the scrub as well.'),
+        ('24:03', 'So, next up we have our process dynamics and controls. Uh, but first before we get into uh uh starting at the beginning'),
+        ('24:11', "of our labs for the process dynamics and controls, I'd like to look down here at where we have our interactive PN ID to"),
+        ('24:18', 'overall describe what everything is based off of.'),
+        ('24:23', "So, uh, a PN ID, if you don't know, is a, uh,"),
+        ('24:34', "is a piping and in instrumentation diagram. So, it's used throughout the industry to uh"),
+        ('24:42', 'to show all of the equipment within uh, your piping networks and your tanks as well.'),
+        ('24:48', 'So uh what we have shown here is this is what our full mixer settler uh uh unit operation looks like. So we have'),
+        ('24:57', 'our feed coming in here into uh uh feed into uh the last stage of our extraction'),
+        ('25:05', 'section and then from 11 to 12 is where we have our scrub section. So what we can kind of see is that our pH is'),
+        ('25:14', "slightly varied between the two. So from 1.9 to 1.8 eight. What's actually monitoring our pH through here is uh something known as split range control."),
+        ('25:24', "So uh for this we're using uh hydrochloric acid for our acid uh to decrease our pH and then we're using"),
+        ('25:33', 'costic soda to increase our pH. So what split range control is uh specifically'),
+        ('25:40', 'for this system is we have our pH probe pHic 2011. It should be connected to one of'),
+        ('25:47', 'these. And that pH probe based off of that will then uh send a uh set point to'),
+        ('25:56', 'uh your hydrochloric and well to your acid and your uh and to your costic line as to uh open.'),
+        ('26:05', 'So you could potentially have one open uh all the way or closed and same thing.'),
+        ('26:12', "So it's just using two different using one transmitter uh to control two different valves."),
+        ('26:19', 'And then in addition to that we also have uh a cascade control. So we have'),
+        ('26:26', 'our fresh solvent uh where we have which is being controlled by a control valve here which then links back uh to a'),
+        ('26:35', 'controller that we have here AT 101. So what this is doing uh so this AT11 then'),
+        ('26:42', 'goes to your AIC 101 which then sets uh your set point for FIC 101 for uh the'),
+        ('26:50', 'operation of your valve. And then in addition to that uh you also have uh your flow transmitter of your feed which'),
+        ('26:58', 'is also connected which can be used as well to uh adjust the control of that valve.'),
+        ('27:07', "So uh we'll first uh start off with what this is going to look like at startup. So"),
+        ('27:16', "what we will notice is uh specifically we're using praisemium which is our light and neodymium which is our heavy."),
+        ('27:23', 'So what we would assume is that neodymium will uh come out through our loaded organic and that uh the praisio will come out through our rafinet.'),
+        ('27:34', 'And uh also what we can assume based off of just uh uh where our feed zone is'),
+        ('27:41', "also plus our fresh solvent coming in is that we're also going to get in a uh"),
+        ('27:48', "we're going to have higher levels within uh our scrub section as well."),
+        ('27:54', "So within these mixer settlers, we're going to have our uh two different phases. We're going to have our organic at the top and our aquous at the bottom."),
+        ('28:03', "And eventually what we'll see is uh we'll see a big a lot more of a differentiation to where we'll see a"),
+        ('28:10', "large amount of we'll see a larger distribution of praio comparatively to neodymium here in the rafinet. And then"),
+        ('28:18', "we'll see a larger amount of neodymium compared to praio at the top for these living streams."),
+        ('28:28', 'And uh we can then go'),
+        ('28:34', 'uh back up to the top and look at uh our mixer settler hydraulics and stage efficiency.'),
+        ('28:45', "So what we can expect is uh uh the main takeaway from this ex exact example is that we're going to have uh"),
+        ('28:54', 'consistently larger uh levels within our mixer and settlers of the scrub section.'),
+        ('29:01', "So we can change the mixer the mixer volume and the settler volume. But what we're always going to get is still uh"),
+        ('29:08', 'the scrub section is going to have a higher volume than uh the feed section.'),
+        ('29:15', 'And then we have our startup dynamics as well.'),
+        ('29:20', 'So we have our uh purities that have been set down by our uh interactive PN ID.'),
+        ('29:28', 'And then what we can see over over time for uh filling up it for starting up is'),
+        ('29:38', 'uh so in our aquous we would assume'),
+        ('29:47', 'uh are over time that our concentration would increase as we go from one stage to the next.'),
+        ('29:58', 'And what we could also assume and we could assume the same thing for the organic uh profile for neodymium to where it'),
+        ('30:05', "then steadily increases and then drops off at 20 as uh you're going to have a"),
+        ('30:12', 'majority of neodymium there versus uh yeah they should be similar and uh from'),
+        ('30:20', "starting up to then uh reaching steady state you'll notice uh your concentrations will increase uh further per stage."),
+        ('30:30', 'And then next we have our step test process model and tuning rules. So this uses the'),
+        ('30:40', "first order plus time delay and we're going to use this to uh model uh our P tuning."),
+        ('30:49', "So, uh what we'll notice is as we uh"),
+        ('30:59', "increase our step in S, we're going to see a larger drop off."),
+        ('31:06', "And then when you increase your analyze delay, what you'll notice is your analyze delay plus your dead time will"),
+        ('31:14', "increase. Your dead time isn't going to increase from increasing your analyze analyze your delay. It's only going to change from your step in S."),
+        ('31:29', 'And then we have our frequency response and stability margins. So uh this uses uh the bode stability analysis. So the'),
+        ('31:37', "bode stability analysis compares your uh your signal going in your uh the set point of your initial signal that you're"),
+        ('31:46', 'putting into your controller and then seeing how it comes back the uh seeing how the frequency looks uh coming'),
+        ('31:53', 'back through your loop. So uh when we look at how this uh affects uh our sliders then affect'),
+        ('32:03', "our graphs here. So when we increase our loop gain, what we'll notice is the magnitude"),
+        ('32:10', 'uh our mag our loop magnitude curve is going to shift up. So our gain margin is going to decrease.'),
+        ('32:19', 'And then when we integrate when we uh decrease our integral time, our reset'),
+        ('32:26', "time to i, what we'll notice is that the uh phase will drop."),
+        ('32:34', "So we'll get a low a uh lower degree and then when we increase our analyzer"),
+        ('32:42', "delay we'll notice that the phase is going to plunge even uh even sooner than before."),
+        ('33:00', 'Yep. So as we can see it uh decreases earlier.'),
+        ('33:05', 'So uh the bode stability analysis and the first order uh plus time delay are'),
+        ('33:11', 'very commonly used uh to look at stability of your process as well. So these are very important and uh helpful to monitor.'),
+        ('33:22', 'And then we have our disturbance.'),
+        ('33:27', "So I'm going to mainly focus on just uh the control and what the effect is going to"),
+        ('33:34', 'have. So uh technically we can also adj uh adjust our controller mode throughout. So when you increase your'),
+        ('33:42', "loop gain uh you're going to have faster or smaller peaks but you're going to overshoot and oscillate and and you want to avoid oscilly behavior. when you"),
+        ('33:50', "decrease your integral time, you're going to remove your offset sooner, but you're going to have more oscillations, which you don't necessarily want. So,"),
+        ('33:58', "there's a nice uh sweet spot that you want to find there. You have your analyzer decay. So, as you increase that, uh the controller reacts later,"),
+        ('34:08', "which is not great. So, that means bigger peaks and it's less stable."),
+        ('34:13', 'and then uh lowering your solvent flow limit, your valve hits its limit sooner, hits its limit sooner and your valve uh'),
+        ('34:21', "in the loop of it may not recover. So, it's not suitable for uh the best control."),
+        ('34:29', "And then if you increase your pH uh 2011 loop gain, uh that's faster correction of the extraction pH as well."),
+        ('34:40', "Uh but now what I'd like to focus on a little bit more after our interactive PN ID is uh looking a little bit more into the cascade and the split range control."),
+        ('34:50', 'So the cascade so if you look our cascade uh is very much required for'),
+        ('34:57', 'this system I think. So it uh when uh Opus 5.5 made the original iteration, it'),
+        ('35:04', "left out it did not include uh cascade control or split range control. And as we're adjusting for pH, I thought uh"),
+        ('35:12', 'split range control would be uh would be required and would allow for the greatest of control of the process. And'),
+        ('35:21', 'then cascade control I thought uh would be useful for also controlling your flows as well.'),
+        ('35:28', 'and uh as it can respond very quickly when a single loop can get disrupted pretty'),
+        ('35:36', 'quickly. So kind of what we can see across so your inner loop in the first 5 minutes. So you can see the cascade'),
+        ('35:44', 'pretty much responds initi in uh responds immediately and your and the single loop uh does not throughout.'),
+        ('35:55', 'And then what we can see is that uh our cascade is steady throughout and'),
+        ('36:03', 'then over it takes many hours for uh the single loop to respond. So when'),
+        ('36:11', "you're needing faster controls, cascade is the choice for uh for this exact design versus single loop. Uh you're"),
+        ('36:18', 'going to use a lot lose a lot of valuable production time uh throughout with using single loop.'),
+        ('36:25', 'And then this I thought was very interesting is uh showing the different uh you can looking look at the different'),
+        ('36:33', 'disturbances and see how this will then change uh uh the positions of the acid'),
+        ('36:39', "valves. So when you're below 50% uh your acid valve will open and when you're"),
+        ('36:45', 'above 50% the uh the costic valve will open. So, if we go'),
+        ('36:53', "from feed acidity uh minus 80% and it's needing acid, what we see is that it's"),
+        ('37:00', "going to start at 64% and it's going to end at 44%. So, it's going to the costic valve will start open and it will end closed with the acid valve open."),
+        ('37:13', 'And we can do the same thing with scrub flow at minus 20. So the'),
+        ('37:20', 'entire time uh our costic valve was remained open.'),
+        ('37:26', 'So kind of uh the biggest takeaways I have from this was I got to learn a lot more about AI. This was something I got'),
+        ('37:33', "to play around with. I'd always been interested within uh uh rare earth uh working in the"),
+        ('37:40', 'aluminina manufacturing and this was something I kind of got a choice. uh I got the privilege to work on and learn'),
+        ('37:48', "more on what I'd like to learn next is more about the cracking and the leeching and then also the purification as well."),
+        ('37:55', "So, that's something I'd like to focus on next."),
+    ]
+    return TRANSCRIPT, VIDEO_URL
+
+
+@app.cell(hide_code=True)
+def _(PAGES, TRANSCRIPT, VIDEO_URL, mo, nav):
+    mo.stop(nav.value != PAGES[6])
+    if VIDEO_URL:
+        _video = mo.md(f"**Watch on YouTube:** [{VIDEO_URL}]({VIDEO_URL})")
+    else:
+        _video = mo.callout(mo.md("**The YouTube link will be added here.**"), kind="info")
+    _rows = "\n".join(f"| {_t} | {_x} |" for _t, _x in TRANSCRIPT)
+    mo.vstack([
+        mo.md(
+            "## 7 · Video Presentation\n"
+            "The recorded presentation of this project and its transcript.\n\n"
+            "### 7.1 · Video"
+        ),
+        _video,
+        mo.md(
+            "### 7.2 · Transcript\n"
+            "This is the **verbatim YouTube auto-generated transcript** of the presentation. It has not been edited, so "
+            "the misspellings and filler words (for example \"uh\") are YouTube's automatic captions, not corrections. "
+            "Times are the start of each caption line (minutes:seconds).\n\n"
+            "| Time | Transcript |\n|---|---|\n" + _rows
+        ),
+    ])
     return
 
 
