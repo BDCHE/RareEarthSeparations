@@ -4433,6 +4433,8 @@ def _(
               for _k in range(1, 9)]
     mo.vstack([
         mo.md("### 4 · McCabe–Thiele with stair steps\n"
+              "* **pH moves the equilibrium curve.**\n"
+              "* **O/A moves the operating line.**\n\n"
               f"Raffinate **x₁ = {_x1:.4g} mmol/L**, recovery **{100 * (1 - _x1 / _xF):.2f} %**. "
               "The raffinate is found by bisection.\n\n"
               f"**Kremser (dilute, no loading limit) would give x₁ = {_x1_k:.4g} mmol/L.** The loading limit leaves "
