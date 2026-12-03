@@ -4908,7 +4908,15 @@ def _(
     stability_margins,
     ultimate_point,
 ):
-    _head = mo.md("### 9 · Frequency response and stability margins")
+    _head = mo.md(
+        "### 9 · Frequency response and stability margins\n"
+        "**What the sliders do**\n\n"
+        "| Slider | Moves |\n"
+        "|---|---|\n"
+        "| **Loop gain LG ↑** | Magnitude curve shifts **up** (phase unchanged) |\n"
+        "| **Integral time Ti ↓** (more integral action) | Adds lag at low/mid frequency, so the **phase drops** |\n"
+        "| **Analyzer delay ↑** | **Phase plunges sooner** (magnitude unchanged) |\n"
+    )
     _ctrl = mo.hstack([dd_mode, sl_LG, sl_Ti, sl_delay], justify="start", gap=1.5, wrap=True)
     if fit is None:
         _out = mo.vstack([_head, _ctrl, mo.callout(mo.md("Set a non-zero step in section 8 to fit the model."),
