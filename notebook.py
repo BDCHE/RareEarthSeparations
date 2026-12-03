@@ -4833,7 +4833,8 @@ def _(
     stp_opp,
     tuning_rules,
 ):
-    _head = mo.md("### 8 · Step test, process model and tuning rules")
+    _head = mo.md("### 8 · Step test, process model and tuning rules\n"
+                  "**FOPDT (first-order plus dead time)** is a simple process model with three numbers: the gain K (how much the output changes), the dead time θ (how long before anything happens) and the time constant τ (how fast it then responds). Here it is fitted to a step test and used to tune the controller.")
     _ctrl = mo.hstack([sl_step, sl_delay], justify="start", gap=1.5, wrap=True)
     if stp is None:
         _out = mo.vstack([_head, _ctrl, mo.callout(mo.md("Choose a non-zero step size."), kind="warn")])
@@ -4910,6 +4911,11 @@ def _(
 ):
     _head = mo.md(
         "### 9 · Frequency response and stability margins\n"
+        "A **Bode plot** shows how the control loop (controller × process) responds to sine waves of different "
+        "frequencies: the **magnitude** (how much a wave is amplified) and the **phase** (how far it lags). The loop is "
+        "stable if the magnitude is below 1 where the phase reaches −180°; the **gain and phase margins** say how far it is "
+        "from that limit. The process here is the **FOPDT** model fitted in section 8 (gain K, dead time θ, time "
+        "constant τ).\n\n"
         "**What the sliders do**\n\n"
         "| Slider | Moves |\n"
         "|---|---|\n"
